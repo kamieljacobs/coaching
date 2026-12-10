@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dagstart · Coachen</title>
+<title>Dag beginnen · Coachen</title>
 <meta name="description" content="Zes manieren om je schooldag te beginnen: plannen, tot rust komen, contact maken, bewegen, opladen of meteen beginnen. Met een kaart om te printen.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -96,9 +96,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="w hero">
   <div>
     <a class="home" href="../">← Coachen</a>
-    <h1>Dagstart</h1>
+    <h1>Dag beginnen</h1>
     <p>Hoe begin jij je dag het liefst? De een wil eerst een plan, de ander eerst even landen of bijpraten. Er is geen goede manier, wel een die vandaag bij jou past. Kies er een, en neem er vijf minuten voor.</p>
-    <p style="font-size:15px"><a href="dagstartkaart.pdf" download style="color:var(--ink);font-weight:600">↓ Dagstartkaart om te printen (A4, pdf)</a></p>
+    <p style="font-size:15px"><a href="dag-beginnen-kaart.pdf" download style="color:var(--ink);font-weight:600">↓ Kaart om te printen (A4, pdf)</a></p>
   </div>
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 440 240">
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="sec">
     <h2>Om te printen</h2>
     <div class="print">
-      <a class="btn hoofd" href="dagstartkaart.pdf" download>↓ Dagstartkaart (A4, pdf)</a>
+      <a class="btn hoofd" href="dag-beginnen-kaart.pdf" download>↓ Kaart Dag beginnen (A4, pdf)</a>
       <span style="color:var(--mute);font-size:15px">Alle zes de starts en de keuzewijzer op één A4, om op tafel te leggen of in je planner te stoppen.</span>
     </div>
   </section>
@@ -206,10 +206,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.keuzes button')
 });
 document.querySelectorAll('.keuzes button').forEach(b=>b.setAttribute('aria-pressed','false'));
 /* printkaart */
-document.getElementById('kaart').innerHTML=`<h1>Mijn dagstart</h1><p class="sub">Kies een start die vandaag bij je past, en neem er vijf minuten voor.</p>
+document.getElementById('kaart').innerHTML=`<h1>Zo begin ik mijn dag</h1><p class="sub">Kies een start die vandaag bij je past, en neem er vijf minuten voor.</p>
  <div class="raster">${S.map(s=>`<div class="blok" style="--c:${s.c}"><h2>${s.naam}</h2><p>${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)} (${m})</li>`).join('')}</ul><div class="z">${esc(s.zin)}</div></div>`).join('')}</div>
  <div class="wijzer"><h2>Welke start past vandaag?</h2><div class="vk"><div>Weinig energie, vol hoofd<br><b>Landen</b></div><div>Weinig energie, rustig hoofd<br><b>Bewegen</b> of <b>Opladen</b></div><div>Genoeg energie, vol hoofd<br><b>Plannen</b></div><div>Genoeg energie, rustig hoofd<br><b>Meteen beginnen</b> of <b>Contact maken</b></div></div></div>
- <p class="voetje">kamieljacobs.github.io/coaching/dagstart · CC BY-NC-SA 4.0</p>`;
+ <p class="voetje">kamieljacobs.github.io/coaching/dag-beginnen · CC BY-NC-SA 4.0</p>`;
 if(new URLSearchParams(location.search).has('print'))document.fonts.ready.then(()=>document.body.dataset.ready='1');
 </script>
 </body>
