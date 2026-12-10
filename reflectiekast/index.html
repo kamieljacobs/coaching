@@ -207,7 +207,7 @@ const L=[
   hoe:'Vraag altijd door naar een moment waarop de kwaliteit zichtbaar was. Zo wordt een woord een bewijs.',
   tip:'Het kwaliteitenkwadrant werkt goed als de leerling met iemand botst: de allergie wijst vaak naar de eigen uitdaging.'},
  {id:'motivatie',n:'Motivatie en leren leren',k:'#2f6db5',kort:'drijfveren en drempels',
-  sub:'Gebaseerd op de zelfdeterminatietheorie (autonomie, competentie, verbondenheid) en op afstand nemen uit Ethan Kross\' Chatter.',
+  sub:'Gebaseerd op de zelfdeterminatietheorie (autonomie, competentie, verbondenheid) en op onderzoek naar afstand nemen van je eigen gedachten (self-distancing).',
   wanneer:'Als een leerling vastloopt, uitstelt of "geen zin" heeft, of om te ontdekken wanneer hij of zij het best leert.',
   hoe:'Gebruik de drie meters als start van het gesprek. De laagste meter wijst naar wat je als coach kunt ondersteunen.',
   tip:'Bij piekeren werkt "Afstand nemen" vaak beter dan doorvragen: de leerling bekijkt het eigen probleem als dat van een ander.'},
@@ -223,7 +223,7 @@ const L=[
   tip:'Vraag bij elk doel: wat is de allereerste stap, en wanneer zet je die precies?'}
 ];
 const NIV=['','Start','Verdieping','Expert'];
-const NIVUIT=['','Veel steun: kiezen, kleuren en zinnen afmaken. Weinig schrijven.','Open vragen met voorbeelden. Oorzaak en gevolg, en een volgende stap.','Patronen zien, een model gebruiken en zelf de leervraag stellen.'];
+const NIVUIT=['','Veel steun: kiezen, kleuren, een cijfer geven en zinnen afmaken. Weinig schrijven.','Een cijfer met uitleg en een voorbeeld. Oorzaak en gevolg, en een volgende stap.','Cijfers als anker, daarnaast patronen zien, een model gebruiken en een eigen leervraag. Altijd met een volgende stap.'];
 
 /* ---------- bouwstenen ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -293,15 +293,15 @@ const F2=['Naam','Datum'],FC=['Naam','Datum','Challenge'];
 add('snel','exit','Exit-ticket','Kort terugkijken op de dag en de volgende stap vastleggen.',{
 1:{cards:[{t:'mini',q:'Vandaag heb ik gewerkt aan…',n:1},{t:'mini',q:'Dat ging:',f:1},{t:'mini',q:'Morgen ga ik…',n:1}]},
 2:{cards:[{t:'mini',q:'Het belangrijkste dat ik vandaag deed:',n:1},{t:'mini',q:'Dit lukte (of niet), omdat…',n:2},{t:'mini',q:'Mijn eerste stap morgen:',n:1}]},
-3:{cards:[{t:'mini',q:'Wat weet of kan ik nu dat ik vanochtend nog niet wist?',n:2},{t:'mini',q:'Welke keuze maakte vandaag het verschil?',n:1},{t:'mini',q:'Wat zou ik nu anders aanpakken?',n:1}]}});
+3:{cards:[{t:'mini',q:'Hoeveel snap ik nu van het onderwerp van vandaag?',sc:['niets','alles']},{t:'mini',q:'Wat weet of kan ik nu dat ik vanochtend nog niet wist?',n:2},{t:'mini',q:'Welke keuze maakte vandaag het verschil?',n:1},{t:'mini',q:'Wat zou ik nu anders aanpakken?',n:1}]}});
 add('snel','stemming','Stemmingscheck','Bij binnenkomst peilen hoe een leerling erbij zit, zodat je weet wat er nodig is.',{
 1:{cards:[{t:'mini',q:'Hoe voel je je nu?',f:1},{t:'mini',q:'Wat helpt jou vandaag?',o:['rustige plek','uitleg','even praten','gewoon starten']},{t:'mini',q:'Wil je nog iets kwijt?',n:1}]},
 2:{cards:[{t:'mini',q:'Mijn energie',sc:['leeg','vol']},{t:'mini',q:'Mijn focus',sc:['overal','scherp']},{t:'mini',q:'Wat heb je vandaag nodig om goed te werken?',n:2},{t:'mini',q:'Waar let je vandaag op?',n:1}]},
-3:{cards:[{t:'mini',q:'Welk gevoel is er nu het sterkst? Geef het een naam.',n:1},{t:'mini',q:'Waar komt het vandaan, denk je?',n:1},{t:'mini',q:'Wat betekent dit voor hoe je vandaag werkt?',n:2}]}});
+3:{cards:[{t:'mini',q:'Mijn energie',sc:['leeg','vol']},{t:'mini',q:'Mijn focus',sc:['overal','scherp']},{t:'mini',q:'Welk gevoel is er nu het sterkst? Geef het een naam.',n:1},{t:'mini',q:'Waar komt het vandaan, denk je?',n:1},{t:'mini',q:'Wat betekent dit voor hoe je vandaag werkt?',n:2}]}});
 add('snel','gesprek','Gespreksstarter','Voor een coachgesprek: de leerling bepaalt vooraf waar het over gaat.',{
 1:{cards:[{t:'mini',q:'Ik wil praten over:',o:['mijn challenge','mijn planning','school en vakken','iets met anderen','iets thuis','iets anders']},{t:'mini',q:'Het belangrijkste is:',n:2}]},
 2:{cards:[{t:'mini',q:'Dit gaat goed:',n:1},{t:'mini',q:'Hier loop ik vast:',n:1},{t:'mini',q:'Hier wil ik hulp bij:',n:2}]},
-3:{cards:[{t:'mini',q:'Mijn vraag voor dit gesprek:',n:2},{t:'mini',q:'Dit heb ik zelf al geprobeerd:',n:1},{t:'mini',q:'Na dit gesprek wil ik weten of kunnen:',n:1}]}});
+3:{cards:[{t:'mini',q:'Hoe belangrijk is dit voor mij nu?',sc:['een beetje','heel erg']},{t:'mini',q:'Mijn vraag voor dit gesprek:',n:2},{t:'mini',q:'Dit heb ik zelf al geprobeerd:',n:1},{t:'mini',q:'Na dit gesprek wil ik weten of kunnen:',n:1}]}});
 
 /* === Laadje 1: challenges === */
 add('challenges','start','Startblad','Voor de start: wat ga ik doen, waarom en wat heb ik nodig?',{
@@ -336,7 +336,7 @@ add('challenges','tussen','Tussenstand','Halverwege stilstaan: ligt de challenge
  {t:'check',q:'Moet mijn plan anders?',o:['Nee, ik ga door zoals gepland.','Ja, dit verander ik:'],cols:1},
  {t:'open',n:1}]},
 3:{f:FC,b:[{t:'intro',x:'Toets je voortgang aan je eigen succescriteria. Durf je plan aan te passen als je iets nieuws hebt ontdekt.'},
- {t:'table',q:'Mijn succescriteria nu',h:['Criterium','Waar sta ik?','Bewijs'],r:3,rh:13},
+ {t:'table',q:'Mijn succescriteria nu',h:['Criterium','Waar sta ik? (1–5)','Bewijs'],w:[null,34,null],r:3,rh:13},
  {t:'two',c:[{t:'open',q:'Klopt mijn leervraag nog?',hint:'Scherper, breder of anders?',n:3},{t:'open',q:'Welke verwachting bleek niet te kloppen?',n:3}]},
  {t:'open',q:'Van wie haal ik nu feedback, en waarop precies?',n:2},
  {t:'open',q:'Wat stuur ik bij, en waarom?',n:3}]}});
@@ -345,11 +345,13 @@ add('challenges','terug','Terugblik','Na afloop: wat heb ik gemaakt, hoe ging he
  {t:'scale',kind:'smiley',q:'Hoe kijk je terug?',i:['Ik ben tevreden over mijn eindproduct.','Ik heb goed gewerkt.','Ik heb iets nieuws geleerd.']},
  {t:'start',s:['Ik ben trots op…','Dit was moeilijk:','Dit heb ik geleerd:','Volgende keer doe ik…'],n:2}]},
 2:{f:FC,b:[{t:'intro',x:'Kijk apart naar je *product* (wat je maakte) en je *proces* (hoe je werkte). Allebei zijn belangrijk.'},
+ {t:'scale',q:'Eerst een cijfer: hoe tevreden ben ik over…',i:['mijn eindproduct?','mijn manier van werken?'],rh:9},
  {t:'two',c:[{t:'open',q:'Wat heb ik gemaakt?',hint:'Mijn product',n:4},{t:'open',q:'Hoe ging het maken?',hint:'Mijn proces',n:4}]},
  {t:'table',q:'Mijn eisen van het startblad',h:['Eis','Gehaald?','Hoe zie je dat?'],w:[null,22,null],r:3,rh:10},
  {t:'two',c:[{t:'open',q:'Wat heb ik geleerd over het onderwerp?',n:3},{t:'open',q:'Wat heb ik geleerd over mezelf?',n:3}]},
  {t:'next',x:'Wat neem ik mee naar mijn volgende challenge?'}]},
 3:{f:FC,b:[{t:'intro',x:'Gebruik de vijf stappen van Korthagen. Elke stap gaat iets dieper.'},
+ {t:'scale',q:'Eerst een cijfer: hoe tevreden ben ik over…',i:['mijn eindproduct?','mijn manier van werken?'],rh:9},
  {t:'open',q:'1  Wat wilde ik, en wat heb ik gedaan?',n:2},
  {t:'table',q:'2  Terugkijken op een belangrijk moment',h:['Wat dacht ik?','Wat voelde ik?','Wat wilde ik?'],r:1,rh:22},
  {t:'open',q:'3  Wat is de kern? Wat maakte het verschil?',n:2},
@@ -437,7 +439,7 @@ add('voortgang','periode','Periodeterugblik','Aan het eind van een periode samen
  {t:'two',c:[{t:'open',q:'Mijn grootste stap vooruit',n:3},{t:'open',q:'Wat ik nog lastig vind',n:3}]},
  {t:'next',x:'Mijn doel voor de volgende periode'}]},
 3:{f:['Naam','Periode'],b:[{t:'intro',x:'Vergelijk jezelf nu met jezelf aan het begin van de periode.'},
- {t:'table',h:['Onderdeel','Toen','Nu','Bewijs'],w:[32,null,null,null],rows:['Kennis','Vaardigheden','Werkhouding','Samenwerken'],rh:17},
+ {t:'table',h:['Onderdeel','Toen (1–5)','Nu (1–5)','Bewijs'],w:[32,24,24,null],rows:['Kennis','Vaardigheden','Werkhouding','Samenwerken'],rh:17},
  {t:'open',q:'Wat verraste me over mezelf?',n:2},
  {t:'open',q:'Welke keuze had het meeste effect op mijn groei?',n:2},
  {t:'next',x:'Waar wil ik volgende periode echt het verschil maken?'}]}});
@@ -513,18 +515,19 @@ add('kwaliteiten','proef','Kwaliteit op de proef','Een kwaliteit bewust inzetten
  {t:'open',q:'Verwachting',hint:'Als ik … inzet bij …, dan verwacht ik dat …',n:2},
  {t:'open',q:'Opzet: wanneer, hoe vaak en waaraan merk ik het effect?',n:2},
  {t:'table',q:'Waarnemingen',h:['Wanneer','Wat deed ik?','Wat gebeurde er?'],w:[26,null,null],r:3,rh:13},
+ {t:'scale',q:'Hoe goed lukte het?',i:['De kwaliteit bewust inzetten','Het effect dat ik verwachtte'],rh:9},
  {t:'open',q:'Conclusie: klopte mijn verwachting?',n:2},
  {t:'open',q:'Wat leer ik hieruit over mezelf?',n:2}]}});
 
 /* === Laadje 4: motivatie === */
 add('motivatie','meters','Drie meters','Autonomie, competentie en verbondenheid meten (zelfdeterminatietheorie).',{
 1:{f:F2,b:[{t:'intro',x:'Kleur bij elke meter hoe vol hij nu is. Hoe voller, hoe beter.'},
- {t:'meters',m:[['Ik mag zelf kiezen','Ik bepaal zelf (een deel van) wat ik doe en hoe.'],['Ik kan het','Ik snap het en ik leer iets nieuws.'],['Ik hoor erbij','Ik voel me welkom en ik word geholpen.']]},
+ {t:'meters',m:[['Ik sta achter wat ik doe','Ik doe het omdat ik het zelf wil of belangrijk vind, niet alleen omdat het moet.'],['Ik kan het','Ik word er beter in. Het is uitdagend, maar haalbaar.'],['Ik ben verbonden','Ik doe ertoe voor anderen, en anderen doen ertoe voor mij.']]},
  {t:'open',q:'Welke meter is het meest vol? Hoe komt dat?',n:2},
  {t:'open',q:'Welke meter wil ik voller? Wat zou helpen?',n:3},
  {t:'open',q:'Wie kan mij daarbij helpen?',n:1}]},
 2:{f:F2,b:[{t:'intro',x:'Volgens de *zelfdeterminatietheorie* ben je gemotiveerd als drie basisbehoeften vervuld zijn. Kleur in hoe vol ze nu zijn.'},
- {t:'meters',m:[['Autonomie','Ik heb invloed op wat ik doe en hoe.'],['Competentie','Ik voel dat ik iets kan en beter word.'],['Verbondenheid','Ik voel me verbonden met anderen.']]},
+ {t:'meters',m:[['Autonomie','Ik sta achter wat ik doe en heb invloed op hoe ik het doe.'],['Competentie','Ik voel dat ik iets kan en dat ik beter word.'],['Verbondenheid','Ik geef om anderen, anderen geven om mij, en ik doe ertoe in de groep.']]},
  {t:'table',h:['','Een moment waarop deze meter hoog was','Een moment waarop hij laag was'],w:[30,null,null],rows:['Autonomie','Competentie','Verbondenheid'],rh:20},
  {t:'next',x:'Wat kan ik zelf doen om mijn laagste meter te vullen?',n:2}]},
 3:{f:['Naam','Datum','Challenge of vak'],b:[{t:'intro',x:'Motivatie heeft ook een *soort*. Zet een kruis: waarom doe je dit eigenlijk?'},
@@ -544,8 +547,9 @@ add('motivatie','drempel','Wat hield me tegen?','Drempels herkennen en een passe
  {t:'open',q:'O  Opbrengst: wat is het beste resultaat? Stel het je voor.',n:2},
  {t:'open',q:'O  Obstakel: wat *in mezelf* houdt me tegen?',n:2},
  {t:'open',q:'P  Plan: als (obstakel), dan (actie).',n:2},
+ {t:'scale',q:'Hoe groot schat ik de kans dat het lukt?',i:['Mijn wens bereiken met dit plan'],rh:9},
  {t:'two',c:[{t:'open',q:'Is het obstakel intern of extern?',n:2},{t:'open',q:'Een week later: werkte het plan?',n:2}]}]}});
-add('motivatie','afstand','Afstand nemen','Een lastige situatie bekijken van een afstand (Ethan Kross, Chatter).',{
+add('motivatie','afstand','Afstand nemen','Een lastige situatie bekijken van een afstand, zodat je erover nadenkt zonder te blijven malen.',{
 1:{f:F2,b:[{t:'intro',x:'Soms is het makkelijker om een ander te helpen dan jezelf. Doe alsof een vriend of vriendin in jouw situatie zit.'},
  {t:'open',q:'Waar zit ik mee?',n:3},
  {t:'open',q:'Wat zou ik zeggen tegen een vriend(in) die hiermee zit?',box:1,h:58},
@@ -554,8 +558,9 @@ add('motivatie','afstand','Afstand nemen','Een lastige situatie bekijken van een
  {t:'lines',q:'Wat gebeurde er, en wat voelde deze persoon?',n:8},
  {t:'scale',q:'Hoe belangrijk is dit…',i:['…nu?','…over een maand?','…over een jaar?'],rh:9},
  {t:'open',q:'Wat zie ik nu, wat ik eerst niet zag?',n:2}]},
-3:{f:F2,b:[{t:'intro',x:'Kross beschrijft drie manieren om afstand te nemen. Probeer ze alle drie bij dezelfde situatie.'},
+3:{f:F2,b:[{t:'intro',x:'Er zijn drie manieren om afstand te nemen. Probeer ze alle drie bij dezelfde situatie en kijk wat er met het gevoel gebeurt.'},
  {t:'open',q:'De situatie, in een paar zinnen',n:2},
+ {t:'table',q:'Hoe sterk voel ik het? (0 = niet, 10 = heel sterk)',h:['Vooraf','Na de drie manieren'],r:1,rh:11},
  {t:'open',q:'Afstand in *persoon*: spreek jezelf aan met je naam. Wat zeg je?',n:2},
  {t:'open',q:'Afstand in *tijd*: kijk terug vanaf over vijf jaar. Hoe ziet het er dan uit?',n:2},
  {t:'open',q:'Afstand in *plaats*: je bent een vlieg aan de muur. Wat zie je gebeuren?',n:2},
@@ -591,6 +596,7 @@ add('samenwerken','rol','Rolkaart','Bewust worden van de eigen rol in een groep.
  {t:'open',q:'Wat zou onze groep beter maken? Wat kan ik daaraan bijdragen?',n:2}]},
 3:{f:['Naam','Datum','Groepsopdracht'],b:[{t:'intro',x:'Analyseer de samenwerking. Kijk daarbij ook kritisch naar jezelf.'},
  {t:'two',c:[{t:'open',q:'Wat deed ik dat de groep hielp?',n:4},{t:'open',q:'Wat deed ik dat de groep remde?',n:4}]},
+ {t:'scale',q:'Onze groep',i:['We luisterden naar elkaar.','Iedereen deed mee.','We losten problemen samen op.'],rh:9},
  {t:'open',q:'Beschrijf een moment van spanning of onenigheid. Wat gebeurde er en hoe werd het opgelost?',n:3},
  {t:'open',q:'Welke rol nam ik dan in? Was dat de rol die nodig was?',n:2},
  {t:'next',x:'Wat doe ik in de volgende groep bewust anders?'}]}});
@@ -605,6 +611,7 @@ add('samenwerken','ontvangen','Feedback ontvangen','Feedback eerst laten landen 
  {t:'open',q:'Welke feedback vond ik het lastigst om te horen? Waarom?',n:3}]},
 3:{f:F2,b:[{t:'intro',x:'Goede feedback beantwoordt drie vragen (Hattie en Timperley). Orden de feedback die je kreeg.'},
  {t:'table',h:['Waar wil ik heen?','Waar sta ik nu?','Wat is de volgende stap?'],r:1,rh:42},
+ {t:'scale',q:'Hoe bruikbaar was de feedback voor…',i:['waar ik heen wil?','waar ik nu sta?','mijn volgende stap?'],rh:9},
  {t:'open',q:'Welke van de drie vragen bleef onbeantwoord? Wie kan ik daarover vragen?',n:2},
  {t:'open',q:'Welke soort feedback vind ik moeilijk om te ontvangen? Wat zegt dat over mij?',n:3},
  {t:'open',q:'Hoe vraag ik voortaan feedback waar ik echt iets aan heb?',n:2}]}});
@@ -630,10 +637,12 @@ add('vooruit','doel','Doel in kleine stappen','Een groot doel opknippen in stapp
  {t:'open',q:'Mijn doel',n:2},
  {t:'table',h:['Stap','Wanneer?','Klaar als…'],w:[null,28,null],r:5,rh:12},
  {t:'two',c:[{t:'open',q:'Wat kan me tegenhouden?',n:3},{t:'open',q:'Wat doe ik dan?',n:3}]},
+ {t:'scale',q:'Hoe zeker ben ik dat het lukt?',i:['Mijn doel halen'],rh:9},
  {t:'next',x:'Wanneer kijk ik met mijn coach of het lukt?'}]},
 3:{f:F2,b:[{t:'intro',x:'Maak een doelenboom: één hoofddoel, twee of drie subdoelen en bij elk subdoel concrete acties.'},
  {t:'open',q:'Hoofddoel en waarom het voor mij belangrijk is',n:2},
  {t:'table',h:['Subdoel','Acties','Mijlpaal (datum)'],w:[null,null,32],r:3,rh:26},
+ {t:'scale',q:'Hoe zeker ben ik dat het lukt?',i:['Mijn hoofddoel halen'],rh:9},
  {t:'two',c:[{t:'open',q:'Wat doe ik als het misgaat?',n:3},{t:'open',q:'Hoe meet ik mijn voortgang?',n:3}]}]}});
 add('vooruit','brief','Brief aan mezelf','Een brief schrijven die je later terugkrijgt.',{
 1:{f:['Naam','Datum','Openen op'],b:[{t:'intro',x:'Schrijf een brief aan jezelf. Je coach bewaart hem en geeft hem later terug.'},
@@ -672,7 +681,7 @@ function coachSheet(l){const li=L.indexOf(l);const ts=T.filter(t=>t.lad===l.id);
  <div class="tip">${esc(l.tip)}</div>
  <div><h2>In dit laadje</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
  <div><h2>De drie niveaus</h2><table class="tb"><tbody>${[1,2,3].map(n=>`<tr><td class="lbl" style="width:44mm">${dots(n)} <b>${NIV[n]}</b></td><td>${NIVUIT[n]}</td></tr>`).join('')}</tbody></table>
- <p style="margin-top:2mm;font-size:9.5pt">Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. Laat leerlingen een niveau hoger proberen zodra het huidige te makkelijk gaat. Bij elk werkblad staan dezelfde vragen in de drie niveaus, met meer of minder steun. Daardoor kun je in één groep verschillende niveaus tegelijk gebruiken.</p></div>
+ <p style="margin-top:2mm;font-size:9.5pt">Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. Laat leerlingen een niveau hoger proberen zodra het huidige te makkelijk gaat. Bij elk werkblad staan dezelfde vragen in de drie niveaus, met meer of minder steun. Daardoor kun je in één groep verschillende niveaus tegelijk gebruiken. Op alle niveaus staat waar het kan een cijfer of schaal: voortgang bijhouden en vastleggen helpt aantoonbaar. Het verschil tussen de niveaus zit in wat er na het cijfer komt.</p></div>
  <div class="grow st"><h2>Aantekeningen</h2><div class="letter grow"><div class="lines" style="height:100%"></div></div></div>
  <div class="sh-foot"><span>Reflectiekast · Coachkaart</span><span>${esc(l.n)}</span></div></section>`}
 
