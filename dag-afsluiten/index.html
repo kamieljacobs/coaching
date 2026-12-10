@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dag afsluiten · Coachen</title>
+<meta name="description" content="Zeven manieren om je schooldag af te sluiten: terugkijken, klaarzetten, afmaken, loslaten, contact, ontladen en waarderen. Met een kaart om te printen.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rechtstreeks tegen de leerling, rustig en zonder moeten
+   IDEA: een dag goed afsluiten maakt morgen makkelijker; kies wat vandaag past
+   LAYOUT: titel, snelle check (dag x hoofd), zeven afsluiters als kaarten, ritueel, kaart om te printen, voor coaches */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding-block:28px 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:52ch;margin:12px 0 0}
+.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.check{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.check h2{font-size:20px;grid-column:1/-1}
+.vraag b{display:block;font-size:15px;margin-bottom:6px}
+.keuzes{display:flex;flex-wrap:wrap;gap:6px}
+.keuzes button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:14px}
+.keuzes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.advies{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;min-height:84px}
+.advies b{display:block;font-size:17px;margin-bottom:2px}
+.advies a{font-weight:600}
+@media(max-width:860px){.check{grid-template-columns:minmax(0,1fr)}}
+
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:980px){.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.starts{grid-template-columns:minmax(0,1fr)}}
+.start{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px 16px 16px;scroll-margin-top:16px}
+.start.uit{outline:3px solid var(--c);outline-offset:2px}
+.start .kop{display:flex;gap:10px;align-items:center}
+.start .ico{width:38px;height:38px;border-radius:10px;background:var(--c);display:grid;place-items:center;flex:none}
+.start .ico svg{width:24px;height:24px}
+.start h3{font-size:19px}
+.start .voor{margin:8px 0 6px;font-size:14px;color:var(--mute)}
+.start ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.start li{font-size:15px;line-height:1.4;padding-left:16px;position:relative}
+.start li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--c)}
+.start li span{color:var(--mute);font-size:13px;margin-left:4px;white-space:nowrap}
+.start .zin{margin-top:10px;font-size:14.5px;font-style:italic;background:var(--soft);border-radius:8px;padding:7px 10px}
+
+.ritueel{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+.ritueel h2{font-size:24px;grid-column:1/-1;margin:0}
+.ritueel ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.ritueel ol li{font-size:15.5px}
+.ritueel ol li b{display:block}
+.ritueel .vb{display:flex;flex-direction:column;gap:8px}
+.ritueel .vb div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.ritueel .vb div span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:780px){.ritueel{grid-template-columns:minmax(0,1fr)}}
+.ander{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ander p{margin:0;font-size:15px;color:var(--mute)}
+.sec h2{font-size:24px;margin:40px 0 8px}
+.print{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-size:15px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.coach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coach div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.coach h3{font-size:16px;margin-bottom:4px}
+.coach p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.coach{grid-template-columns:minmax(0,1fr)}}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+
+#kaart{display:none}
+@page{size:A4;margin:9mm 12mm 7mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:9pt}
+  body>*:not(#kaart){display:none!important}
+  #kaart{display:block!important}
+  #kaart h1{font-size:20pt;margin:0}
+  #kaart .sub{color:#555;margin:1mm 0 4mm;font-size:10pt}
+  #kaart .raster{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  #kaart .blok{border:.3mm solid #ccc;border-left:2mm solid var(--c);border-radius:2mm;padding:2.5mm 4mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #kaart .blok h2{font-size:12pt;margin:0 0 .8mm}
+  #kaart .blok p{margin:0 0 .8mm;color:#555;font-size:8pt;line-height:1.3}
+  #kaart .blok ul{margin:0;padding-left:4mm}
+  #kaart .blok li{margin-bottom:.4mm;line-height:1.35}
+  #kaart .blok .z{font-style:italic;margin-top:1.5mm;font-size:9pt}
+  #kaart .wijzer{margin:0;border:.3mm solid #ccc;border-radius:2mm;padding:4mm 5mm;break-inside:avoid}
+  #kaart .wijzer h2{font-size:12pt;margin:0 0 1.5mm}
+  #kaart .wijzer .vk{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm;font-size:8.8pt}
+  #kaart .wijzer .vk div{background:#f4f4f1;border-radius:1.5mm;padding:2mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #kaart .voetje{margin:2mm 0 0;font-size:7.5pt;color:#888}
+}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Dag afsluiten</h1>
+    <p>Hoe sluit jij je schooldag af? Even terugkijken, alles klaarzetten voor morgen, of juist iets loslaten zodat je hoofd vrij is als je naar huis gaat. Kies wat vandaag past, en neem er vijf minuten voor.</p>
+    <p style="font-size:15px"><a href="dag-afsluiten-kaart.pdf" download style="color:var(--ink);font-weight:600">↓ Kaart om te printen (A4, pdf)</a></p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 440 240">
+      <rect x="0" y="0" width="440" height="240" rx="18" style="fill:light-dark(#efe7f6,#211b2b)"/>
+      <circle cx="330" cy="150" r="44" fill="#f28b4b"/>
+      <rect x="0" y="150" width="440" height="90" rx="0" style="fill:light-dark(#efe7f6,#211b2b)" opacity=".55"/>
+      <path d="M0 176 Q110 150 220 170 T440 160 V240 H0Z" style="fill:light-dark(#d9cbe6,#2f2640)"/>
+      <g fill="#fff" opacity=".8"><circle cx="70" cy="40" r="2"/><circle cx="120" cy="70" r="1.6"/><circle cx="190" cy="34" r="2.2"/><circle cx="240" cy="60" r="1.4"/><circle cx="400" cy="40" r="1.8"/></g>
+      <circle cx="390" cy="70" r="12" fill="#f4ecd0"/><circle cx="396" cy="66" r="11" style="fill:light-dark(#efe7f6,#211b2b)"/>
+      <!-- tas -->
+      <rect x="60" y="120" width="70" height="60" rx="10" fill="#8c5fb8"/><path d="M78 120v-12a17 17 0 0 1 34 0v12" stroke="#8c5fb8" stroke-width="6" fill="none"/>
+      <rect x="72" y="140" width="46" height="8" rx="4" fill="#a985cc"/>
+      <!-- lijstje morgen -->
+      <g transform="rotate(5 200 150)"><rect x="160" y="112" width="86" height="66" rx="6" fill="#fff" style="stroke:light-dark(#c9ccd1,#555)" stroke-width="2"/>
+      <text x="170" y="130" font-family="Lexend,sans-serif" font-size="11" font-weight="700" fill="#5d636c">Morgen:</text>
+      <path d="M170 146l4 4 8-8" stroke="#17a398" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="188" y="143" width="46" height="5" rx="2.5" fill="#c9ccd1"/>
+      <rect x="170" y="158" width="10" height="10" rx="2" fill="none" stroke="#9aa0a8" stroke-width="2.5"/><rect x="188" y="161" width="38" height="5" rx="2.5" fill="#c9ccd1"/></g>
+      <!-- hartje -->
+      <path d="M282 108c0-8 12-10 14 0 2-10 14-8 14 0 0 10-14 18-14 18s-14-8-14-18z" fill="#d6457e"/>
+    </svg>
+  </div>
+</header>
+
+<main class="w">
+  <section class="check" aria-labelledby="ch">
+    <h2 id="ch">Welke afsluiter past vandaag?</h2>
+    <div class="vraag"><b>Hoe ging je dag?</b><div class="keuzes" data-k="e"><button data-v="laag">Lastig</button><button data-v="hoog">Prima</button></div></div>
+    <div class="vraag"><b>Hoe vol is je hoofd?</b><div class="keuzes" data-k="h"><button data-v="vol">Vol of onrustig</button><button data-v="rustig">Rustig</button></div></div>
+    <div class="advies" id="advies" aria-live="polite">Kies bij allebei iets, dan krijg je een voorstel. Je mag natuurlijk ook gewoon zelf kiezen hieronder.</div>
+  </section>
+
+  <div class="starts" id="starts"></div>
+
+  <section class="ritueel" aria-labelledby="rt">
+    <h2 id="rt">Maak er een ritueel van</h2>
+    <ol>
+      <li><b>Kies één afsluiter die bij je past.</b>Probeer er eerst een paar, en houd de afsluiter waar je met een goed gevoel van naar huis gaat.</li>
+      <li><b>Koppel hem aan een vast moment.</b>Bijvoorbeeld: als ik mijn laptop dichtdoe, dan schrijf ik eerst op waar ik morgen begin.</li>
+      <li><b>Houd hem kort.</b>Vijf minuten is genoeg. Een afsluiter die te lang duurt, sla je over.</li>
+      <li><b>Kijk na twee weken of het nog past.</b>Zo niet, verander één ding en probeer opnieuw.</li>
+    </ol>
+    <div class="vb">
+      <div>Drie dingen opschrijven die af zijn, eerste taak voor morgen, laptop dicht.<span>Terugkijken en klaarzetten</span></div>
+      <div>Plek opruimen, maatje gedag zeggen, rondje over het plein naar de fiets.<span>Afmaken, contact en ontladen</span></div>
+      <div>Briefje met wat dwarszit in de la, één ding noemen dat goed ging.<span>Loslaten en waarderen</span></div>
+    </div>
+  </section>
+
+  <div class="ander"><p>Benieuwd hoe je de dag goed begint?</p><a class="btn" href="../dag-beginnen/">Naar Dag beginnen →</a></div>
+
+  <section class="sec">
+    <h2>Om te printen</h2>
+    <div class="print">
+      <a class="btn hoofd" href="dag-afsluiten-kaart.pdf" download>↓ Kaart Dag afsluiten (A4, pdf)</a>
+      <span style="color:var(--mute);font-size:15px">Alle zeven afsluiters en de keuzewijzer op één A4, om op tafel te leggen of in je planner te stoppen.</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Voor coaches</h2>
+    <div class="coach">
+      <div><h3>Morgen begint vandaag</h3><p>Wie aan het eind van de dag opschrijft waar hij morgen begint, hoeft de volgende ochtend niet te zoeken. Klaarzetten en Dag beginnen versterken elkaar.</p></div>
+      <div><h3>Niet malen</h3><p>Loslaten is geen wegstoppen. Het helpt leerlingen een zorg op te schrijven en een moment af te spreken om er verder over na te denken. Zie het verschil tussen reflecteren en malen bij <a href="../kaders/">Kaders</a>.</p></div>
+      <div><h3>Waarderen zonder dwang</h3><p>Voor sommige leerlingen voelt "noem drie mooie dingen" fijn, voor anderen geforceerd. Bied het aan als keuze, en accepteer ook "niks bijzonders".</p></div>
+      <div><h3>Kort en vast</h3><p>Een afsluiter werkt het best als hij kort is en elke dag op hetzelfde moment terugkomt, bijvoorbeeld de laatste vijf minuten voor het naar huis gaan.</p></div>
+      <div><h3>In de coachgroep</h3><p>Sluit de week af met een rondje "wat neem je mee?" of "waar ben je trots op?". Meer werkvormen staan bij de <a href="../gesprekken/">Gesprekswerkvormen</a>.</p></div>
+      <div><h3>Signalen</h3><p>Kiest een leerling steeds Loslaten, of komt er steeds hetzelfde op het briefje? Dat is een mooie aanleiding voor een een-op-een gesprek.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0.</footer>
+
+<div id="kaart"></div>
+
+<script>
+const IC={
+ terug:'<path d="M12 4a8 8 0 1 1-7.4 5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 4v5h5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l3 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+ klaar:'<path d="M5 4h14v16H5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ afmaken:'<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ los:'<path d="M6 14c-2 0-3-1.5-3-3.3C3 8.8 4.6 7.5 6.4 7.7 7 5.6 8.9 4 11.2 4c2.8 0 5 2.1 5.1 4.8 2-.2 3.7 1.3 3.7 3.2S18.4 15 16.6 15H6z" fill="#fff"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>',
+ contact:'<path d="M12 20s-8-5-8-10.5C4 6.4 6.2 4.5 8.6 4.5c1.6 0 2.8.8 3.4 2 .6-1.2 1.8-2 3.4-2 2.4 0 4.6 1.9 4.6 5C20 15 12 20 12 20z" fill="#fff"/>',
+ ontladen:'<circle cx="14" cy="4.5" r="2.2" fill="#fff"/><path d="M13 8l-3 5 4 2-2 6M10 13l-4 1M13 8l4 3 3-1" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ waarderen:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#fff"/>'
+};
+const S=[
+ {id:'terug',naam:'Terugkijken',c:'#2f6db5',voor:'Voor als je wilt zien wat je vandaag gedaan hebt. Vaak is het meer dan je denkt.',
+  ideeen:[['Schrijf drie dingen op die je vandaag gedaan of geleerd hebt.','3 min'],['Wat ging goed, en wat neem je mee naar morgen?','3 min'],['Kijk naar je planning: wat is af, wat schuift door?','2 min']],
+  zin:'Wat heb ik vandaag gedaan, hoe klein ook?'},
+ {id:'klaar',naam:'Klaarzetten',c:'#17a398',voor:'Voor als je morgen makkelijk wilt beginnen, zonder eerst te zoeken waar je was.',
+  ideeen:[['Schrijf op waar je morgen begint, zo concreet mogelijk.','2 min'],['Zet je eerste taak voor morgen in je planner of in LEO.','2 min'],['Leg je spullen klaar of laat je werk open op de goede plek.','2 min']],
+  zin:'Morgen begin ik met …'},
+ {id:'afmaken',naam:'Afmaken',c:'#f2a516',voor:'Voor als er nog iets kleins openstaat dat aan je blijft trekken.',
+  ideeen:[['Maak één kleine taak helemaal af.','10 min'],['Stuur dat ene berichtje, of lever iets in.','3 min'],['Ruim je plek op, zodat het morgen fijn is om te beginnen.','3 min']],
+  zin:'Eén ding af, dan ben ik klaar.'},
+ {id:'los',naam:'Loslaten',c:'#8c5fb8',voor:'Voor als iets vandaag niet goed ging of als je hoofd vol zit met zorgen die je niet mee naar huis wilt nemen.',
+  ideeen:[['Schrijf op wat je dwarszit, vouw het papiertje dicht en laat het hier.','3 min'],['Vraag jezelf: wat zou ik een vriend zeggen die dit had?','2 min'],['Spreek met jezelf af wanneer je er wél verder over nadenkt, of met wie.','2 min']],
+  zin:'Het mag hier blijven liggen tot morgen.'},
+ {id:'contact',naam:'Contact',c:'#d6457e',voor:'Voor als je de dag wilt afsluiten met de mensen om je heen.',
+  ideeen:[['Bedank iemand voor iets van vandaag.','1 min'],['Vertel een maatje of je coach waar je trots op bent.','2 min'],['Vraag iemand hoe zijn of haar dag was, en luister echt.','3 min']],
+  zin:'Wie wil ik nog even iets zeggen?'},
+ {id:'ontladen',naam:'Ontladen',c:'#e4572e',voor:'Voor als je vol onrust of energie zit en dat er eerst uit wilt hebben. Wil je naar buiten? Spreek met je coach af wanneer dat mag.',
+  ideeen:[['Loop of ren een rondje door het bos of om het plein.','5–10 min'],['Schiet een paar ballen op het basketbalveld of in de kooi.','5 min'],['Zet op weg naar huis een nummer op dat je laat ontspannen.','4 min']],
+  zin:'Even alles eruit.'},
+ {id:'waarderen',naam:'Waarderen',c:'#5a9a3a',voor:'Voor als je de dag wilt afsluiten met iets wat goed was, hoe klein ook.',
+  ideeen:[['Noem drie dingen die je vandaag blij maakten.','2 min'],['Geef jezelf een compliment voor iets wat je deed of probeerde.','1 min'],['Kijk een minuut naar buiten en merk op hoe de dag er nu uitziet.','1 min']],
+  zin:'Wat was er mooi vandaag?'}
+];
+const ADV={'laag-vol':['los','Loslaten','Een lastige dag en een vol hoofd: schrijf op wat je dwarszit en laat het hier. Of kies Ontladen als je onrust in je lijf zit.'],
+ 'laag-rustig':['waarderen','Waarderen','Een lastige dag, maar je hoofd is rustig: zoek één ding dat toch goed was. Of kies Contact en vertel het iemand.'],
+ 'hoog-vol':['klaar','Klaarzetten','Een prima dag, maar je hoofd zit vol: zet alles klaar voor morgen, dan hoef je het niet mee naar huis te nemen.'],
+ 'hoog-rustig':['terug','Terugkijken','Een prima dag en een rustig hoofd: kijk even terug op wat je gedaan hebt. Dat geeft vaak een goed gevoel.']};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ico=id=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg>`;
+document.getElementById('starts').innerHTML=S.map(s=>`<article class="start" id="s-${s.id}" style="--c:${s.c}"><div class="kop"><div class="ico">${ico(s.id)}</div><h3>${s.naam}</h3></div>
+  <p class="voor">${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)}<span>${m}</span></li>`).join('')}</ul><p class="zin">${esc(s.zin)}</p>${s.link?`<p style="margin:8px 0 0;font-size:14px"><a href="${s.link[0]}">${s.link[1]} →</a></p>`:''}</article>`).join('');
+const K={};
+document.addEventListener('click',e=>{const b=e.target.closest('.keuzes button');if(!b)return;const k=b.parentElement.dataset.k;K[k]=b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.start').forEach(x=>x.classList.remove('uit'));
+  if(K.e&&K.h){const [id,naam,tekst]=ADV[K.e+'-'+K.h];document.getElementById('advies').innerHTML=`<b>Probeer: ${naam}</b>${tekst} <a href="#s-${id}">Bekijk ${naam.toLowerCase()} ↓</a>`;document.getElementById('s-'+id).classList.add('uit')}
+});
+document.querySelectorAll('.keuzes button').forEach(b=>b.setAttribute('aria-pressed','false'));
+/* printkaart */
+document.getElementById('kaart').innerHTML=`<h1>Zo sluit ik mijn dag af</h1><p class="sub">Kies een afsluiter die vandaag bij je past, en neem er vijf minuten voor. Doe je het elke dag op dezelfde manier, dan wordt het een ritueel.</p>
+ <div class="raster">${S.map(s=>`<div class="blok" style="--c:${s.c}"><h2>${s.naam}</h2><p>${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)} (${m})</li>`).join('')}</ul><div class="z">${esc(s.zin)}</div></div>`).join('')}
+ <div class="wijzer"><h2>Welke afsluiter past vandaag?</h2><div class="vk"><div>Lastige dag, vol hoofd<br><b>Loslaten</b> of <b>Ontladen</b></div><div>Lastige dag, rustig hoofd<br><b>Waarderen</b> of <b>Contact</b></div><div>Prima dag, vol hoofd<br><b>Klaarzetten</b> of <b>Afmaken</b></div><div>Prima dag, rustig hoofd<br><b>Terugkijken</b></div></div></div></div>
+ <p class="voetje">kamieljacobs.github.io/coaching/dag-afsluiten · CC BY-NC-SA 4.0</p>`;
+if(new URLSearchParams(location.search).has('print'))document.fonts.ready.then(()=>document.body.dataset.ready='1');
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Ontdekkaart** (`kaart/`): 67 prikkelende vragen voor challenges, te bekijken vanuit zes perspectieven (dertien gebieden, grote vragen, wat je doet, inzoomen, tijdlijn, duurzaamheid). Leerlingen zetten vlaggetjes; alles blijft in de browser. Vragen staan in `kaart/prikkels.js`.
 
-- **Dag beginnen** (`dag-beginnen/`): zeven manieren om de schooldag te beginnen, met een korte keuzewijzer (energie en hoofd) en een printbare A4-kaart.
+- **Dag beginnen** (`dag-beginnen/`) en **Dag afsluiten** (`dag-afsluiten/`): elk zeven manieren om de schooldag te beginnen of af te sluiten, met een korte keuzewijzer, een blok over rituelen en een printbare A4-kaart.
 
 ## Komt nog
 

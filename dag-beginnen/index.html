@@ -57,6 +57,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .start li span{color:var(--mute);font-size:13px;margin-left:4px;white-space:nowrap}
 .start .zin{margin-top:10px;font-size:14.5px;font-style:italic;background:var(--soft);border-radius:8px;padding:7px 10px}
 
+.ritueel{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+.ritueel h2{font-size:24px;grid-column:1/-1;margin:0}
+.ritueel ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.ritueel ol li{font-size:15.5px}
+.ritueel ol li b{display:block}
+.ritueel .vb{display:flex;flex-direction:column;gap:8px}
+.ritueel .vb div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.ritueel .vb div span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:780px){.ritueel{grid-template-columns:minmax(0,1fr)}}
+.ander{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ander p{margin:0;font-size:15px;color:var(--mute)}
 .sec h2{font-size:24px;margin:40px 0 8px}
 .print{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-size:15px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
@@ -137,6 +148,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <div class="starts" id="starts"></div>
 
+  <section class="ritueel" aria-labelledby="rt">
+    <h2 id="rt">Maak er een ritueel van</h2>
+    <ol>
+      <li><b>Kies één start die bij je past.</b>Probeer er eerst een paar, en kies dan de start waar je je het beste bij voelt.</li>
+      <li><b>Koppel hem aan een vast moment.</b>Bijvoorbeeld: als ik mijn jas ophang, dan begin ik.</li>
+      <li><b>Doe het elke dag in dezelfde volgorde.</b>Ook als je weinig zin hebt. Juist dan helpt het.</li>
+      <li><b>Kijk na twee weken of het nog past.</b>Zo niet, verander één ding en probeer opnieuw.</li>
+    </ol>
+    <div class="vb">
+      <div>Water halen, drie taken opschrijven, beginnen.<span>Plannen als ritueel</span></div>
+      <div>Rondje bos, kop thee, één minuut uit het raam kijken.<span>Bewegen en waarnemen</span></div>
+      <div>Maatje gedag zeggen, vertellen wat je gaat doen, telefoon weg.<span>Contact en meteen beginnen</span></div>
+    </div>
+  </section>
+
+  <div class="ander"><p>Aan het eind van de dag is er ook een moment om af te sluiten.</p><a class="btn" href="../dag-afsluiten/">Naar Dag afsluiten →</a></div>
+
   <section class="sec">
     <h2>Om te printen</h2>
     <div class="print">
@@ -210,7 +238,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.keuzes button')
 });
 document.querySelectorAll('.keuzes button').forEach(b=>b.setAttribute('aria-pressed','false'));
 /* printkaart */
-document.getElementById('kaart').innerHTML=`<h1>Zo begin ik mijn dag</h1><p class="sub">Kies een start die vandaag bij je past, en neem er vijf minuten voor.</p>
+document.getElementById('kaart').innerHTML=`<h1>Zo begin ik mijn dag</h1><p class="sub">Kies een start die vandaag bij je past, en neem er vijf minuten voor. Doe je het elke dag op dezelfde manier, dan wordt het een ritueel.</p>
  <div class="raster">${S.map(s=>`<div class="blok" style="--c:${s.c}"><h2>${s.naam}</h2><p>${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)} (${m})</li>`).join('')}</ul><div class="z">${esc(s.zin)}</div></div>`).join('')}
  <div class="wijzer"><h2>Welke start past vandaag?</h2><div class="vk"><div>Weinig energie, vol hoofd<br><b>Landen</b> of <b>Waarnemen</b></div><div>Weinig energie, rustig hoofd<br><b>Bewegen</b> of <b>Opladen</b></div><div>Genoeg energie, vol hoofd<br><b>Plannen</b></div><div>Genoeg energie, rustig hoofd<br><b>Meteen beginnen</b> of <b>Contact maken</b></div></div></div></div>
  <p class="voetje">kamieljacobs.github.io/coaching/dag-beginnen · CC BY-NC-SA 4.0</p>`;
