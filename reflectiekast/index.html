@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflectiekast · Coachen</title>
+<meta name="claude:search" content="Een ladekast met reflectiewerkbladen voor leerlingen in het voortgezet onderwijs, verdeeld over zeven laadjes zoals challenges, voortgang, kwaliteiten, motivatie, samenwerken en vooruitkijken. Elk werkblad bestaat in drie niveaus, van veel steun tot zelfstandig reflecteren. Je kiest een laadje en een niveau en bekijkt de A4-bladen met een coachkaart erbij.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig, praktisch, voor een coach die snel het juiste blad pakt
+   IDEA: een metalen ladekast met gekleurde laadjes en labelhouders
+   PICTURE: de kast zelf is de navigatie; open laadje toont A4-bladen als papier
+   COLOUR and TYPE: grafiet kast, elk laadje een eigen kleur; Lexend (leesbaarheid)
+   LAYOUT: kast links, open laadje rechts; onder 760px kast als rij laadjes */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--kast:light-dark(#2c3138,#0c0e11);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;max-width:1360px;margin:0 auto}
+.top h1{font-size:clamp(32px,4vw,46px);font-weight:700;letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:6px;padding:6px 0}.home:hover{color:var(--ink)}
+.acties{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.acties a,.acties button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.acties .hoofd{background:var(--ac);border-color:var(--ac);color:#fff}
+.acties a:focus-visible,.acties button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:16px max(4vw,16px) 56px;max-width:1360px;margin:0 auto;align-items:start}
+.kast{background:var(--kast);border-radius:10px;padding:12px 12px 22px;position:sticky;top:12px;box-shadow:0 14px 0 -6px rgba(0,0,0,.25),0 2px 0 rgba(255,255,255,.06) inset}
+.kast::after{content:"";display:block;height:10px;margin:14px 18px -22px;background:rgba(0,0,0,.35);border-radius:0 0 6px 6px}
+.lade{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;margin:0 0 8px;padding:10px 12px;background:var(--c);cursor:pointer;text-align:left;position:relative;transition:transform .25s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);min-height:62px}
+.lade:last-child{margin-bottom:0}
+.lade:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lade .lab{background:#fff;color:#1d2025;border-radius:3px;padding:5px 9px;font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.lade .lab b{display:block;font-weight:600}
+.lade .lab small{color:#5d636c;font-size:12px}
+.lade .grip{width:46px;height:14px;border-radius:8px;background:linear-gradient(#e9ebee,#9aa1aa);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.lade[aria-pressed=true]{transform:translateX(14px)}
+.lade[aria-pressed=true]::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:14px;background:rgba(0,0,0,.35);border-radius:4px 0 0 4px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.kast{position:static;display:flex;gap:8px;overflow-x:auto;padding:10px;scroll-snap-type:x mandatory}.kast::after{display:none}.lade{flex:0 0 190px;margin:0;scroll-snap-align:start}.lade[aria-pressed=true]{transform:translateY(-4px)}.lade[aria-pressed=true]::before{display:none}}
+</style>
+<header class="top">
+  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Zeven laadjes met werkbladen om leerlingen te laten terugkijken op hun challenges, hun voortgang en zichzelf. Elk blad bestaat in drie niveaus.</p></div>
+</header>
+<div class="wrap">
+<nav class="kast" id="kast" aria-label="Laadjes"></nav>
+<main id="main">
+<style>
+.kop{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.kop h2{font-size:32px;font-weight:700}
+.kop .sub{color:var(--mute);margin-top:6px;max-width:60ch}
+.niv{display:flex;gap:6px;flex-wrap:wrap}
+.niv button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.niv button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.niv button:focus-visible,.blad:focus-visible,.dlg button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}.dots i.on{background:currentColor}
+.coach{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:8px;padding:16px 20px;margin-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;font-size:15px}
+.coach h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.coach p{margin:0}
+.groep{margin-bottom:26px}
+.groep h3{font-size:19px;font-weight:600;margin-bottom:4px}
+.groep>p{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:70ch}
+.rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.blad{border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
+.thumb{aspect-ratio:210/297;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.15),0 8px 20px -10px rgba(0,0,0,.35);background:#fff}
+.thumb .sheet{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.thumb .lines{background:linear-gradient(to bottom,transparent calc(100% - 1.1mm),#c3c7cd calc(100% - 1.1mm)) 0 0/100% 8.2mm repeat-y}
+.blad .cap{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.dlg{position:fixed;inset:0;background:rgba(10,12,15,.78);display:none;z-index:9;padding:16px;overflow:auto}
+.dlg.open{display:block}
+.dlgbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 12px;max-width:900px;color:#fff;align-items:center}
+.dlgbar button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;color:#1d2025;cursor:pointer;font-size:15px}
+.dlgbar span{flex:1 1 200px;text-align:center;font-size:15px}
+.dlgsheet{margin:0 auto;position:relative;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dlgsheet .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<div id="laadje"></div>
+</main>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Werkblad">
+  <div class="dlgbar"><button id="prev">← Vorige</button><span id="dlgtitle"></span><button id="next">Volgende →</button><button id="printblad">Print dit blad</button><button id="close">Sluiten</button></div>
+  <div class="dlgsheet" id="dlgsheet"></div>
+</div>
+
+<style>
+/* ===== Het papieren werkblad (A4) ===== */
+.sheet,.card{position:relative}
+.sheet{width:210mm;height:297mm;padding:13mm 14mm 11mm;background:#fff;color:#1d2025;font:10.5pt/1.4 Lexend,system-ui,sans-serif;display:flex;flex-direction:column;gap:4.2mm;overflow:hidden;--c:#888;--t:color-mix(in srgb,var(--c) 13%,#fff)}
+.sheet *{box-sizing:border-box}
+.sh-head{display:grid;grid-template-columns:1fr auto;gap:2mm 6mm;align-items:end;border-bottom:1.2mm solid var(--c);padding-bottom:2.5mm}
+.sh-head .ld{font-size:8.5pt;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#000);letter-spacing:.02em}
+.sh-head h1{font-size:22pt;font-weight:700;line-height:1.05;margin:.6mm 0 0}
+.sh-niv{display:flex;align-items:center;gap:2mm;font-size:9pt;font-weight:600}
+.sh-niv .dots i{width:3.2mm;height:3.2mm;border-width:.45mm}
+.sh-fields{display:flex;gap:6mm;font-size:9pt;color:#444}
+.sh-fields span{flex:1;border-bottom:.3mm solid #999;padding-bottom:4.5mm}
+.sh-fields span.w2{flex:2}
+.intro{font-size:10pt;background:var(--t);border-radius:2mm;padding:2.4mm 3.5mm;margin:0}
+.q{font-weight:600;font-size:10.5pt;margin:0 0 1.6mm}
+.hint{font-size:8.5pt;color:#5d636c;font-weight:400}
+.lines{background:linear-gradient(to bottom,transparent calc(100% - .3mm),#b9bec5 calc(100% - .3mm)) 0 0/100% 8.2mm repeat-y}
+.box{border:.35mm solid #9aa1aa;border-radius:2mm;position:relative}
+.st{display:flex;flex-direction:column}
+.st .s{font-size:10pt;margin-top:1.2mm}
+.st .s:first-child{margin-top:0}
+.grow{flex:1 1 auto;min-height:0}
+table.tb{width:100%;border-collapse:collapse;font-size:9.5pt;table-layout:fixed}
+.tb th{background:var(--t);text-align:left;font-weight:600;padding:1.6mm 2mm;border:.3mm solid #9aa1aa;vertical-align:bottom;line-height:1.2}
+.tb td{border:.3mm solid #9aa1aa;padding:1.4mm 2mm;vertical-align:top}
+.tb td.lbl{font-size:9.5pt;background:#fafafa}
+.tb .c{text-align:center;vertical-align:middle}
+.ring{display:inline-flex;width:6.2mm;height:6.2mm;border:.35mm solid #777;border-radius:50%;align-items:center;justify-content:center;font-size:8pt;color:#666}
+.chk{display:grid;gap:1.6mm 5mm;font-size:9.8pt}
+.chk div{display:flex;gap:2mm;align-items:flex-start}
+.chk div::before{content:"";flex:none;width:3.8mm;height:3.8mm;border:.35mm solid #666;border-radius:.6mm;margin-top:.6mm}
+.chk .anders{grid-column:1/-1}
+.chk .anders::after{content:"";flex:1;border-bottom:.3mm solid #999;margin-bottom:1mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.tip{font-size:8.8pt;color:#454a52;border-left:1mm solid var(--c);padding:.6mm 0 .6mm 3mm}
+.tip b{font-weight:600}
+.next{border:.5mm solid var(--c);border-radius:2.5mm;padding:2.2mm 3.5mm 0;position:relative}
+.next .q{color:color-mix(in srgb,var(--c) 65%,#000)}
+.words{display:flex;flex-wrap:wrap;gap:1.8mm}
+.words span{border:.3mm solid #9aa1aa;border-radius:4mm;padding:.9mm 3mm;font-size:9.5pt}
+.meter{display:grid;grid-template-columns:52mm 1fr;gap:1mm 4mm;align-items:center;margin-bottom:2.6mm}
+.meter .ml b{display:block;font-weight:600;font-size:10pt}
+.meter .ml span{font-size:8.8pt;color:#555}
+.meter .bar{display:grid;grid-template-columns:repeat(10,1fr);border:.35mm solid #777;border-radius:1.5mm;overflow:hidden;height:9mm}
+.meter .bar i{border-right:.25mm solid #bbb;font-style:normal;font-size:7pt;color:#aaa;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 .8mm .4mm 0}
+.meter .bar i:last-child{border-right:0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:.4mm solid #777;border-radius:2mm;overflow:hidden}
+.quad>div{padding:2mm 3mm;border:.25mm solid #aaa;display:flex;flex-direction:column}
+.quad .qt{font-weight:600;font-size:10pt}
+.quad .qs{font-size:8.6pt;color:#555;margin-bottom:1mm}
+.quad .qx{font-size:8.6pt;color:#777;font-style:italic}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:1;gap:0;border:.3mm dashed #888}
+.card{border:.3mm dashed #888;padding:5mm 5mm 4mm;display:flex;flex-direction:column;gap:2.4mm;font-size:9.5pt}
+.card .ct{font-weight:700;font-size:12pt;border-bottom:.8mm solid var(--c);padding-bottom:1mm;display:flex;justify-content:space-between;align-items:end}
+.card .ct small{font-size:7.5pt;font-weight:600}
+.card .q{font-size:9.5pt;margin-bottom:.8mm}
+.faces{display:flex;gap:3mm}
+.faces svg{width:9mm;height:9mm}
+.cut{font-size:8pt;color:#777;text-align:center;margin:-2mm 0 0}
+.sh-foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:#8a9099;border-top:.25mm solid #ddd;padding-top:1.6mm}
+.svgw svg{display:block;width:100%;height:auto}
+.letter.grow{position:relative}.letter.grow>.lines{position:absolute;inset:3mm 4mm 0;height:auto!important}
+.letter{border:.35mm solid #9aa1aa;border-radius:2mm;padding:3mm 4mm 0}
+.side{display:grid;grid-template-columns:1fr 46mm;gap:5mm}
+.side .aside{background:var(--t);border-radius:2mm;padding:3mm;font-size:9pt}
+.side .aside ul{margin:1mm 0 0;padding-left:4mm}
+.side .aside li{margin-bottom:1.2mm}
+.coachpage h2{font-size:13pt;margin:0 0 1.5mm;font-weight:700}
+.coachpage p,.coachpage li{font-size:10pt;margin:0 0 1.5mm}
+.coachpage ul{margin:0;padding-left:5mm}
+.coachpage .tb td{font-size:9.5pt}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .top,.wrap,.dlg{display:none!important}
+  #printroot{display:block!important}
+  #printroot .sheet{break-after:page;page-break-after:always}
+  #printroot .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+#printroot{display:none}
+</style>
+<div id="printroot"></div>
+
+<script>
+{
+/* ---------- laadjes ---------- */
+const L=[
+ {id:'snel',n:'Snelle kaartjes',k:'#f2b134',kort:'1 minuut, 4 per A4',
+  sub:'Kleine kaartjes voor tussendoor: aan het eind van een dag, bij binnenkomst of vlak voor een coachgesprek.',
+  wanneer:'Dagelijks of wekelijks, als vaste routine. Knip een A4 in vieren.',
+  hoe:'Laat de leerling het kaartje vooraf invullen. Dan begint het coachgesprek meteen bij wat ertoe doet.',
+  tip:'Bewaar de kaartjes in een envelop per leerling: na een paar weken zie je samen een patroon.'},
+ {id:'challenges',n:'Challenges',k:'#e4572e',kort:'voor, tijdens en na',
+  sub:'Voor elke fase van een challenge een blad: plannen, bijsturen en terugblikken. Sluit aan op wat de leerling in LEO zet.',
+  wanneer:'Startblad bij het kiezen, tussenstand halverwege, terugblik en "wat neem ik mee" na de presentatie.',
+  hoe:'Laat de leerling het blad als voorbereiding invullen en bespreek het daarna. De leerling zet daarna zelf de kern in LEO.',
+  tip:'Vraag eerst naar het proces en daarna pas naar het product. Daar zit meestal het leren.'},
+ {id:'voortgang',n:'Voortgang',k:'#17a398',kort:'week en periode',
+  sub:'Bladen om groei zichtbaar te maken: per week, per periode en met bewijs uit eigen werk.',
+  wanneer:'Weekthermometer elke week; groeiladder en bewijsmap rond een rapport of portfoliogesprek.',
+  hoe:'Laat de leerling eerst zelf een score geven en vraag dan naar een concreet voorbeeld. Een score zonder voorbeeld zegt weinig.',
+  tip:'Leg de bladen van een paar weken naast elkaar. Het gesprek gaat dan over het patroon, niet over één slechte week.'},
+ {id:'kwaliteiten',n:'Kwaliteiten',k:'#8c5fb8',kort:'sterke kanten en valkuilen',
+  sub:'De leerling ontdekt eigen kwaliteiten, legt ze naast hoe anderen hem of haar zien en probeert er bewust een in te zetten.',
+  wanneer:'Begin van het jaar, bij een stage of sollicitatie, of na een challenge waarin iets opviel.',
+  hoe:'Vraag altijd door naar een moment waarop de kwaliteit zichtbaar was. Zo wordt een woord een bewijs.',
+  tip:'Het kwaliteitenkwadrant werkt goed als de leerling met iemand botst: de allergie wijst vaak naar de eigen uitdaging.'},
+ {id:'motivatie',n:'Motivatie en leren leren',k:'#2f6db5',kort:'drijfveren en drempels',
+  sub:'Gebaseerd op de zelfdeterminatietheorie (autonomie, competentie, verbondenheid) en op afstand nemen uit Ethan Kross\' Chatter.',
+  wanneer:'Als een leerling vastloopt, uitstelt of "geen zin" heeft, of om te ontdekken wanneer hij of zij het best leert.',
+  hoe:'Gebruik de drie meters als start van het gesprek. De laagste meter wijst naar wat je als coach kunt ondersteunen.',
+  tip:'Bij piekeren werkt "Afstand nemen" vaak beter dan doorvragen: de leerling bekijkt het eigen probleem als dat van een ander.'},
+ {id:'samenwerken',n:'Samenwerken en feedback',k:'#d6457e',kort:'rollen en feedback',
+  sub:'Voor groepswerk en presentaties: welke rol pak ik, hoe ontvang ik feedback en hoe geef ik die zelf.',
+  wanneer:'Bij groepschallenges, na een presentatie of een peerfeedbackronde.',
+  hoe:'Laat leerlingen het blad eerst alleen invullen en daarna in de groep vergelijken.',
+  tip:'Laat "Feedback ontvangen" invullen voordat de leerling reageert. Dat haalt de verdediging eruit.'},
+ {id:'vooruit',n:'Vooruitkijken',k:'#5a9a3a',kort:'doelen en toekomst',
+  sub:'Doelen in kleine stappen, een brief aan jezelf en verkennen wie je wilt worden. Helpt ook bij stage- en profielkeuze.',
+  wanneer:'Begin van een periode, voor een stage of rond profiel- en vervolgkeuze.',
+  hoe:'Bewaar de brief aan jezelf en geef hem terug bij het afgesproken gesprek. Bespreek dan wat uitkwam.',
+  tip:'Vraag bij elk doel: wat is de allereerste stap, en wanneer zet je die precies?'}
+];
+const NIV=['','Start','Verdieping','Expert'];
+const NIVUIT=['','Veel steun: kiezen, kleuren en zinnen afmaken. Weinig schrijven.','Open vragen met voorbeelden. Oorzaak en gevolg, en een volgende stap.','Patronen zien, een model gebruiken en zelf de leervraag stellen.'];
+
+/* ---------- bouwstenen ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
+const face=t=>{const m={blij:'M7 13.2q5 4.6 10 0',neutraal:'M7.4 14.6h9.2',boos:'M7 15.8q5 -4.2 10 0'}[t];return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="#666" stroke-width="1"/><circle cx="8.6" cy="9.4" r="1.15" fill="#666"/><circle cx="15.4" cy="9.4" r="1.15" fill="#666"/><path d="${m}" fill="none" stroke="#666" stroke-width="1.1" stroke-linecap="round"/></svg>`};
+const faces=()=>`<span class="faces">${face('blij')}${face('neutraal')}${face('boos')}</span>`;
+const lines=mm=>`<div class="lines" style="height:${mm}mm"></div>`;
+const B={
+ intro:b=>`<p class="intro">${md(b.x)}</p>`,
+ tip:b=>`<div class="tip">${md(b.x)}</div>`,
+ start:b=>`<div class="st">${b.s.map(s=>`<div class="s">${md(s)}</div>${lines((b.n||2)*8.2)}`).join('')}</div>`,
+ open:b=>`<div class="${b.grow?'grow st':''}">${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}${b.box?`<div class="box ${b.grow?'grow':''}" style="${b.grow?'':'height:'+b.h+'mm'}"></div>`:`<div class="lines ${b.grow?'grow':''}" style="${b.grow?'':'height:'+(b.n||3)*8.2+'mm'}"></div>`}</div>`,
+ check:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="chk" style="grid-template-columns:repeat(${b.cols||2},1fr)">${b.o.map(o=>`<div>${md(o)}</div>`).join('')}${b.other?`<div class="anders">Iets anders:</div>`:''}</div></div>`,
+ scale:b=>{const sm=b.kind==='smiley';const nums=b.max||5;const h=sm?'<th class="c" style="width:38mm">kleur er één</th>':Array.from({length:nums},(_,i)=>`<th class="c" style="width:8mm">${i+1}</th>`).join('');
+   return `<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<table class="tb"><thead><tr><th>${md(b.head||'')}</th>${h}${b.why?`<th style="width:${b.why}mm">${md(b.whyhead||'Waarom? Geef een voorbeeld')}</th>`:''}</tr></thead><tbody>${b.i.map(x=>`<tr style="height:${b.rh||(sm?12:10)}mm"><td class="lbl">${md(x)}</td>${sm?`<td class="c">${faces()}</td>`:Array.from({length:nums},()=>'<td class="c"><span class="ring"></span></td>').join('')}${b.why?'<td></td>':''}</tr>`).join('')}</tbody></table></div>`},
+ table:b=>`<div class="${b.grow?'grow st':''}">${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<table class="tb ${b.grow?'grow':''}" ${b.grow?'style="height:100%"':''}><thead><tr>${b.h.map((x,i)=>`<th ${b.w&&b.w[i]?`style="width:${b.w[i]}mm"`:''}>${md(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows||Array.from({length:b.r||4},()=>'')).map(r=>`<tr style="height:${b.rh||14}mm">${b.h.map((_,i)=>i===0&&r?`<td class="lbl">${md(r)}</td>`:'<td></td>').join('')}</tr>`).join('')}</tbody></table></div>`,
+ two:b=>`<div class="two">${b.c.map(r).join('')}</div>`,
+ three:b=>`<div class="three">${b.c.map(r).join('')}</div>`,
+ words:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="words">${b.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`,
+ meters:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}${b.m.map(m=>`<div class="meter"><div class="ml"><b>${md(m[0])}</b><span>${md(m[1])}</span></div><div class="bar">${Array.from({length:10},(_,i)=>`<i>${i+1}</i>`).join('')}</div></div>`).join('')}</div>`,
+ quad:b=>`<div>${b.q?`<p class="q">${md(b.q)}</p>`:''}<div class="quad" style="grid-template-rows:repeat(${Math.ceil(b.c.length/2)},${b.h||38}mm)">${b.c.map(c=>`<div><span class="qt">${md(c[0])}</span><span class="qs">${md(c[1]||'')}</span>${c[2]?`<span class="qx">${md(c[2])}</span>`:''}</div>`).join('')}</div></div>`,
+ next:b=>`<div class="next"><p class="q">${md(b.x||'Mijn volgende stap')}</p>${lines((b.n||1)*8.2)}</div>`,
+ lines:b=>`<div class="${b.grow?'grow st':''}">${b.q?`<p class="q">${md(b.q)}</p>`:''}<div class="letter ${b.grow?'grow':''}"><div class="lines" style="height:${b.grow?'100%':(b.n||10)*8.2+'mm'}"></div></div></div>`,
+ side:b=>`<div class="side ${b.grow?'grow':''}" ${b.grow?'style="display:grid"':''}>${r(b.main)}<div class="aside"><b>${md(b.title)}</b><ul>${b.li.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></div>`,
+ svg:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="svgw">${SV[b.f](b)}</div></div>`,
+ cards:b=>`<p class="cut">✂ Knip langs de stippellijnen: vier kaartjes per blad</p><div class="cards">${Array.from({length:4},()=>`<div class="card"><div class="ct"><span>${md(b.title)}</span><small>${dots(b.niv)}</small></div><div class="sh-fields" style="font-size:8pt"><span>Naam</span><span>Datum</span></div>${b.c.map(r).join('')}</div>`).join('')}</div>`,
+ mini:b=>`<div><p class="q">${md(b.q)}</p>${b.f?faces():''}${b.sc?`<div style="display:flex;gap:2.5mm;align-items:center;font-size:8pt;color:#555">${esc(b.sc[0])}${[1,2,3,4,5].map(i=>`<span class="ring">${i}</span>`).join('')}${esc(b.sc[1])}</div>`:''}${b.o?`<div class="chk" style="grid-template-columns:1fr 1fr;font-size:8.8pt;gap:1.2mm 3mm">${b.o.map(o=>`<div>${md(o)}</div>`).join('')}</div>`:''}${b.n?lines(b.n*8.2):''}</div>`
+};
+const r=b=>B[b.t](b);
+const dots=n=>`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+
+/* ---------- tekeningen ---------- */
+const SV={
+ curve:b=>{const W=180,H=b.h||70,x0=14,y0=6,yb=H-10;let s=`<svg viewBox="0 0 ${W} ${H}" style="font-family:Lexend,sans-serif">`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${yb}" stroke="#555" stroke-width=".5"/><line x1="${x0}" y1="${yb}" x2="${W-4}" y2="${yb}" stroke="#555" stroke-width=".5"/>`;
+  for(let i=1;i<4;i++){const y=y0+(yb-y0)*i/4;s+=`<line x1="${x0}" y1="${y}" x2="${W-4}" y2="${y}" stroke="#ccc" stroke-width=".3" stroke-dasharray="1 1.4"/>`}
+  const xs=b.x||['begin','eind'];xs.forEach((t,i)=>{const x=x0+(W-4-x0)*(xs.length===1?0:i/(xs.length-1));s+=`<text x="${x}" y="${H-3}" font-size="3.4" fill="#444" text-anchor="${i===0?'start':i===xs.length-1?'end':'middle'}">${esc(t)}</text>`});
+  s+=`<text x="${x0-2}" y="${y0+3}" font-size="3.4" fill="#444" text-anchor="end">${esc(b.y[0])}</text><text x="${x0-2}" y="${yb}" font-size="3.4" fill="#444" text-anchor="end">${esc(b.y[1])}</text>`;
+  if(b.mid)s+=`<text x="${x0-2}" y="${(y0+yb)/2+1}" font-size="3.4" fill="#444" text-anchor="end">${esc(b.mid)}</text>`;
+  return s+'</svg>'},
+ ladder:b=>{const st=b.s,W=180,n=st.length,sw=(W-2)/n,H=b.h||74,base=19,inc=(H-3-base)/Math.max(1,n-1);let s=`<svg viewBox="0 0 ${W} ${H}" style="font-family:Lexend,sans-serif">`;
+  st.forEach((t,i)=>{const x=1+i*sw,hh=base+i*inc,top=H-1-hh;s+=`<rect x="${x}" y="${top}" width="${sw-1.5}" height="${hh}" rx="1.4" fill="var(--t)" stroke="#888" stroke-width=".4"/><text x="${x+2}" y="${top+4.6}" font-size="3.3" font-weight="600" fill="#333">${i+1}</text>`;
+   const words=t.split(' ');let line='',ly=top+9.4;const out=[];words.forEach(w=>{if((line+' '+w).trim().length>(b.wrap||15)){out.push(line);line=w}else line=(line+' '+w).trim()});out.push(line);out.forEach((l,j)=>s+=`<text x="${x+2}" y="${ly+j*4}" font-size="3" fill="#333">${esc(l)}</text>`)});
+  return s+'</svg>'},
+ venn:b=>{const W=180,H=b.h||96;const R=H*0.32;const cx=W/2,cy=H/2+3,d=R*0.62;const C=[[cx-d,cy-d*0.55],[cx+d,cy-d*0.55],[cx,cy+d*0.6]];let s=`<svg viewBox="0 0 ${W} ${H}" style="font-family:Lexend,sans-serif">`;
+  C.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="var(--c)" fill-opacity=".08" stroke="#777" stroke-width=".45"/>`);
+  const lp=[[2,8,'start'],[W-2,8,'end'],[cx+R*0.95,H-4,'start']];
+  b.l.forEach((t,i)=>s+=`<text x="${lp[i][0]}" y="${lp[i][1]}" font-size="3.8" font-weight="600" fill="#333" text-anchor="${lp[i][2]}">${esc(t)}</text>`);
+  s+=`<text x="${cx}" y="${cy+1}" font-size="2.9" fill="#666" text-anchor="middle">${esc(b.mid||'')}</text>`;
+  return s+'</svg>'},
+ stairs:b=>{const W=180,H=b.h||86,n=b.n||4,sw=(W-30)/n,step=(H-16)/(n+0.3);let s=`<svg viewBox="0 0 ${W} ${H}" style="font-family:Lexend,sans-serif">`;
+  for(let i=0;i<n;i++){const x=1+i*sw,y=H-2-(i+1)*step;s+=`<path d="M${x} ${H-2} V${y} H${x+sw}" fill="none" stroke="#666" stroke-width=".6"/><rect x="${x+1.5}" y="${y+2}" width="${sw-3}" height="${step-4}" rx="1.2" fill="none" stroke="#aaa" stroke-width=".35" stroke-dasharray="1.2 1"/><text x="${x+3}" y="${y+6}" font-size="3.2" fill="#555">${b.lab?esc(b.lab[i]):'stap '+(i+1)}</text>`}
+  const fx=1+n*sw,fy=H-2-(n+0.3)*step;s+=`<path d="M${fx-sw} ${fy+0.3*step} H${fx}" stroke="#666" stroke-width=".6"/><line x1="${fx+2}" y1="${fy+0.3*step}" x2="${fx+2}" y2="${fy-8}" stroke="#444" stroke-width=".6"/><path d="M${fx+2} ${fy-8} l14 3.5 l-14 3.5z" fill="var(--c)"/><rect x="${fx-2}" y="${fy+0.3*step+2}" width="${W-fx+1}" height="${H-fy-0.3*step-4}" rx="1.4" fill="var(--t)" stroke="#888" stroke-width=".4"/><text x="${fx}" y="${fy+0.3*step+7}" font-size="3.4" font-weight="600" fill="#333">${esc(b.doel||'Mijn doel')}</text>`;
+  return s+'</svg>'},
+ continuum:b=>{const W=180,H=b.h||40,n=b.s.length,w=(W-2)/n;let s=`<svg viewBox="0 0 ${W} ${H}" style="font-family:Lexend,sans-serif"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--c)" stop-opacity=".35"/></linearGradient></defs><rect x="1" y="1" width="${W-2}" height="${H-12}" rx="2" fill="url(#cg)" stroke="#888" stroke-width=".4"/>`;
+  b.s.forEach((t,i)=>{const x=1+i*w;if(i)s+=`<line x1="${x}" y1="1" x2="${x}" y2="${H-11}" stroke="#aaa" stroke-width=".3"/>`;const ws=t.split(' ');let line='',out=[];ws.forEach(q=>{if((line+' '+q).trim().length>17){out.push(line);line=q}else line=(line+' '+q).trim()});out.push(line);out.forEach((l,j)=>s+=`<text x="${x+2}" y="${6+j*3.7}" font-size="3" fill="#333">${esc(l)}</text>`);s+=`<circle cx="${x+w/2}" cy="${H-16}" r="2.6" fill="#fff" stroke="#777" stroke-width=".35"/>`});
+  s+=`<text x="2" y="${H-3}" font-size="3" fill="#555">${esc(b.a)}</text><text x="${W-2}" y="${H-3}" font-size="3" fill="#555" text-anchor="end">${esc(b.b)}</text>`;
+  return s+'</svg>'}
+};
+
+/* ---------- werkbladen ---------- */
+/* elk type: id, laadje, titel, doel (voor de coach), niv:{1:{f,blocks},2:...,3:...} */
+const T=[];const add=(lad,id,titel,doel,niv)=>T.push({lad,id,titel,doel,niv});
+const F2=['Naam','Datum'],FC=['Naam','Datum','Challenge'];
+
+/* === Laadje 0: snelle kaartjes === */
+add('snel','exit','Exit-ticket','Kort terugkijken op de dag en de volgende stap vastleggen.',{
+1:{cards:[{t:'mini',q:'Vandaag heb ik gewerkt aan…',n:1},{t:'mini',q:'Dat ging:',f:1},{t:'mini',q:'Morgen ga ik…',n:1}]},
+2:{cards:[{t:'mini',q:'Het belangrijkste dat ik vandaag deed:',n:1},{t:'mini',q:'Dit lukte (of niet), omdat…',n:2},{t:'mini',q:'Mijn eerste stap morgen:',n:1}]},
+3:{cards:[{t:'mini',q:'Wat weet of kan ik nu dat ik vanochtend nog niet wist?',n:2},{t:'mini',q:'Welke keuze maakte vandaag het verschil?',n:1},{t:'mini',q:'Wat zou ik nu anders aanpakken?',n:1}]}});
+add('snel','stemming','Stemmingscheck','Bij binnenkomst peilen hoe een leerling erbij zit, zodat je weet wat er nodig is.',{
+1:{cards:[{t:'mini',q:'Hoe voel je je nu?',f:1},{t:'mini',q:'Wat helpt jou vandaag?',o:['rustige plek','uitleg','even praten','gewoon starten']},{t:'mini',q:'Wil je nog iets kwijt?',n:1}]},
+2:{cards:[{t:'mini',q:'Mijn energie',sc:['leeg','vol']},{t:'mini',q:'Mijn focus',sc:['overal','scherp']},{t:'mini',q:'Wat heb je vandaag nodig om goed te werken?',n:2},{t:'mini',q:'Waar let je vandaag op?',n:1}]},
+3:{cards:[{t:'mini',q:'Welk gevoel is er nu het sterkst? Geef het een naam.',n:1},{t:'mini',q:'Waar komt het vandaan, denk je?',n:1},{t:'mini',q:'Wat betekent dit voor hoe je vandaag werkt?',n:2}]}});
+add('snel','gesprek','Gespreksstarter','Voor een coachgesprek: de leerling bepaalt vooraf waar het over gaat.',{
+1:{cards:[{t:'mini',q:'Ik wil praten over:',o:['mijn challenge','mijn planning','school en vakken','iets met anderen','iets thuis','iets anders']},{t:'mini',q:'Het belangrijkste is:',n:2}]},
+2:{cards:[{t:'mini',q:'Dit gaat goed:',n:1},{t:'mini',q:'Hier loop ik vast:',n:1},{t:'mini',q:'Hier wil ik hulp bij:',n:2}]},
+3:{cards:[{t:'mini',q:'Mijn vraag voor dit gesprek:',n:2},{t:'mini',q:'Dit heb ik zelf al geprobeerd:',n:1},{t:'mini',q:'Na dit gesprek wil ik weten of kunnen:',n:1}]}});
+
+/* === Laadje 1: challenges === */
+add('challenges','start','Startblad','Voor de start: wat ga ik doen, waarom en wat heb ik nodig?',{
+1:{f:FC,b:[{t:'intro',x:'Vul dit in *voordat* je begint aan je challenge. Zet daarna je plan in LEO.'},
+ {t:'start',s:['Mijn challenge gaat over…','Ik kies dit omdat…','Aan het eind wil ik laten zien…'],n:2},
+ {t:'check',q:'Wat heb ik nodig?',hint:'Kruis aan.',o:['internet en een laptop','boeken of artikelen','materiaal om iets te maken','iemand die er veel van weet','hulp van mijn coach','tijd in een werkruimte'],cols:2,other:1},
+ {t:'two',c:[{t:'open',q:'Wie kan mij helpen?',n:2},{t:'open',q:'Wanneer is het af?',n:2}]},
+ {t:'tip',x:'*Tip:* lukt het niet om "Ik kies dit omdat…" af te maken? Kies dan misschien een andere challenge.'}]},
+2:{f:FC,b:[{t:'intro',x:'Een goed plan scheelt later veel zoeken. Vul dit in en bespreek het met je coach voordat je het in LEO zet.'},
+ {t:'open',q:'Mijn doel of onderzoeksvraag',hint:'Wat wil ik aan het eind weten of kunnen?',n:2},
+ {t:'two',c:[{t:'open',q:'Wat weet ik er al van?',n:3},{t:'open',q:'Wat wil ik leren?',n:3}]},
+ {t:'table',q:'Hoe weet ik dat mijn eindproduct goed is?',hint:'Schrijf drie eisen op.',h:['Mijn eindproduct is goed als…'],r:3,rh:9},
+ {t:'table',q:'Planning',h:['Week','Wat ga ik doen?','Klaar?'],w:[22,null,20],r:4,rh:10},
+ {t:'open',q:'Wie of wat heb ik nodig?',n:1}]},
+3:{f:FC,b:[{t:'intro',x:'Ontwerp je challenge als een klein onderzoek. Een scherpe leervraag maakt de rest makkelijker.'},
+ {t:'open',q:'Mijn leervraag',n:2},
+ {t:'check',q:'Check je leervraag',o:['Het antwoord staat niet zomaar op één website.','Ik kan hem in de tijd beantwoorden die ik heb.','Er zit iets in wat ik nog niet kan.','Iemand anders heeft er ook iets aan.'],cols:2},
+ {t:'two',c:[{t:'open',q:'Waarom deze vraag?',hint:'Koppel aan een vak, een eerdere challenge of je toekomst.',n:3},{t:'open',q:'Wie is de expert buiten school?',hint:'Wie kun je benaderen?',n:3}]},
+ {t:'table',q:'Succescriteria',h:['Voor mijn product','Voor mijn proces (hoe ik werk)'],r:3,rh:9},
+ {t:'table',q:'Wat kan er misgaan?',h:['Risico','Plan B'],r:2,rh:10},
+ {t:'next',x:'Mijn eerste stap, en wanneer ik die zet'}]}});
+add('challenges','tussen','Tussenstand','Halverwege stilstaan: ligt de challenge nog op koers en wat stuur je bij?',{
+1:{f:FC,b:[{t:'intro',x:'Je bent ongeveer halverwege. Kijk even hoe het gaat.'},
+ {t:'scale',kind:'smiley',q:'Hoe gaat het?',head:'',i:['Ik weet wat ik moet doen.','Ik ben op tijd met mijn planning.','Ik vind mijn challenge nog leuk.','Ik krijg genoeg hulp.']},
+ {t:'start',s:['Dit is al af:','Hier loop ik vast:','Daarom ga ik nu…'],n:2},
+ {t:'tip',x:'*Tip:* zit je vast? Vraag het iemand vandaag nog, niet pas volgende week.'}]},
+2:{f:FC,b:[{t:'intro',x:'Een tussenstand is geen cijfer. Het gaat erom dat je op tijd bijstuurt.'},
+ {t:'svg',f:'ladder',q:'Hoe ver ben ik?',hint:'Kleur de trap tot waar je nu bent.',s:['Plan staat','Info verzameld','Eerste versie','Feedback gekregen','Verbeterd','Klaar om te laten zien'],h:44,wrap:12},
+ {t:'table',h:['Wat had ik gepland?','Wat heb ik gedaan?'],r:3,rh:10},
+ {t:'open',q:'Wat werkt goed in mijn aanpak?',n:2},
+ {t:'open',q:'Waar zit ik vast, en wat probeer ik daaraan te doen?',n:2},
+ {t:'check',q:'Moet mijn plan anders?',o:['Nee, ik ga door zoals gepland.','Ja, dit verander ik:'],cols:1},
+ {t:'open',n:1}]},
+3:{f:FC,b:[{t:'intro',x:'Toets je voortgang aan je eigen succescriteria. Durf je plan aan te passen als je iets nieuws hebt ontdekt.'},
+ {t:'table',q:'Mijn succescriteria nu',h:['Criterium','Waar sta ik?','Bewijs'],r:3,rh:13},
+ {t:'two',c:[{t:'open',q:'Klopt mijn leervraag nog?',hint:'Scherper, breder of anders?',n:3},{t:'open',q:'Welke verwachting bleek niet te kloppen?',n:3}]},
+ {t:'open',q:'Van wie haal ik nu feedback, en waarop precies?',n:2},
+ {t:'open',q:'Wat stuur ik bij, en waarom?',n:3}]}});
+add('challenges','terug','Terugblik','Na afloop: wat heb ik gemaakt, hoe ging het maken en wat heb ik geleerd?',{
+1:{f:FC,b:[{t:'intro',x:'Je challenge is klaar. Kijk terug op wat je hebt gedaan.'},
+ {t:'scale',kind:'smiley',q:'Hoe kijk je terug?',i:['Ik ben tevreden over mijn eindproduct.','Ik heb goed gewerkt.','Ik heb iets nieuws geleerd.']},
+ {t:'start',s:['Ik ben trots op…','Dit was moeilijk:','Dit heb ik geleerd:','Volgende keer doe ik…'],n:2}]},
+2:{f:FC,b:[{t:'intro',x:'Kijk apart naar je *product* (wat je maakte) en je *proces* (hoe je werkte). Allebei zijn belangrijk.'},
+ {t:'two',c:[{t:'open',q:'Wat heb ik gemaakt?',hint:'Mijn product',n:4},{t:'open',q:'Hoe ging het maken?',hint:'Mijn proces',n:4}]},
+ {t:'table',q:'Mijn eisen van het startblad',h:['Eis','Gehaald?','Hoe zie je dat?'],w:[null,22,null],r:3,rh:10},
+ {t:'two',c:[{t:'open',q:'Wat heb ik geleerd over het onderwerp?',n:3},{t:'open',q:'Wat heb ik geleerd over mezelf?',n:3}]},
+ {t:'next',x:'Wat neem ik mee naar mijn volgende challenge?'}]},
+3:{f:FC,b:[{t:'intro',x:'Gebruik de vijf stappen van Korthagen. Elke stap gaat iets dieper.'},
+ {t:'open',q:'1  Wat wilde ik, en wat heb ik gedaan?',n:2},
+ {t:'table',q:'2  Terugkijken op een belangrijk moment',h:['Wat dacht ik?','Wat voelde ik?','Wat wilde ik?'],r:1,rh:22},
+ {t:'open',q:'3  Wat is de kern? Wat maakte het verschil?',n:2},
+ {t:'open',q:'4  Welke andere aanpakken waren er? Wat zijn de voor- en nadelen?',n:2},
+ {t:'open',q:'5  Wat ga ik uitproberen, en wanneer?',n:2},
+ {t:'open',q:'Lijkt dit op een eerdere challenge? Welk patroon zie ik bij mezelf?',n:2}]}});
+add('challenges','tijdlijn','Challenge-tijdlijn','De challenge als lijn tekenen: waar zaten de toppen en de dips?',{
+1:{f:FC,b:[{t:'intro',x:'Teken een lijn: hoe voelde jij je tijdens je challenge? Ging het goed, dan gaat de lijn omhoog.'},
+ {t:'svg',f:'curve',y:['super','slecht'],x:['begin','midden','eind'],h:82},
+ {t:'two',c:[{t:'open',q:'De top: wat gebeurde er?',n:4},{t:'open',q:'De dip: wat gebeurde er?',n:4}]},
+ {t:'open',q:'Wat hielp jou om uit de dip te komen?',n:2}]},
+2:{f:FC,b:[{t:'intro',x:'Teken hoe jouw challenge verliep. Zet bij vier belangrijke momenten de letters A, B, C en D.'},
+ {t:'svg',f:'curve',y:['goed','lastig'],x:['start','week 2','week 4','week 6','eind'],h:74},
+ {t:'table',h:['','Wat gebeurde er?','Wat deed ik toen?'],w:[10,null,null],rows:['A','B','C','D'],rh:13},
+ {t:'open',q:'Wat zegt deze lijn over hoe ik werk?',n:2}]},
+3:{f:FC,b:[{t:'intro',x:'Teken twee lijnen: je *motivatie* (doorgetrokken lijn) en je *voortgang* (stippellijn).'},
+ {t:'svg',f:'curve',y:['hoog','laag'],x:['start','eind'],h:74},
+ {t:'open',q:'Waar liepen de lijnen uit elkaar? Hoe kwam dat?',n:3},
+ {t:'open',q:'Wat was het keerpunt van je challenge?',n:2},
+ {t:'open',q:'Wat zou je met deze kennis anders plannen?',n:3}]}});
+add('challenges','mee','Wat neem ik mee?','Eén les uit de challenge vastzetten voor de volgende.',{
+1:{f:FC,b:[{t:'intro',x:'Wat neem je mee naar je volgende challenge?'},
+ {t:'open',q:'Dit ging goed. Dit doe ik de volgende keer weer:',box:1,h:62},
+ {t:'open',q:'Dit doe ik de volgende keer anders:',box:1,h:62},
+ {t:'check',o:['Ik heb dit ook in LEO gezet.'],cols:1}]},
+2:{f:FC,b:[{t:'intro',x:'Gebruik *Doorgaan, Stoppen, Beginnen*: drie korte lijstjes voor je volgende challenge.'},
+ {t:'three',c:[{t:'open',q:'Doorgaan',hint:'werkte goed',box:1,h:96},{t:'open',q:'Stoppen',hint:'hielp niet',box:1,h:96},{t:'open',q:'Beginnen',hint:'wil ik proberen',box:1,h:96}]},
+ {t:'next',x:'Welke van deze punten kies ik als eerste? Hoe ga ik dat doen?',n:2}]},
+3:{f:FC,b:[{t:'intro',x:'Maak van je ervaring een *leerprincipe*: een regel die je in een nieuwe situatie kunt testen.'},
+ {t:'open',q:'Mijn leerprincipe',hint:'Als ik …, dan …, omdat …',n:3},
+ {t:'open',q:'Bewijs uit deze challenge',n:3},
+ {t:'open',q:'Wanneer en hoe test ik dit principe in mijn volgende challenge?',n:3},
+ {t:'open',q:'Hoe weet ik straks of mijn principe klopt?',n:2}]}});
+
+/* === Laadje 2: voortgang === */
+add('voortgang','thermo','Weekthermometer','Wekelijks kort meten hoe het gaat, en waarom.',{
+1:{f:['Naam','Week'],b:[{t:'intro',x:'Hoe ging jouw week? Kleur bij elke zin één gezichtje.'},
+ {t:'scale',kind:'smiley',i:['Ik heb mijn best gedaan.','Ik kon me goed concentreren.','Ik had plezier op school.','Ik heb gedaan wat ik had gepland.','Ik heb hulp gevraagd als ik iets niet snapte.']},
+ {t:'open',q:'Wat ging deze week het best?',n:2},
+ {t:'open',q:'Wat wil ik volgende week beter doen?',n:2}]},
+2:{f:['Naam','Week'],b:[{t:'intro',x:'Geef jezelf een score van 1 (helemaal niet) tot 5 (helemaal wel). Schrijf erbij waarom.'},
+ {t:'scale',i:['Inzet','Concentratie','Plezier','Planning gehaald','Hulp gevraagd'],why:72,rh:13},
+ {t:'open',q:'Welke score wil ik volgende week hoger hebben, en hoe pak ik dat aan?',n:3}]},
+3:{f:['Naam','Week'],b:[{t:'intro',x:'Houd je week per dag bij en zoek daarna naar het patroon.'},
+ {t:'table',h:['Dag','Energie 1–5','Focus 1–5','Waar werkte ik aan?','Wat beïnvloedde mijn focus?'],w:[18,20,20,null,null],rows:['ma','di','wo','do','vr'],rh:12},
+ {t:'open',q:'Welk patroon zie ik?',n:2},
+ {t:'open',q:'Wat zegt dit over wanneer en waar ik het best werk?',n:2},
+ {t:'next',x:'Wat pas ik daarom aan in mijn planning?'}]}});
+add('voortgang','plan','Plan en werkelijkheid','Vergelijken wat gepland was met wat er gebeurde.',{
+1:{f:['Naam','Week'],b:[{t:'intro',x:'Wat had je gepland? Is het gelukt? Zet een ✓ of een ✗.'},
+ {t:'table',h:['Wat had ik gepland?','Gelukt?'],w:[null,24],r:5,rh:12},
+ {t:'check',q:'Wat zat in de weg?',hint:'Kruis aan.',o:['mijn telefoon of andere afleiding','het was te moeilijk','ik had te weinig tijd','ik was het vergeten','ik had geen zin','ik wist niet hoe ik moest beginnen'],cols:2,other:1},
+ {t:'next',x:'Volgende week doe ik dit anders:'}]},
+2:{f:['Naam','Week'],b:[{t:'intro',x:'Vergelijk je planning met wat je echt hebt gedaan. Kijk vooral naar het verschil.'},
+ {t:'table',h:['Gepland','Gedaan','Verschil: hoe kwam dat?'],r:5,rh:13},
+ {t:'scale',q:'Was mijn planning realistisch?',i:['Ik had genoeg tijd ingepland.','Ik wist bij elke taak wat ik moest doen.'],rh:10},
+ {t:'open',q:'Wat pas ik aan in mijn volgende planning?',n:2}]},
+3:{f:['Naam','Periode'],b:[{t:'intro',x:'Veel mensen schatten te laag in hoe lang iets duurt. Onderzoek of jij dat ook doet.'},
+ {t:'table',h:['Taak','Geschatte tijd','Echte tijd','Verschil'],w:[null,28,28,22],r:5,rh:11},
+ {t:'open',q:'Wat valt op? Plan ik te optimistisch of juist te ruim?',n:2},
+ {t:'table',q:'Maak drie als-dan-plannen voor je valkuilen',hint:'Bijvoorbeeld: als ik mijn telefoon pak, dan leg ik hem in mijn tas.',h:['Als…','dan…'],r:3,rh:10},
+ {t:'next',x:'Hoeveel extra tijd plan ik voortaan in? Waarom zoveel?'}]}});
+add('voortgang','ladder','Groeiladder','Groei op een vaardigheid zichtbaar maken.',{
+1:{f:['Naam','Datum','Vaardigheid'],b:[{t:'intro',x:'Kies een vaardigheid, bijvoorbeeld plannen, presenteren of samenwerken. Kleur in welke trede je *eerst* stond en zet een ster op waar je *nu* staat.'},
+ {t:'svg',f:'ladder',s:['Ik kan het nog niet.','Ik kan het met veel hulp.','Ik kan het met een beetje hulp.','Ik kan het zelf.','Ik kan het iemand anders leren.'],h:80},
+ {t:'open',q:'Wat hielp mij om omhoog te komen?',n:3},
+ {t:'open',q:'Wat heb ik nodig voor de volgende trede?',n:3}]},
+2:{f:['Naam','Datum'],b:[{t:'intro',x:'Kies twee vaardigheden. Zet een rondje op waar je stond en een ster op waar je nu staat. Laat met bewijs zien dat het klopt.'},
+ {t:'svg',f:'ladder',q:'Vaardigheid 1: ____________________________',s:['nog niet','met veel hulp','met een beetje hulp','zelfstandig','kan het uitleggen'],h:40,wrap:12},
+ {t:'open',q:'Bewijs',hint:'Wanneer liet je dit zien?',n:2},
+ {t:'svg',f:'ladder',q:'Vaardigheid 2: ____________________________',s:['nog niet','met veel hulp','met een beetje hulp','zelfstandig','kan het uitleggen'],h:40,wrap:12},
+ {t:'open',q:'Bewijs',hint:'Wanneer liet je dit zien?',n:2}]},
+3:{f:['Naam','Datum','Vaardigheid'],b:[{t:'intro',x:'Maak je eigen ladder. Beschrijf vier niveaus van een vaardigheid zo dat iemand anders kan zien wat het verschil is.'},
+ {t:'table',h:['Niveau','Zo ziet het eruit (gedrag dat je kunt zien)'],w:[24,null],rows:['1','2','3','4'],rh:16},
+ {t:'two',c:[{t:'open',q:'Waar sta ik nu? Welk bewijs heb ik?',n:4},{t:'open',q:'Wie kijkt mee en is het met me eens?',n:4}]},
+ {t:'next',x:'Wat doe ik om een niveau hoger te komen?',n:2}]}});
+add('voortgang','periode','Periodeterugblik','Aan het eind van een periode samenvatten wat er gebeurde.',{
+1:{f:['Naam','Periode'],b:[{t:'intro',x:'Kijk terug op de afgelopen periode met 3-2-1.'},
+ {t:'start',s:['*3* dingen die gelukt zijn:'],n:3},
+ {t:'start',s:['*2* dingen die ik heb geleerd:'],n:2},
+ {t:'start',s:['*1* ding dat ik anders wil doen:'],n:1},
+ {t:'scale',kind:'smiley',q:'Hoe kijk ik terug op deze periode?',i:['Mijn challenges','Samenwerken met anderen','Mijn planning']}]},
+2:{f:['Naam','Periode'],b:[{t:'intro',x:'Geef elk onderdeel een score van 1 tot 5 en schrijf er een voorbeeld bij.'},
+ {t:'scale',i:['Challenges','Vakken en kennis','Plannen','Samenwerken','Zelfstandig werken'],why:72,whyhead:'Voorbeeld',rh:12},
+ {t:'two',c:[{t:'open',q:'Mijn grootste stap vooruit',n:3},{t:'open',q:'Wat ik nog lastig vind',n:3}]},
+ {t:'next',x:'Mijn doel voor de volgende periode'}]},
+3:{f:['Naam','Periode'],b:[{t:'intro',x:'Vergelijk jezelf nu met jezelf aan het begin van de periode.'},
+ {t:'table',h:['Onderdeel','Toen','Nu','Bewijs'],w:[32,null,null,null],rows:['Kennis','Vaardigheden','Werkhouding','Samenwerken'],rh:17},
+ {t:'open',q:'Wat verraste me over mezelf?',n:2},
+ {t:'open',q:'Welke keuze had het meeste effect op mijn groei?',n:2},
+ {t:'next',x:'Waar wil ik volgende periode echt het verschil maken?'}]}});
+add('voortgang','bewijs','Bewijsmap','Groei laten zien met concreet werk.',{
+1:{f:['Naam','Datum'],b:[{t:'intro',x:'Kies iets wat je gemaakt hebt en waar je trots op bent.'},
+ {t:'open',q:'Dit heb ik gemaakt',hint:'Teken het, plak er een foto in of schrijf het op.',box:1,h:100},
+ {t:'start',s:['Dit laat zien dat ik kan…','Eerst kon ik dat nog niet zo goed, want…'],n:2}]},
+2:{f:['Naam','Datum'],b:[{t:'intro',x:'Verzamel drie stukjes bewijs uit je werk. Leg bij elk bewijs uit wat het laat zien.'},
+ {t:'table',h:['Bewijs','Wat laat het zien?','Hoe ben ik gegroeid?'],r:3,rh:44},
+ {t:'open',q:'Welk bewijs vind ik het sterkst, en waarom?',n:2}]},
+3:{f:['Naam','Datum'],b:[{t:'intro',x:'Onderbouw een uitspraak over je eigen groei, zoals in een betoog: met bewijs, een kanttekening en een oordeel van iemand anders.'},
+ {t:'open',q:'Mijn bewering',hint:'Ik ben gegroeid in …',n:2},
+ {t:'table',h:['Bewijs','Waarom is dit sterk bewijs?'],r:3,rh:17},
+ {t:'open',q:'Wat spreekt mijn bewering (deels) tegen?',n:2},
+ {t:'open',q:'Wat zegt iemand anders erover? Wie?',n:2}]}});
+
+/* === Laadje 3: kwaliteiten === */
+const W1=['behulpzaam','eerlijk','grappig','creatief','doorzetter','rustig','nieuwsgierig','netjes','sportief','handig','zorgzaam','vrolijk','goede luisteraar','durft veel','geduldig','precies','sociaal','slim met techniek','denkt na','vriendelijk','sterk','betrouwbaar','geeft niet op','helpt anderen'];
+const W2=['analytisch','betrouwbaar','creatief','doelgericht','empathisch','enthousiast','flexibel','geduldig','humoristisch','initiatiefrijk','kritisch','leergierig','loyaal','moedig','nauwkeurig','onafhankelijk','optimistisch','oplossingsgericht','rustig','sociaal','standvastig','tactvol','vasthoudend','verantwoordelijk','zelfstandig','zorgvuldig','overtuigend','behulpzaam','georganiseerd','origineel'];
+add('kwaliteiten','kaart','Kwaliteitenkaart','Eigen kwaliteiten kiezen en koppelen aan echte momenten.',{
+1:{f:F2,b:[{t:'intro',x:'Omcirkel drie woorden die bij jou passen.'},
+ {t:'words',w:W1},
+ {t:'start',s:['1  Ik ben ______________ . Dat liet ik zien toen…','2  Ik ben ______________ . Dat liet ik zien toen…','3  Ik ben ______________ . Dat liet ik zien toen…'],n:3}]},
+2:{f:F2,b:[{t:'intro',x:'Omcirkel vijf kwaliteiten die bij je passen. Kies er daarna drie en laat zien wanneer je ze gebruikte.'},
+ {t:'words',w:W2},
+ {t:'table',h:['Kwaliteit','Moment waarop ik dit liet zien','Wie zag het?'],w:[38,null,34],r:3,rh:22},
+ {t:'open',q:'Welke kwaliteit gebruik ik nog te weinig?',n:2}]},
+3:{f:F2,b:[{t:'intro',x:'Kies drie kernkwaliteiten en zet ze op volgorde. Bedenk ook wanneer een kwaliteit omslaat in een valkuil.'},
+ {t:'words',w:W2},
+ {t:'table',h:['','Kwaliteit','Hier werkt het goed','Hier wordt het een valkuil'],w:[10,36,null,null],rows:['1','2','3'],rh:24},
+ {t:'open',q:'Welke kwaliteit wil ik ontwikkelen? Wat ga ik daarvoor doen?',n:3},
+ {t:'tip',x:'*Verder:* werk een van je kwaliteiten uit in het kwaliteitenkwadrant.'}]}});
+add('kwaliteiten','kwadrant','Kwaliteitenkwadrant','Kwaliteit, valkuil, uitdaging en allergie (Ofman).',{
+1:{f:F2,b:[{t:'intro',x:'Elke kwaliteit heeft een keerzijde. Als je er *te veel* van doet, wordt het lastig.'},
+ {t:'quad',q:'Voorbeeld',h:22,c:[['Kwaliteit: behulpzaam','Je helpt anderen graag.'],['Te veel ervan: betuttelend','Je doet alles voor een ander, ook als die het zelf kan.']]},
+ {t:'quad',q:'Nu jij',h:52,c:[['Mijn kwaliteit:','Hier ben ik goed in.'],['Te veel ervan:','Wat gebeurt er als ik dit te veel doe?']]},
+ {t:'open',q:'Wanneer gebeurde dat een keer?',n:3},
+ {t:'open',q:'Wat kan ik dan doen?',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Het kwaliteitenkwadrant van Ofman heeft vier vakken. Kijk eerst naar het voorbeeld en vul dan je eigen kwadrant in.'},
+ {t:'quad',q:'Voorbeeld',h:20,c:[['Kwaliteit: zorgvuldig','',''],['Valkuil: pietluttig','te veel van het goede',''],['Allergie: slordigheid','stoort mij bij anderen',''],['Uitdaging: flexibel','het positieve tegenovergestelde van de valkuil','']]},
+ {t:'quad',q:'Mijn kwadrant',h:46,c:[['Mijn kwaliteit','waar ben ik goed in?'],['Mijn valkuil','te veel van het goede'],['Mijn allergie','wat stoort mij bij anderen?'],['Mijn uitdaging','wat kan ik van anderen leren?']]},
+ {t:'open',q:'Wanneer liet ik mijn uitdaging al een keer zien?',n:2}]},
+3:{f:F2,b:[{t:'intro',x:'Vul twee kwadranten in. Begin één keer bij een kwaliteit en één keer bij iets wat je stoort (je allergie).'},
+ {t:'two',c:[{t:'quad',q:'Start bij mijn kwaliteit',h:30,c:[['Kwaliteit',''],['Valkuil',''],['Allergie',''],['Uitdaging','']]},{t:'quad',q:'Start bij mijn allergie',h:30,c:[['Kwaliteit',''],['Valkuil',''],['Allergie',''],['Uitdaging','']]}]},
+ {t:'open',q:'Wie in mijn omgeving laat mijn allergie zien? Wat kan ik juist van die persoon leren?',n:3},
+ {t:'open',q:'Waar zie ik overeenkomsten tussen mijn twee kwadranten?',n:2},
+ {t:'next',x:'Hoe oefen ik deze week met mijn uitdaging?'}]}});
+add('kwaliteiten','anderen','Zo zien anderen mij','Zelfbeeld naast het beeld van anderen leggen.',{
+1:{f:F2,b:[{t:'intro',x:'Vraag twee mensen: "Noem twee dingen waar ik goed in ben." Bijvoorbeeld een klasgenoot, iemand thuis of je coach.'},
+ {t:'two',c:[{t:'open',q:'Persoon 1 (wie?)',box:1,h:58},{t:'open',q:'Persoon 2 (wie?)',box:1,h:58}]},
+ {t:'start',s:['Wat ik zelf ook al dacht:','Wat mij verraste:'],n:2},
+ {t:'open',q:'Hoe voelde het om dit te horen?',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Schrijf eerst op hoe je jezelf ziet. Vraag daarna twee mensen hoe zij jou zien.'},
+ {t:'table',h:['Ik zie mezelf als…','Persoon 1 ziet mij als…','Persoon 2 ziet mij als…'],r:1,rh:52},
+ {t:'two',c:[{t:'open',q:'Waar zijn we het over eens?',n:3},{t:'open',q:'Wat zien zij wat ik zelf niet zag?',n:3}]},
+ {t:'open',q:'Hoe kan het dat we hier verschillend over denken?',n:2}]},
+3:{f:F2,b:[{t:'intro',x:'Het Johari-venster laat zien wat jij en anderen van jou weten. Vul het in na gesprekken met minstens twee mensen.'},
+ {t:'quad',h:44,c:[['Open','Ik weet het en anderen weten het.'],['Blinde vlek','Anderen zien het, ik zag het zelf niet.'],['Verborgen','Ik weet het, anderen zien het (nog) niet.'],['Onbekend','Wat kan ik nog ontdekken?']]},
+ {t:'open',q:'Wat zegt mijn blinde vlek over mij?',n:2},
+ {t:'open',q:'Wat uit "verborgen" wil ik meer laten zien? Waar en hoe?',n:2},
+ {t:'next',x:'Hoe kom ik meer te weten over het vak "onbekend"?'}]}});
+add('kwaliteiten','proef','Kwaliteit op de proef','Een kwaliteit bewust inzetten en kijken wat er gebeurt.',{
+1:{f:F2,b:[{t:'intro',x:'Kies een kwaliteit en gebruik die deze week expres. Vul de bovenkant nu in en de onderkant aan het eind van de week.'},
+ {t:'start',s:['Deze week gebruik ik mijn kwaliteit:','Dat doe ik bij (welke les, challenge of situatie):'],n:2},
+ {t:'tip',x:'*Eind van de week*'},
+ {t:'scale',kind:'smiley',i:['Het is gelukt.','Het voelde goed.']},
+ {t:'open',q:'Wat gebeurde er?',n:3}]},
+2:{f:F2,b:[{t:'intro',x:'Zet een kwaliteit bewust in. Maak eerst een plan en kijk na afloop terug.'},
+ {t:'two',c:[{t:'open',q:'Vooraf',hint:'Welke kwaliteit, waar en hoe?',n:7},{t:'open',q:'Wat verwacht ik dat er gebeurt?',n:7}]},
+ {t:'two',c:[{t:'open',q:'Achteraf: wat deed ik precies?',n:5},{t:'open',q:'Wat was het effect, op mij en op anderen?',n:5}]},
+ {t:'next',x:'Waar ga ik deze kwaliteit nog meer inzetten?'}]},
+3:{f:F2,b:[{t:'intro',x:'Doe een experiment met jezelf. Kies een kwaliteit of juist je uitdaging uit het kwadrant.'},
+ {t:'open',q:'Verwachting',hint:'Als ik … inzet bij …, dan verwacht ik dat …',n:2},
+ {t:'open',q:'Opzet: wanneer, hoe vaak en waaraan merk ik het effect?',n:2},
+ {t:'table',q:'Waarnemingen',h:['Wanneer','Wat deed ik?','Wat gebeurde er?'],w:[26,null,null],r:3,rh:13},
+ {t:'open',q:'Conclusie: klopte mijn verwachting?',n:2},
+ {t:'open',q:'Wat leer ik hieruit over mezelf?',n:2}]}});
+
+/* === Laadje 4: motivatie === */
+add('motivatie','meters','Drie meters','Autonomie, competentie en verbondenheid meten (zelfdeterminatietheorie).',{
+1:{f:F2,b:[{t:'intro',x:'Kleur bij elke meter hoe vol hij nu is. Hoe voller, hoe beter.'},
+ {t:'meters',m:[['Ik mag zelf kiezen','Ik bepaal zelf (een deel van) wat ik doe en hoe.'],['Ik kan het','Ik snap het en ik leer iets nieuws.'],['Ik hoor erbij','Ik voel me welkom en ik word geholpen.']]},
+ {t:'open',q:'Welke meter is het meest vol? Hoe komt dat?',n:2},
+ {t:'open',q:'Welke meter wil ik voller? Wat zou helpen?',n:3},
+ {t:'open',q:'Wie kan mij daarbij helpen?',n:1}]},
+2:{f:F2,b:[{t:'intro',x:'Volgens de *zelfdeterminatietheorie* ben je gemotiveerd als drie basisbehoeften vervuld zijn. Kleur in hoe vol ze nu zijn.'},
+ {t:'meters',m:[['Autonomie','Ik heb invloed op wat ik doe en hoe.'],['Competentie','Ik voel dat ik iets kan en beter word.'],['Verbondenheid','Ik voel me verbonden met anderen.']]},
+ {t:'table',h:['','Een moment waarop deze meter hoog was','Een moment waarop hij laag was'],w:[30,null,null],rows:['Autonomie','Competentie','Verbondenheid'],rh:20},
+ {t:'next',x:'Wat kan ik zelf doen om mijn laagste meter te vullen?',n:2}]},
+3:{f:['Naam','Datum','Challenge of vak'],b:[{t:'intro',x:'Motivatie heeft ook een *soort*. Zet een kruis: waarom doe je dit eigenlijk?'},
+ {t:'svg',f:'continuum',s:['Ik moet het van een ander.','Anders voel ik me schuldig of schaam ik me.','Ik vind het belangrijk voor later.','Het past bij wie ik ben.','Ik vind het zelf leuk of interessant.'],a:'moeten (gecontroleerd)',b:'willen (autonoom)',h:42},
+ {t:'meters',m:[['Autonomie',''],['Competentie',''],['Verbondenheid','']]},
+ {t:'table',q:'Hoe kan ik zelf mijn motivatie richting "willen" schuiven?',h:['Behoefte','Wat ik kan doen','Wat ik van mijn coach nodig heb'],w:[30,null,null],rows:['Autonomie','Competentie','Verbondenheid'],rh:16}]}});
+add('motivatie','drempel','Wat hield me tegen?','Drempels herkennen en een passende strategie kiezen.',{
+1:{f:F2,b:[{t:'intro',x:'Soms lukt werken niet. Wat hield jou tegen? Kruis aan.'},
+ {t:'check',o:['mijn telefoon','geluid of drukte','ik snapte het niet','ik wist niet waar ik moest beginnen','de taak was te groot','ik was moe','ik dacht aan iets anders','ik had geen zin'],cols:2,other:1},
+ {t:'check',q:'Wat ga ik proberen?',hint:'Kies er één of twee.',o:['telefoon weg of op stil','een rustige plek zoeken','de taak in kleine stukjes knippen','timer: 20 minuten werken, dan pauze','hulp vragen','beginnen met het makkelijkste stuk'],cols:2},
+ {t:'open',q:'Wanneer probeer ik dit?',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Onderzoek je drempels. Zo vind je een strategie die echt bij jou past.'},
+ {t:'table',h:['Drempel','Wanneer gebeurt dit?','Mijn strategie','Werkte het?'],w:[null,null,null,24],r:4,rh:18},
+ {t:'two',c:[{t:'open',q:'Welke drempel komt het vaakst terug?',n:3},{t:'open',q:'Welke strategie werkte het best?',n:3}]}]},
+3:{f:F2,b:[{t:'intro',x:'Gebruik *WOOP* (Gabriele Oettingen): eerst je wens, dan pas je obstakel. Dat werkt beter dan alleen positief denken.'},
+ {t:'open',q:'W  Wens: wat wil ik bereiken?',n:2},
+ {t:'open',q:'O  Opbrengst: wat is het beste resultaat? Stel het je voor.',n:2},
+ {t:'open',q:'O  Obstakel: wat *in mezelf* houdt me tegen?',n:2},
+ {t:'open',q:'P  Plan: als (obstakel), dan (actie).',n:2},
+ {t:'two',c:[{t:'open',q:'Is het obstakel intern of extern?',n:2},{t:'open',q:'Een week later: werkte het plan?',n:2}]}]}});
+add('motivatie','afstand','Afstand nemen','Een lastige situatie bekijken van een afstand (Ethan Kross, Chatter).',{
+1:{f:F2,b:[{t:'intro',x:'Soms is het makkelijker om een ander te helpen dan jezelf. Doe alsof een vriend of vriendin in jouw situatie zit.'},
+ {t:'open',q:'Waar zit ik mee?',n:3},
+ {t:'open',q:'Wat zou ik zeggen tegen een vriend(in) die hiermee zit?',box:1,h:58},
+ {t:'open',q:'Lees het nog eens. Wat neem ik hiervan aan voor mezelf?',n:3}]},
+2:{f:F2,b:[{t:'intro',x:'Schrijf over een lastig moment, maar gebruik je eigen naam of "hij", "zij" of "die" in plaats van "ik". Bijvoorbeeld: "Sam merkte dat…"'},
+ {t:'lines',q:'Wat gebeurde er, en wat voelde deze persoon?',n:8},
+ {t:'scale',q:'Hoe belangrijk is dit…',i:['…nu?','…over een maand?','…over een jaar?'],rh:9},
+ {t:'open',q:'Wat zie ik nu, wat ik eerst niet zag?',n:2}]},
+3:{f:F2,b:[{t:'intro',x:'Kross beschrijft drie manieren om afstand te nemen. Probeer ze alle drie bij dezelfde situatie.'},
+ {t:'open',q:'De situatie, in een paar zinnen',n:2},
+ {t:'open',q:'Afstand in *persoon*: spreek jezelf aan met je naam. Wat zeg je?',n:2},
+ {t:'open',q:'Afstand in *tijd*: kijk terug vanaf over vijf jaar. Hoe ziet het er dan uit?',n:2},
+ {t:'open',q:'Afstand in *plaats*: je bent een vlieg aan de muur. Wat zie je gebeuren?',n:2},
+ {t:'open',q:'Is dit voor mij nu vooral een *uitdaging* of een *bedreiging*? Wat helpt me om het als uitdaging te zien?',n:2},
+ {t:'open',q:'Welke manier werkte voor mij het best?',n:1}]}});
+add('motivatie','leermoment','Mijn beste leermoment','Ontdekken onder welke omstandigheden je het best leert.',{
+1:{f:F2,b:[{t:'intro',x:'Denk aan een moment waarop je echt iets leerde. Op school, thuis, bij sport of ergens anders.'},
+ {t:'open',q:'Teken of schrijf dat moment',box:1,h:80},
+ {t:'check',q:'Hoe was het?',o:['alleen','samen met anderen','met uitleg erbij','door het zelf te doen','het was rustig','het was druk','ik vond het onderwerp leuk','ik moest het leren'],cols:2},
+ {t:'open',q:'Wat kan ik hiervan gebruiken op school?',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Beschrijf een moment waarop je echt iets leerde. Kijk daarna naar de omstandigheden.'},
+ {t:'open',q:'Mijn beste leermoment',n:3},
+ {t:'table',h:['Omstandigheid','Hoe was het?'],w:[44,null],rows:['Plek','Tijdstip','Met wie','Soort taak','Hoe voelde ik me?'],rh:13},
+ {t:'open',q:'Wat zegt dit over hoe ik leer?',n:2},
+ {t:'next',x:'Hoe maak ik meer van zulke momenten in mijn schoolweek?'}]},
+3:{f:F2,b:[{t:'intro',x:'Vergelijk je beste en je slechtste leermoment. Zoek de verschillen die ertoe doen.'},
+ {t:'table',h:['','Beste leermoment','Slechtste leermoment'],w:[34,null,null],rows:['Wat leerde ik?','Omstandigheden','Mijn motivatie','Rol van anderen'],rh:19},
+ {t:'open',q:'Welke drie verschillen doen er het meest toe?',n:3},
+ {t:'open',q:'Mijn persoonlijke leerprincipes',hint:'Ik leer het best als…',n:3}]}});
+
+/* === Laadje 5: samenwerken === */
+const ROLLEN=['*Leider:* houdt overzicht en verdeelt taken','*Bedenker:* komt met ideeën','*Uitvoerder:* zorgt dat dingen af komen','*Planner:* bewaakt de tijd en de afspraken','*Controleur:* checkt of het klopt en netjes is','*Verbinder:* zorgt dat iedereen meedoet'];
+add('samenwerken','rol','Rolkaart','Bewust worden van de eigen rol in een groep.',{
+1:{f:['Naam','Datum','Groepsopdracht'],b:[{t:'intro',x:'In een groep heeft iedereen een rol, ook als dat niet is afgesproken.'},
+ {t:'check',q:'Welke rol had ik?',hint:'Kruis er één of twee aan.',o:ROLLEN,cols:1},
+ {t:'open',q:'Hoe merkte de groep dat?',n:2},
+ {t:'check',q:'Welke rol wil ik een keer proberen?',o:['Leider','Bedenker','Uitvoerder','Planner','Controleur','Verbinder'],cols:3},
+ {t:'open',q:'Waarom deze rol?',n:2}]},
+2:{f:['Naam','Datum','Groepsopdracht'],b:[{t:'intro',x:'Kijk naar je eigen rol en naar de groep als geheel.'},
+ {t:'check',q:'Mijn rol(len)',o:ROLLEN,cols:2},
+ {t:'open',q:'Wat deed ik precies in die rol?',n:2},
+ {t:'scale',q:'Onze groep',i:['We luisterden naar elkaar.','Iedereen deed mee.','We hielden ons aan de afspraken.','We losten problemen samen op.'],rh:9},
+ {t:'open',q:'Wat zou onze groep beter maken? Wat kan ik daaraan bijdragen?',n:2}]},
+3:{f:['Naam','Datum','Groepsopdracht'],b:[{t:'intro',x:'Analyseer de samenwerking. Kijk daarbij ook kritisch naar jezelf.'},
+ {t:'two',c:[{t:'open',q:'Wat deed ik dat de groep hielp?',n:4},{t:'open',q:'Wat deed ik dat de groep remde?',n:4}]},
+ {t:'open',q:'Beschrijf een moment van spanning of onenigheid. Wat gebeurde er en hoe werd het opgelost?',n:3},
+ {t:'open',q:'Welke rol nam ik dan in? Was dat de rol die nodig was?',n:2},
+ {t:'next',x:'Wat doe ik in de volgende groep bewust anders?'}]}});
+add('samenwerken','ontvangen','Feedback ontvangen','Feedback eerst laten landen en dan pas beslissen wat je ermee doet.',{
+1:{f:F2,b:[{t:'intro',x:'Je hebt feedback gekregen. Vul dit in *voordat* je reageert.'},
+ {t:'start',s:['Wat zei iemand?'],n:3},
+ {t:'mini',q:'Wat vind ik ervan? Kleur een gezichtje en schrijf erbij waarom.',f:1,n:2},
+ {t:'check',q:'Wat doe ik ermee?',o:['Ik ga het meteen gebruiken.','Ik wil er eerst een vraag over stellen.','Ik doe er (nog) niets mee, omdat:'],cols:1},
+ {t:'open',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Schrijf op wat je *hoorde*, wat je ervan *vindt* en wat je ermee *doet*. Houd die drie apart.'},
+ {t:'table',h:['Wat hoorde ik?','Wat vind ik ervan?','Wat doe ik ermee?'],r:2,rh:44},
+ {t:'open',q:'Welke feedback vond ik het lastigst om te horen? Waarom?',n:3}]},
+3:{f:F2,b:[{t:'intro',x:'Goede feedback beantwoordt drie vragen (Hattie en Timperley). Orden de feedback die je kreeg.'},
+ {t:'table',h:['Waar wil ik heen?','Waar sta ik nu?','Wat is de volgende stap?'],r:1,rh:42},
+ {t:'open',q:'Welke van de drie vragen bleef onbeantwoord? Wie kan ik daarover vragen?',n:2},
+ {t:'open',q:'Welke soort feedback vind ik moeilijk om te ontvangen? Wat zegt dat over mij?',n:3},
+ {t:'open',q:'Hoe vraag ik voortaan feedback waar ik echt iets aan heb?',n:2}]}});
+add('samenwerken','geven','Tops en tips geven','Feedback geven die concreet en bruikbaar is.',{
+1:{f:['Naam','Datum','Feedback voor (product of persoon)'],b:[{t:'intro',x:'Geef feedback met een top en een tip. Maak de zinnen af.'},
+ {t:'start',s:['*Top:* ik vond het goed dat je…','*Top:* het viel mij op dat…','*Tip:* misschien kun je…','*Tip:* het zou nog beter worden als…'],n:2},
+ {t:'tip',x:'*Let op:* zeg wat je precies zag. "Mooi" is te vaag; "je dia\'s hadden weinig tekst, dus ik kon goed luisteren" helpt meer.'}]},
+2:{f:['Naam','Datum','Feedback voor'],b:[{t:'intro',x:'Maak je feedback concreet: zeg *wat* je zag en *waarom* het werkt of niet.'},
+ {t:'table',h:['','Wat zag ik precies?','Waarom werkt dit (niet)?'],w:[16,null,null],rows:['Top','Top','Tip','Tip'],rh:20},
+ {t:'open',q:'Een vraag die ik nog heb',n:2}]},
+3:{f:['Naam','Datum','Feedback voor'],b:[{t:'intro',x:'Geef feedback aan de hand van de criteria van de opdracht. Controleer daarna je eigen feedback.'},
+ {t:'table',h:['Criterium','Wat zie ik?','Suggestie'],r:4,rh:20},
+ {t:'check',q:'Check je eigen feedback',o:['concreet: ik noem een voorbeeld','bruikbaar: de ander weet wat hij kan doen','vriendelijk en eerlijk','gaat over het werk, niet over de persoon'],cols:2},
+ {t:'open',q:'Welke feedback zou ik zelf graag krijgen op dit soort werk?',n:2}]}});
+
+/* === Laadje 6: vooruitkijken === */
+add('vooruit','doel','Doel in kleine stappen','Een groot doel opknippen in stappen die je echt zet.',{
+1:{f:F2,b:[{t:'intro',x:'Schrijf je doel bovenaan de trap. Schrijf in elke trede een kleine stap.'},
+ {t:'svg',f:'stairs',n:4,h:92},
+ {t:'start',s:['Mijn eerste stap zet ik op (dag en tijd):','Wie of wat helpt mij?'],n:2},
+ {t:'open',q:'Hoe weet ik dat ik mijn doel heb gehaald?',n:2}]},
+2:{f:F2,b:[{t:'intro',x:'Maak je doel concreet. Een goed doel is zo duidelijk dat iemand anders kan zien of je het gehaald hebt.'},
+ {t:'open',q:'Mijn doel',n:2},
+ {t:'table',h:['Stap','Wanneer?','Klaar als…'],w:[null,28,null],r:5,rh:12},
+ {t:'two',c:[{t:'open',q:'Wat kan me tegenhouden?',n:3},{t:'open',q:'Wat doe ik dan?',n:3}]},
+ {t:'next',x:'Wanneer kijk ik met mijn coach of het lukt?'}]},
+3:{f:F2,b:[{t:'intro',x:'Maak een doelenboom: één hoofddoel, twee of drie subdoelen en bij elk subdoel concrete acties.'},
+ {t:'open',q:'Hoofddoel en waarom het voor mij belangrijk is',n:2},
+ {t:'table',h:['Subdoel','Acties','Mijlpaal (datum)'],w:[null,null,32],r:3,rh:26},
+ {t:'two',c:[{t:'open',q:'Wat doe ik als het misgaat?',n:3},{t:'open',q:'Hoe meet ik mijn voortgang?',n:3}]}]}});
+add('vooruit','brief','Brief aan mezelf','Een brief schrijven die je later terugkrijgt.',{
+1:{f:['Naam','Datum','Openen op'],b:[{t:'intro',x:'Schrijf een brief aan jezelf. Je coach bewaart hem en geeft hem later terug.'},
+ {t:'side',grow:1,main:{t:'lines',grow:1},title:'Je kunt beginnen met:',li:['Hoi ik!','Op dit moment ben ik bezig met…','Ik vind het nu lastig dat…','Ik hoop dat je dan…','Vergeet niet dat…']}]},
+2:{f:['Naam','Datum','Openen op'],b:[{t:'intro',x:'Schrijf een brief aan jezelf over 10 weken. Wat wil je dat je dan nog weet?'},
+ {t:'side',grow:1,main:{t:'lines',grow:1},title:'Ideeën',li:['Waar sta ik nu?','Wat wil ik bereikt hebben?','Waar ben ik bang voor?','Welk advies geef ik mezelf?','Waar ben ik trots op?']}]},
+3:{f:['Naam','Datum','Openen op'],b:[{t:'intro',x:'Schrijf een brief aan jezelf en doe er voorspellingen in. Als je de brief opent, kun je ze controleren.'},
+ {t:'lines',grow:1},
+ {t:'table',q:'Mijn voorspellingen',h:['Ik voorspel dat…','Klopte het? (invullen bij openen)'],r:3,rh:12}]}});
+add('vooruit','worden','Wie wil ik worden?','Verkennen wat bij je past, voor stage, profiel of vervolgopleiding.',{
+1:{f:F2,b:[{t:'intro',x:'Vul de drie cirkels in. In het midden komt wat bij alle drie past.'},
+ {t:'svg',f:'venn',l:['Dit vind ik leuk','Hier ben ik goed in','Dit vind ik belangrijk'],mid:'past bij mij',h:116},
+ {t:'open',q:'Welke beroepen of opleidingen passen hierbij?',n:3},
+ {t:'open',q:'Wie kan ik hierover vragen?',n:1}]},
+2:{f:F2,b:[{t:'intro',x:'Vul de cirkels in. Zoek daarna naar wat in de overlap valt.'},
+ {t:'svg',f:'venn',l:['Interesses','Kwaliteiten','Waarden'],mid:'overlap',h:100},
+ {t:'table',h:['Beroep of opleiding','Waarom past dit?','Wat weet ik nog niet?'],r:3,rh:14},
+ {t:'next',x:'Hoe zoek ik meer uit? Bijvoorbeeld een interview, een stage of een open dag.'}]},
+3:{f:F2,b:[{t:'intro',x:'Bedenk drie heel verschillende mogelijke toekomsten. Zo zie je beter wat je echt belangrijk vindt.'},
+ {t:'table',h:['','Mogelijke toekomst','Wat trekt mij aan?','Wat weet ik nog niet?','Hoe zoek ik het uit?'],w:[10,null,null,null,null],rows:['1','2','3'],rh:36},
+ {t:'open',q:'Wat hebben de drie gemeen? Wat zegt dat over mij?',n:3},
+ {t:'next',x:'Welke stap zet ik deze maand?'}]}});
+
+/* ---------- blad renderen ---------- */
+const lad=id=>L.find(l=>l.id===id);
+function sheet(t,n){const l=lad(t.lad),v=t.niv[n];const li=L.indexOf(l);
+ const head=`<div class="sh-head"><div><div class="ld">Laadje ${li} · ${esc(l.n)}</div><h1>${esc(t.titel)}</h1></div><div class="sh-niv">${dots(n)} ${NIV[n]}</div></div>`;
+ let body;
+ if(v.cards) body=B.cards({title:t.titel,niv:n,c:v.cards});
+ else body=`<div class="sh-fields">${v.f.map((f,i)=>`<span class="${i===v.f.length-1&&v.f.length>2?'w2':''}">${esc(f)}</span>`).join('')}</div>`+v.b.map(r).join('');
+ return `<section class="sheet" style="--c:${l.k}" data-id="${t.lad}-${t.id}-${n}">${head}${body}<div class="sh-foot"><span>Reflectiekast · ${esc(l.n)} · ${esc(t.titel)}</span><span>Niveau ${n} · ${NIV[n]}</span></div></section>`}
+function coachSheet(l){const li=L.indexOf(l);const ts=T.filter(t=>t.lad===l.id);
+ return `<section class="sheet coachpage" style="--c:${l.k}" data-id="${l.id}-coach"><div class="sh-head"><div><div class="ld">Laadje ${li} · Coachkaart</div><h1>${esc(l.n)}</h1></div><div class="sh-niv">voor de coach</div></div>
+ <p class="intro">${esc(l.sub)}</p>
+ <div class="two"><div><h2>Wanneer</h2><p>${esc(l.wanneer)}</p></div><div><h2>Hoe</h2><p>${esc(l.hoe)}</p></div></div>
+ <div class="tip">${esc(l.tip)}</div>
+ <div><h2>In dit laadje</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
+ <div><h2>De drie niveaus</h2><table class="tb"><tbody>${[1,2,3].map(n=>`<tr><td class="lbl" style="width:44mm">${dots(n)} <b>${NIV[n]}</b></td><td>${NIVUIT[n]}</td></tr>`).join('')}</tbody></table>
+ <p style="margin-top:2mm;font-size:9.5pt">Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. Laat leerlingen een niveau hoger proberen zodra het huidige te makkelijk gaat. Bij elk werkblad staan dezelfde vragen in de drie niveaus, met meer of minder steun. Daardoor kun je in één groep verschillende niveaus tegelijk gebruiken.</p></div>
+ <div class="grow st"><h2>Aantekeningen</h2><div class="letter grow"><div class="lines" style="height:100%"></div></div></div>
+ <div class="sh-foot"><span>Reflectiekast · Coachkaart</span><span>${esc(l.n)}</span></div></section>`}
+
+/* ---------- lege ruimte omzetten in schrijfruimte ---------- */
+const MM=3.7795,LN=8.2*MM;
+const bottomOf=(par,skip)=>{let m=0;for(const c of par.children){if(c===skip)continue;const b=c.offsetTop+c.offsetHeight;if(b>m)m=b}return m};
+function grow(free,cands){let guard=0;const live=cands.slice();let i=0;
+ while(live.length&&guard++<80){if(free()<LN+2*MM)break;const c=live[i%live.length];const before=free();c.add();const after=free();
+  if(after<2*MM){c.undo();live.splice(i%live.length,1);continue}
+  if(after>=before-1){/* parallel kolom: groeide niet echt, toch houden */}
+  i++}}
+function candOf(root){const out=[];
+ root.querySelectorAll('.lines').forEach(l=>{if(l.closest('.grow')||l.closest('.tb'))return;out.push({add(){l.style.height=(l.offsetHeight+LN)+'px'},undo(){l.style.height=(l.offsetHeight-LN)+'px'}})});
+ root.querySelectorAll('.box').forEach(x=>{if(x.classList.contains('grow'))return;out.push({add(){x.style.height=(x.offsetHeight+LN)+'px'},undo(){x.style.height=(x.offsetHeight-LN)+'px'}})});
+ root.querySelectorAll('table.tb:not(.grow)').forEach(t=>{if(t.closest('.coachpage'))return;const rows=[...t.tBodies[0].rows];const d=Math.max(3*MM,LN/rows.length);
+  out.push({add(){rows.forEach(r=>r.style.height=(r.offsetHeight+d)+'px')},undo(){rows.forEach(r=>r.style.height=(r.offsetHeight-d)+'px')}})});
+ return out}
+function fill(s){if(s.dataset.filled)return;s.dataset.filled=1;if(s.classList.contains('coachpage'))return;
+ const cards=s.querySelectorAll('.card');
+ if(cards.length){cards.forEach(c=>{const cs=getComputedStyle(c);const inner=()=>c.clientHeight-parseFloat(cs.paddingBottom)-bottomOf(c);grow(inner,candOf(c))});return}
+ const foot=s.querySelector('.sh-foot');const free=()=>foot.offsetTop-bottomOf(s,foot)-4*MM;grow(free,candOf(s))}
+
+/* ---------- modus: print (voor PDF) ---------- */
+const qs=new URLSearchParams(location.search);
+if(qs.has('print')){const p=qs.get('print');const pr=document.getElementById('printroot');
+ const ls=p==='alles'?L:[lad(p)];
+ pr.innerHTML=ls.map(l=>coachSheet(l)+T.filter(t=>t.lad===l.id).map(t=>[1,2,3].map(n=>sheet(t,n)).join('')).join('')).join('');
+ pr.style.display='block';
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{pr.querySelectorAll('.sheet').forEach(fill);pr.style.display='';document.body.dataset.ready=1});
+}
+
+/* ---------- printen (werkt op de site) ---------- */
+const PDF={snel:'0-snelle-kaartjes',challenges:'1-challenges',voortgang:'2-voortgang',kwaliteiten:'3-kwaliteiten',motivatie:'4-motivatie-en-leren-leren',samenwerken:'5-samenwerken-en-feedback',vooruit:'6-vooruitkijken'};
+function printSheets(html){const pr=document.getElementById('printroot');pr.innerHTML=html;pr.style.cssText='display:block;position:absolute;left:-10000px;top:0';
+ pr.querySelectorAll('.sheet').forEach(fill);pr.style.cssText='';setTimeout(()=>window.print(),50)}
+
+/* ---------- de kast ---------- */
+const kast=document.getElementById('kast'),box=document.getElementById('laadje');
+let cur=L[1].id,niv=0,list=[],idx=0;
+try{const s=localStorage.getItem('rk-niv');if(s!==null)niv=+s}catch(e){}
+kast.innerHTML=L.map((l,i)=>`<button class="lade" style="--c:${l.k}" data-id="${l.id}" aria-pressed="false"><span class="lab"><b>${esc(l.n)}</b><small>${esc(l.kort)}</small></span><span class="grip"></span></button>`).join('');
+function show(){const l=lad(cur);document.documentElement.style.setProperty('--ac',l.k);
+ kast.querySelectorAll('.lade').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
+ const ts=T.filter(t=>t.lad===cur);list=[];
+ const ns=niv?[niv]:[1,2,3];
+ box.innerHTML=`<div class="kop"><div><h2>${esc(l.n)}</h2><p class="sub">${esc(l.sub)}</p></div><div class="niv" role="group" aria-label="Niveau">${[0,1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===niv}">${n?dots(n)+' '+NIV[n]:'Alle niveaus'}</button>`).join('')}</div></div>
+ <div class="acties"><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van dit laadje</a><button id="printlade">Print ${niv?'niveau '+niv+' van ':''}dit laadje</button><a href="pdf/reflectiekast-compleet.pdf" download>Hele kast als PDF</a></div>
+ <div class="coach"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div>
+ ${ts.map(t=>`<div class="groep"><h3>${esc(t.titel)}</h3><p>${esc(t.doel)}</p><div class="rij">${ns.map(n=>{list.push([t,n]);return `<button class="blad" data-k="${list.length-1}" aria-label="${esc(t.titel)}, niveau ${n}"><div class="thumb">${sheet(t,n)}</div><div class="cap">${dots(n)} ${NIV[n]}</div></button>`}).join('')}</div></div>`).join('')}
+ <p class="note">Tip: klik op een blad om het groot te bekijken en los te printen.</p>`;
+ fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{box.querySelectorAll('.sheet').forEach(fill)});}
+function fit(){document.querySelectorAll('.thumb').forEach(th=>{const s=th.querySelector('.sheet');if(s)s.style.transform=`scale(${th.clientWidth/s.offsetWidth})`})}
+const fitR=new ResizeObserver(()=>{fit();if(dlg.classList.contains('open'))fitD()});fitR.observe(box);
+kast.addEventListener('click',e=>{const b=e.target.closest('.lade');if(!b)return;cur=b.dataset.id;location.hash=cur;show()});
+box.addEventListener('click',e=>{if(e.target.closest('#printlade')){const l=lad(cur);const ns=niv?[niv]:[1,2,3];printSheets(coachSheet(l)+T.filter(t=>t.lad===cur).map(t=>ns.map(n=>sheet(t,n)).join('')).join(''));return}
+ const nb=e.target.closest('.niv button');if(nb){niv=+nb.dataset.n;try{localStorage.setItem('rk-niv',niv)}catch(e){}show();return}
+ const bl=e.target.closest('.blad');if(bl){idx=+bl.dataset.k;openD()}});
+const dlg=document.getElementById('dlg'),ds=document.getElementById('dlgsheet');
+function openD(){const [t,n]=list[idx];ds.innerHTML=sheet(t,n);document.getElementById('dlgtitle').textContent=`${t.titel} · niveau ${n} (${idx+1} van ${list.length})`;dlg.classList.add('open');fill(ds.querySelector('.sheet'));fitD();document.getElementById('close').focus()}
+function fitD(){const s=ds.querySelector('.sheet');if(!s)return;const w=Math.min(window.innerWidth-32,860);const k=w/s.offsetWidth;ds.style.width=w+'px';ds.style.height=s.offsetHeight*k+'px';s.style.transform=`scale(${k})`}
+function closeD(){dlg.classList.remove('open');const b=box.querySelector(`.blad[data-k="${idx}"]`);if(b)b.focus()}
+document.getElementById('close').onclick=closeD;
+document.getElementById('printblad').onclick=()=>{const [t,n]=list[idx];printSheets(sheet(t,n))};
+document.getElementById('prev').onclick=()=>{idx=(idx-1+list.length)%list.length;openD()};
+document.getElementById('next').onclick=()=>{idx=(idx+1)%list.length;openD()};
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+document.addEventListener('keydown',e=>{if(!dlg.classList.contains('open'))return;if(e.key==='Escape')closeD();if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+function route(){const h=location.hash.slice(1);if(L.some(l=>l.id===h))cur=h;show()}
+window.addEventListener('hashchange',route);
+route();
+if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
