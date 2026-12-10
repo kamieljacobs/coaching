@@ -12,7 +12,6 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - Kaders: zelfdeterminatietheorie, afstand nemen (Ethan Kross, *Chatter*), didactisch coachen
 - Gesprekswerkvormen
-- Begeleiding op maat: hoogbegaafde leerlingen en leerlingen met extra ondersteuning
 
 ## Licentie
 
