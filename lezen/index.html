@@ -68,6 +68,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:15px}
 .btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .btn:hover{border-color:var(--ink)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.acties .dl{margin-left:auto}
 .btn[aria-pressed=true]{background:var(--soft)}
 .stempel{position:absolute;top:10px;right:12px;width:54px;height:54px;border-radius:50%;border:3px solid var(--k);color:var(--k);display:grid;place-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.9;background:var(--card)}
 .leeg{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
@@ -160,6 +162,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
     <ul class="regels">
       <li>Kies zelf</li><li>Lees hem helemaal uit</li><li>Haal je stempel</li>
     </ul>
+    <p style="margin-top:14px;font-size:15px"><a href="pdf/leeshalfuur-set-1.pdf" download style="color:var(--ink);font-weight:600">↓ Download alle teksten als leesboekje (pdf)</a></p>
   </div>
   <div class="route">
     <svg id="routeSvg" viewBox="-10 0 560 300" role="group" aria-label="Leesroute met acht haltes, één per laadje"></svg>
@@ -202,7 +205,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
     <p>De teksten zijn eigen, rijke teksten voor 13 tot 20 jaar: een echt verhaal met een stem en een spanningsboog, over een breed palet aan onderwerpen. Ze zijn bedoeld om voor het plezier te lezen. Er zitten bewust geen leesstrategieën of begripsvragen bij, hooguit één vraag om over na te denken.</p>
     <p>De leestijd is berekend op ongeveer 120 woorden per minuut, zodat ook een rustige lezer binnen een kort leeshalfuur een tekst kan uitlezen. Het niveau (instap, gemiddeld, pittig) gaat over de zinnen en het soort denkwerk, niet over leeftijd: ook sterke lezers vinden hier iets.</p>
     <p>Kiezen en zichtbaar afmaken sluiten aan bij autonomie en competentie uit de zelfdeterminatietheorie, zie <a href="../kaders/">Kaders</a>. Waarom rijke teksten en brede kennis tellen voor leesbegrip, staat bij <a href="../taal/">Taalbewust lesgeven</a>.</p>
-    <p>Liever op papier? <a href="pdf/leeshalfuur-set-1.pdf">Download het leesboekje van set 1 (pdf)</a>. Elke tekst begint op een nieuwe bladzijde.</p>
+    <p>Liever op papier? Bij elke tekst staat een downloadknop voor een losse pdf, en er is <a href="pdf/leeshalfuur-set-1.pdf">het hele leesboekje van set 1 (pdf)</a>, waarin elke tekst op een nieuwe bladzijde begint.</p>
   </details>
   <button class="reset" id="reset">Mijn leeslijst en stempels wissen op dit apparaat</button>
 </section>
@@ -216,6 +219,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
     <button class="btn" id="terug">← Terug</button>
     <div class="rechts">
       <button class="btn" id="lPlan" aria-pressed="false">+ Leeslijst</button>
+      <a class="btn" id="lDl" href="#" download>↓ Download</a>
       <button class="btn" id="lPrint">Print</button>
     </div>
   </div>
@@ -257,7 +261,7 @@ function kaart(t){
     <h3 style="padding-right:${gel?'56px':'0'}">${esc(t.titel)}</h3>
     <p>${esc(t.teaser)}</p>
     <div class="tags"><span class="tag">± ${t.min} min · ${t.lengte}</span><span class="tag">${dots(NIV[t.niveau])} ${t.niveau}</span><span class="tag">${esc(t.vorm.replace(/ \(.*\)/,''))}</span></div>
-    <div class="acties"><button class="btn hoofd" data-lees="${t.id}">Lezen</button><button class="btn" data-plan="${t.id}" aria-pressed="${op}">${op?'✓ Op je lijst':'+ Leeslijst'}</button></div>
+    <div class="acties"><button class="btn hoofd" data-lees="${t.id}">Lezen</button><button class="btn" data-plan="${t.id}" aria-pressed="${op}">${op?'✓ Op je lijst':'+ Leeslijst'}</button><a class="btn dl" href="pdf/${t.id}.pdf" download title="Download als pdf" aria-label="Download ${esc(t.titel)} als pdf">↓ pdf</a></div>
   </div>`;
 }
 function renderKaarten(){
@@ -349,7 +353,7 @@ function open(id){
   if(!huidig)scrollVoor=scrollY;
   huidig=t;lez.style.setProperty('--k',LM[t.laadje].kleur);art.style.setProperty('--k',LM[t.laadje].kleur);
   art.innerHTML=artikel(t,false);lez.hidden=false;lez.scrollTop=0;document.body.style.overflow='hidden';
-  planKnop();vg();
+  planKnop();vg();document.getElementById('lDl').href='pdf/'+t.id+'.pdf';
   if(location.hash!=='#lees/'+id)history.pushState(null,'','#lees/'+id);
   document.getElementById('terug').focus({preventScroll:true});
 }
@@ -407,6 +411,8 @@ if(q){
     <ol style="font-size:13pt;line-height:2;margin-top:10mm">${T.map(t=>`<li>${esc(t.titel)} <span style="color:#666">· ${LM[t.laadje].naam} · ± ${t.min} min · ${t.niveau}</span></li>`).join('')}</ol>
     <p style="margin-top:14mm;color:#555">Kies zelf wat je leest. Lees hem helemaal uit. Geen vragen, geen toets.</p></section>`+
     T.map(t=>`<article class="tekst" style="--k:${LM[t.laadje].kleur}">${artikel(t,true)}</article>`).join('');
+  const een=T.find(t=>t.id===q);
+  if(een)bk.innerHTML=`<article class="tekst" style="--k:${LM[een.laadje].kleur}">${artikel(een,true)}</article>`;
   document.fonts.ready.then(()=>document.body.dataset.ready='1');
 }
 alles();route();
