@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* kaarten */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .kaart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;position:relative;border-top:5px solid var(--k)}
+.kaart .kbeeld{width:calc(100% + 36px);margin:-16px -18px 4px;height:auto;aspect-ratio:600/260;border-radius:7px 7px 0 0;display:block}
 .kaart .lade{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .kaart h3{font-size:20px;font-weight:600}
 .kaart p{margin:0;color:var(--mute);font-size:15px}
@@ -71,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .acties .dl{margin-left:auto}
 .btn[aria-pressed=true]{background:var(--soft)}
-.stempel{position:absolute;top:10px;right:12px;width:54px;height:54px;border-radius:50%;border:3px solid var(--k);color:var(--k);display:grid;place-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.9;background:var(--card)}
+.stempel{position:absolute;top:118px;right:12px;width:54px;height:54px;border-radius:50%;border:3px solid var(--k);color:var(--k);display:grid;place-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.9;background:var(--card)}
 .leeg{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
 
 /* leeslijst */
@@ -117,6 +118,7 @@ article.tekst{max-width:680px;margin:0 auto;padding:28px max(4vw,18px) 64px;font
 article .lade{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 article .lade .kl{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
 article .lade .kl i{width:12px;height:12px;border-radius:3px;background:var(--k)}
+article .beeld{margin:14px 0 4px}article .beeld img{width:100%;height:auto;display:block;border-radius:12px}
 article h1{font-size:clamp(30px,5vw,42px);font-weight:700;margin:10px 0 6px}
 article .teaser{color:var(--mute);font-size:19px;margin:0 0 22px}
 article p{margin:0 0 1em}
@@ -143,6 +145,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
   .voortgang,.lbalk,.einde .uitgelezen,.einde .tip,.groot{display:none!important}
   article.tekst{max-width:none;padding:0;font-size:12pt;line-height:1.6}
   article h2{break-after:avoid}
+  article .beeld img{max-height:70mm;object-fit:cover;border-radius:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   article .kader,.einde .vraag{background:#fff;break-inside:avoid}
   body.boek .lezer{display:none!important}
   body.boek #boek{display:block!important}
@@ -257,7 +260,7 @@ function kaart(t){
   const l=LM[t.laadje],op=S.plan.includes(t.id),gel=!!S.gelezen[t.id];
   return `<div class="kaart" style="--k:${l.kleur}">
     ${gel?'<div class="stempel" aria-label="Uitgelezen">Uit!</div>':''}
-    <div class="lade"><span>${l.naam}</span></div>
+    <img class="kbeeld" src="img/${t.id}.svg" alt="" loading="lazy" width="600" height="260"><div class="lade"><span>${l.naam}</span></div>
     <h3 style="padding-right:${gel?'56px':'0'}">${esc(t.titel)}</h3>
     <p>${esc(t.teaser)}</p>
     <div class="tags"><span class="tag">± ${t.min} min · ${t.lengte}</span><span class="tag">${dots(NIV[t.niveau])} ${t.niveau}</span><span class="tag">${esc(t.vorm.replace(/ \(.*\)/,''))}</span></div>
@@ -336,7 +339,7 @@ function bodyHTML(t){
 function artikel(t,print){
   const l=LM[t.laadje];
   return `<div class="lade"><span class="kl"><i></i>${l.naam}</span><span>${esc(t.vorm)}</span><span>± ${t.min} min · ${t.niveau}</span></div>
-    <h1>${esc(t.titel)}</h1><p class="teaser">${esc(t.teaser)}</p>${bodyHTML(t)}
+    <figure class="beeld"><img src="img/${t.id}.svg" alt="" width="600" height="260"></figure><h1>${esc(t.titel)}</h1><p class="teaser">${esc(t.teaser)}</p>${bodyHTML(t)}
     <div class="einde"><div class="vraag"><b>Om over na te denken</b>${esc(t.nadenker)}</div>
     ${print?'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
       `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>
