@@ -131,6 +131,20 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
 .uitgelezen[disabled]{opacity:.75;cursor:default}
 .einde .tip{font-size:16px;color:var(--mute)}
 .einde .tip button{background:none;border:0;padding:0;text-decoration:underline;color:var(--ink);font-size:16px}
+.wd{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:4px}
+.wd[aria-expanded=true]{background:color-mix(in srgb,var(--k) 18%,transparent);border-radius:3px}
+.uitleg{position:absolute;z-index:3;max-width:min(320px,86vw);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:8px;padding:9px 12px;font-size:15.5px;line-height:1.45;box-shadow:0 6px 22px #0003}
+.uitleg b{display:block;font-size:16px}
+.uitleg[hidden]{display:none}
+article.tekst{position:relative}
+.woordjes{width:100%;font-size:16px}
+.woordjes>b{display:block;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.woordjes dl{margin:0;display:grid;gap:10px}
+.woordjes dt{font-weight:600;display:inline}
+.woordjes dd{display:inline;margin:0}
+.woordjes dd::before{content:' · '}
+.woordjes .zin{display:block;color:var(--mute);font-size:14.5px;font-style:italic;margin-top:1px}
+.woordjes .zin mark{background:none;color:inherit;font-weight:600}
 .groot{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
 .groot div{width:200px;height:200px;border-radius:50%;border:8px solid var(--k);color:var(--k);display:grid;place-items:center;text-align:center;font-weight:700;font-size:26px;line-height:1.1;background:var(--bg);animation:stamp 1.6s ease forwards}
 @keyframes stamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}25%{transform:scale(1) rotate(-12deg);opacity:1}80%{transform:scale(1) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:0}}
@@ -142,7 +156,9 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
   body{background:#fff;color:#000;font-size:11.5pt}
   body>*:not(.lezer):not(#boek){display:none!important}
   .lezer{position:static;overflow:visible;background:#fff}
-  .voortgang,.lbalk,.einde .uitgelezen,.einde .tip,.groot{display:none!important}
+  .voortgang,.lbalk,.einde .uitgelezen,.einde .tip,.groot,.uitleg{display:none!important}
+  .wd{text-decoration:underline dotted #888}
+  .woordjes{break-inside:avoid;font-size:10.5pt}.woordjes .zin{font-size:9.5pt}
   article.tekst{max-width:none;padding:0;font-size:12pt;line-height:1.6}
   article h2{break-after:avoid}
   article .beeld img{max-height:70mm;object-fit:cover;border-radius:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -206,6 +222,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
   <details class="docent">
     <summary>Voor collega's: hoe dit werkt</summary>
     <p>De teksten zijn eigen, rijke teksten voor 13 tot 20 jaar: een echt verhaal met een stem en een spanningsboog, over een breed palet aan onderwerpen. Ze zijn bedoeld om voor het plezier te lezen. Er zitten bewust geen leesstrategieën of begripsvragen bij, hooguit één vraag om over na te denken.</p>
+    <p>Woordenschat: in elke tekst zijn zes woorden aan te tikken voor een korte uitleg, zonder dat de leesflow stopt. Na de tekst staan ze nog een keer, met de zin waarin ze voorkwamen. Het gaat vooral om woorden die in veel teksten en vakken terugkomen, niet om vaktermen die je maar één keer tegenkomt. Er wordt niets getoetst.</p>
     <p>De leestijd is berekend op ongeveer 120 woorden per minuut, zodat ook een rustige lezer binnen een kort leeshalfuur een tekst kan uitlezen. Het niveau (instap, gemiddeld, pittig) gaat over de zinnen en het soort denkwerk, niet over leeftijd: ook sterke lezers vinden hier iets.</p>
     <p>Kiezen en zichtbaar afmaken sluiten aan bij autonomie en competentie uit de zelfdeterminatietheorie, zie <a href="../kaders/">Kaders</a>. Waarom rijke teksten en brede kennis tellen voor leesbegrip, staat bij <a href="../taal/">Taalbewust lesgeven</a>.</p>
     <p>Liever op papier? Bij elke tekst staat een downloadknop voor een losse pdf, en er is <a href="pdf/leeshalfuur-set-1.pdf">het hele leesboekje van set 1 (pdf)</a>, waarin elke tekst op een nieuwe bladzijde begint. Voor wie wil sparen op papier zijn er <a href="stempels.html">leesstempels en een spaarkaart</a> om te printen.</p>
@@ -235,7 +252,7 @@ article .kader{background:var(--card);border:1px solid var(--line);border-left:5
 const L=window.LAADJES, T=window.TEKSTEN, LM=Object.fromEntries(L.map(l=>[l.id,l]));
 const WPM=120;
 const NIV={instap:1,gemiddeld:2,pittig:3};
-T.forEach(t=>{t.woorden=t.body.join(' ').split(/\s+/).length;t.min=Math.max(2,Math.round(t.woorden/WPM));t.lengte=t.min<=5?'Kort':t.min<=9?'Middel':'Lang'});
+T.forEach(t=>{t.aantal=t.body.join(' ').split(/\s+/).length;t.min=Math.max(2,Math.round(t.aantal/WPM));t.lengte=t.min<=5?'Kort':t.min<=9?'Middel':'Lang'});
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* opslag: alleen in deze browser */
@@ -333,16 +350,30 @@ function renderUit(){
 function alles(){chips();renderKaarten();renderRoute();renderLijst();renderUit()}
 
 /* lezer */
+/* woorden: eerste keer dat een woord in de tekst staat, wordt het aantikbaar */
+const wre=w=>new RegExp('(^|[^\\p{L}])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\p{L}])','iu');
 function bodyHTML(t){
-  return t.body.map(p=>p.startsWith('## ')?`<h2>${esc(p.slice(3))}</h2>`:p.startsWith('> ')?`<div class="kader">${esc(p.slice(2))}</div>`:`<p>${esc(p)}</p>`).join('');
+  const ws=(t.woorden||[]).map((x,i)=>({w:x[0],i,gedaan:false}));
+  const mark=h=>{ws.forEach(o=>{if(o.gedaan)return;const re=wre(esc(o.w));if(re.test(h)){h=h.replace(re,(m,a,b)=>`${a}<button class="wd" data-w="${o.i}" aria-expanded="false">${b}</button>`);o.gedaan=true}});return h};
+  return t.body.map(p=>p.startsWith('## ')?`<h2>${esc(p.slice(3))}</h2>`:p.startsWith('> ')?`<div class="kader">${mark(esc(p.slice(2)))}</div>`:`<p>${mark(esc(p))}</p>`).join('');
+}
+function zinMet(t,w){
+  const re=wre(w);
+  for(const p of t.body){if(p.startsWith('## '))continue;const z=p.replace(/^> /,'').split(/(?<=[.!?])\s+/).find(x=>re.test(x));if(z)return z}
+  return '';
+}
+function woordjesHTML(t){
+  if(!t.woorden||!t.woorden.length)return '';
+  return `<div class="woordjes"><b>Woorden om mee te nemen</b><dl>${t.woorden.map(([w,u])=>{const z=zinMet(t,w);
+    return `<div><dt>${esc(w)}</dt><dd>${esc(u)}</dd>${z?`<span class="zin">${esc(z).replace(wre(esc(w)),(m,a,b)=>a+'<mark>'+b+'</mark>')}</span>`:''}</div>`}).join('')}</dl></div>`;
 }
 function artikel(t,print){
   const l=LM[t.laadje];
   return `<div class="lade"><span class="kl"><i></i>${l.naam}</span><span>${esc(t.vorm)}</span><span>± ${t.min} min · ${t.niveau}</span></div>
     <figure class="beeld"><img src="img/${t.id}.svg" alt="" width="600" height="260"></figure><h1>${esc(t.titel)}</h1><p class="teaser">${esc(t.teaser)}</p>${bodyHTML(t)}
     <div class="einde"><div class="vraag"><b>Om over na te denken</b>${esc(t.nadenker)}</div>
-    ${print?'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
-      `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>
+    ${print?woordjesHTML(t)+'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
+      `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>${woordjesHTML(t)}
        <p class="tip">${tipHTML(t)}</p><p class="tip" style="font-size:14px">Voor je coach: <a href="pdf/stempels-${t.id}.pdf" download>stempelvel van deze tekst</a> · <a href="stempels.html">alle stempels en de spaarkaart</a></p>`}</div>`;
 }
 function tipHTML(t){
@@ -361,7 +392,7 @@ function open(id){
   document.getElementById('terug').focus({preventScroll:true});
 }
 function sluit(push){
-  if(!huidig)return;huidig=null;lez.hidden=true;document.body.style.overflow='';scrollTo(0,scrollVoor);
+  if(!huidig)return;sluitPop();huidig=null;lez.hidden=true;document.body.style.overflow='';scrollTo(0,scrollVoor);
   if(push!==false&&location.hash.startsWith('#lees/'))history.pushState(null,'',location.pathname+location.search);
 }
 function planKnop(){const b=document.getElementById('lPlan'),op=S.plan.includes(huidig.id);b.setAttribute('aria-pressed',op);b.textContent=op?'✓ Op je lijst':'+ Leeslijst'}
@@ -376,7 +407,20 @@ function stempel(){
 }
 
 /* klikken */
+let pop=null;
+function sluitPop(){if(pop){pop.remove();pop=null;document.querySelectorAll('.wd[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))}}
+function toonPop(b){
+  const open=b.getAttribute('aria-expanded')==='true';sluitPop();if(open)return;
+  const [w,u]=huidig.woorden[+b.dataset.w];
+  pop=document.createElement('div');pop.className='uitleg';pop.setAttribute('role','note');pop.innerHTML=`<b>${esc(w)}</b>${esc(u)}`;
+  art.appendChild(pop);b.setAttribute('aria-expanded','true');
+  const ar=art.getBoundingClientRect(),br=b.getBoundingClientRect(),pw=pop.offsetWidth;
+  pop.style.top=(br.bottom-ar.top+6)+'px';
+  pop.style.left=Math.max(8,Math.min(br.left-ar.left,ar.width-pw-8))+'px';
+}
 document.addEventListener('click',e=>{
+  const w=e.target.closest('.wd');if(w){toonPop(w);return}
+  if(pop&&!e.target.closest('.uitleg'))sluitPop();
   const b=e.target.closest('button,[data-laadje]');if(!b)return;
   if(b.dataset.lees){open(b.dataset.lees);return}
   if(b.dataset.plan){const id=b.dataset.plan;S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();alles();return}
@@ -395,6 +439,7 @@ document.addEventListener('click',e=>{
   if(b.role==='tab'){tab(b.id.slice(2));return}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&pop){sluitPop();return}
   if(e.key==='Escape'&&huidig)sluit();
   const h=e.target.closest&&e.target.closest('.halte');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 });
@@ -410,7 +455,7 @@ const q=new URLSearchParams(location.search).get('print');
 if(q){
   document.body.classList.add('boek');
   const bk=document.getElementById('boek');
-  bk.innerHTML=`<section class="voorblad"><h1 style="font-size:40pt">Leeshalfuur</h1><p style="font-size:15pt;margin-top:8mm">Set 1 · acht teksten om voor je plezier te lezen</p>
+  bk.innerHTML=`<section class="voorblad"><h1 style="font-size:40pt">Leeshalfuur</h1><p style="font-size:15pt;margin-top:8mm">${T.length} teksten om voor je plezier te lezen</p>
     <ol style="font-size:13pt;line-height:2;margin-top:10mm">${T.map(t=>`<li>${esc(t.titel)} <span style="color:#666">· ${LM[t.laadje].naam} · ± ${t.min} min · ${t.niveau}</span></li>`).join('')}</ol>
     <p style="margin-top:14mm;color:#555">Kies zelf wat je leest. Lees hem helemaal uit. Geen vragen, geen toets.</p></section>`+
     T.map(t=>`<article class="tekst" style="--k:${LM[t.laadje].kleur}">${artikel(t,true)}</article>`).join('');

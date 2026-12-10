@@ -1,4 +1,4 @@
-/* Leeshalfuur, set 1. Eigen teksten, geschreven voor 13 tot 20 jaar.
+/* Leeshalfuur. Eigen teksten, geschreven voor 13 tot 20 jaar.
    Opmaak in body: "## " = tussenkop, "> " = kader, overige regels = alinea.
    Leestijd wordt berekend uit het aantal woorden (ongeveer 140 woorden per minuut). */
 window.LAADJES = [
@@ -15,6 +15,7 @@ window.LAADJES = [
 window.TEKSTEN = [
 {
 id:'windmolen', laadje:'mensen', vorm:'Waargebeurd verhaal', niveau:'instap',
+woorden:[["hongersnood", "Er is zo weinig eten dat veel mensen ernstig honger lijden."], ["verbouwt", "Gewassen laat groeien op het land, zoals maïs of groente."], ["schroothoop", "Een plek waar oude, kapotte spullen van metaal liggen."], ["wankele", "Niet stevig, hij kan elk moment omvallen."], ["congres", "Een grote bijeenkomst waar mensen lezingen geven en naar elkaar luisteren."], ["nieuwsgierig", "Je wilt graag weten hoe iets zit."]],
 titel:'De jongen die de wind ving',
 teaser:'Geen geld voor school, geen stroom in huis. Wel een boek uit de bibliotheek en een berg schroot.',
 body:[
@@ -42,6 +43,7 @@ tip:'Vond je dit mooi? Probeer dan "Hoe weet je telefoon waar je bent?" uit Tech
 
 {
 id:'kerstbestand', laadje:'vroeger', vorm:'Brief (verzonnen, op basis van wat echt gebeurde)', niveau:'gemiddeld',
+woorden:[["loopgraaf", "Een lange, diepe sleuf in de grond waarin soldaten zich beschermen."], ["niemandsland", "Het stuk grond tussen twee vijandige legers, waar niemand veilig is."], ["borstwering", "De opgehoogde rand aan de voorkant van een loopgraaf, die je beschermt."], ["theologie", "De studie van geloof en godsdienst."], ["bevel", "Een opdracht die je moet uitvoeren, van iemand die de baas is."], ["vijand", "Iemand tegen wie je vecht of strijdt."]],
 titel:'Stille nacht in niemandsland',
 teaser:'Vlaanderen, december 1914. Een soldaat schrijft zijn zus over de vreemdste avond van de oorlog.',
 body:[
@@ -73,6 +75,7 @@ tip:'Benieuwd naar wat er schuilt achter een stuk geschiedenis? Lees "Waarom een
 
 {
 id:'gps', laadje:'techniek', vorm:'Uitleg met een twist', niveau:'pittig',
+woorden:[["nauwkeurig", "Heel precies, met weinig fouten."], ["fractie", "Een heel klein stukje van iets."], ["trilateratie", "Je plaats bepalen door afstanden tot drie of meer bekende punten te meten."], ["atoomklokken", "Superprecieze klokken die de tijd meten met trillingen van atomen."], ["relativiteitstheorie", "De theorie van Einstein over hoe tijd en ruimte samenhangen met snelheid en zwaartekracht."], ["afgesteld", "Zo ingesteld dat het precies goed werkt."]],
 titel:'Hoe weet je telefoon waar je bent?',
 teaser:'Het blauwe stipje op je kaart werkt alleen dankzij atoomklokken in de ruimte, en dankzij Einstein.',
 body:[
@@ -104,6 +107,7 @@ tip:'Hou je van raadsels die niemand kan oplossen? Probeer "Het boek dat niemand
 
 {
 id:'marathon', laadje:'sport', vorm:'Wist je dat-verhaal', niveau:'instap',
+woorden:[["legende", "Een oud verhaal dat mensen elkaar doorvertellen. Of het echt gebeurd is, weet je niet zeker."], ["veldslag", "Een groot gevecht tussen twee legers."], ["organisatoren", "De mensen die iets regelen en voorbereiden."], ["uitgeput", "Zo moe dat je bijna niets meer kunt."], ["gediskwalificeerd", "Uit de wedstrijd gezet, omdat je je niet aan de regels hield."], ["officiële", "Vastgesteld door een organisatie die erover gaat."]],
 titel:'Waarom een marathon 42,195 kilometer is',
 teaser:'Geen mooi rond getal. Daar is een reden voor, en die heeft te maken met een koninklijke familie.',
 body:[
@@ -129,6 +133,7 @@ tip:'Zin in een echte brief uit het verleden? Lees "Stille nacht in niemandsland
 
 {
 id:'geluid', laadje:'kunst', vorm:'Reportage', niveau:'gemiddeld',
+woorden:[["rumoerig", "Druk en lawaaiig."], ["regisseur", "De persoon die bepaalt hoe een film wordt gemaakt en gespeeld."], ["geluidsontwerper", "Iemand die bedenkt en maakt hoe een film of game klinkt."], ["geloofwaardig", "Zo dat je het gelooft, ook als het niet echt is."], ["vervormen", "De vorm of klank van iets veranderen."], ["levendige", "Vol leven, niet saai of stijf."]],
 titel:'Het geluid van een dinosaurus',
 teaser:'Dat bot dat breekt in een film? Grote kans dat het een stengel bleekselderij was.',
 body:[
@@ -156,6 +161,7 @@ tip:'Lees ook "Moet school later beginnen?" uit Wereld en samenleving. Daar gaat
 
 {
 id:'schooltijd', laadje:'wereld', vorm:'Debat met twee kanten', niveau:'gemiddeld',
+woorden:[["biologische klok", "Het systeem in je lichaam dat bepaalt wanneer je moe wordt en wanneer je wakker bent."], ["melatonine", "Een stof in je lichaam die je slaperig maakt als het donker wordt."], ["slaaptekort", "Je hebt minder geslapen dan je lichaam nodig heeft."], ["sociale jetlag", "Het verschil tussen hoe je lichaam wil slapen en hoe je rooster je laat slapen."], ["bezwaar", "Een reden waarom je het ergens niet mee eens bent."], ["tussenvormen", "Oplossingen die ergens tussen twee uitersten in zitten."]],
 titel:'Moet school later beginnen?',
 teaser:'Twee leerlingen, één vraag, en het onderzoek ertussenin. Jij mag beslissen wie gelijk heeft.',
 body:[
@@ -201,6 +207,7 @@ tip:'Iets heel anders? Lees "Kampioen overleven" in Natuur en aarde. Over een di
 
 {
 id:'beerdiertje', laadje:'natuur', vorm:'Wist je dat-reeks', niveau:'gemiddeld',
+woorden:[["extreme", "Heel erg: heel heet, heel koud of heel zwaar."], ["stofwisseling", "Alles wat je lichaam doet om voedsel om te zetten in energie en bouwstoffen."], ["absolute nulpunt", "De laagste temperatuur die kan bestaan: min 273 graden Celsius."], ["blootgesteld", "Zonder bescherming in contact gebracht met iets."], ["vacuüm", "Een ruimte waarin helemaal geen lucht zit."], ["kwetsbaar", "Je kunt makkelijk beschadigd raken of doodgaan."]],
 titel:'Kampioen overleven',
 teaser:'Kleiner dan een zandkorrel, acht pootjes, en het overleefde een reis door de ruimte.',
 body:[
@@ -223,6 +230,7 @@ tip:'Wil je iets lezen waar zelfs de slimste mensen niet uitkomen? Probeer "Het 
 
 {
 id:'voynich', laadje:'raar', vorm:'Reportage over een mysterie', niveau:'pittig',
+woorden:[["manuscript", "Een boek of tekst die met de hand is geschreven."], ["ontcijferen", "Uitzoeken wat er in een code of onbekend schrift staat."], ["rariteiten", "Vreemde, bijzondere voorwerpen die mensen verzamelen."], ["perkament", "Bewerkte dierenhuid waarop vroeger werd geschreven."], ["statistisch", "Met getallen en tellingen onderzocht."], ["vervalsing", "Iets wat is nagemaakt en doet alsof het echt is."]],
 titel:'Het boek dat niemand kan lezen',
 teaser:'Zeshonderd jaar oud, honderden bladzijden, onbekende planten en een schrift dat niemand kan ontcijferen. Wat ís dit?',
 body:[
@@ -257,5 +265,162 @@ body:[
 ],
 nadenker:'Hoe zou jij iemand overtuigen dat jouw oplossing klopt, en niet alleen dat jij erin gelooft?',
 tip:'Benieuwd naar iemand die zichzelf iets leerde uit een boek dat hij amper kon lezen? Lees "De jongen die de wind ving".'
+},
+{
+id:"lascaux", laadje:"vroeger", vorm:"Waargebeurd verhaal", niveau:"instap",
+woorden:[["bezet", "Een ander land heeft er de macht overgenomen, met soldaten."], ["geweien", "Het grote hoornachtige hoofdwerk van een hert, dat lijkt op takken."], ["flakkerende", "Licht dat steeds een beetje beweegt en trilt, zoals een kaarsvlam."], ["geleerden", "Mensen die heel veel weten van één onderwerp en er onderzoek naar doen."], ["ritueel", "Een vaste handeling met een speciale betekenis, die je steeds op dezelfde manier doet."], ["beschadigd", "Kapot gegaan, of niet meer zo goed als eerst."]],
+titel:"Het gat onder de omgevallen boom",
+teaser:"Vier jongens, een hond en een olielampje. Wat ze onder de grond vonden, was zeventienduizend jaar niet gezien.",
+body:[
+"Frankrijk, september 1940. Het is oorlog. Een groot deel van het land is bezet door Duitse soldaten. Maar in het dorp Montignac, in het zuiden, gaat het leven nog een beetje door. Daar woont Marcel Ravidat. Hij is achttien en leert voor automonteur.",
+"Op een dag loopt Marcel in het bos op een heuvel boven het dorp. Daar is een grote boom omgewaaid. Waar de wortels zaten, zit nu een gat. Zijn hond Robot snuffelt er nieuwsgierig aan.",
+"Marcel gooit een steentje in het gat. Hij hoort het lang rollen. Dat is vreemd. In het dorp gaat al jaren een verhaal rond over een geheime tunnel onder de heuvel. Zou dit hem zijn?",
+"## Naar beneden",
+"Op 12 september komt Marcel terug, met drie andere jongens uit het dorp: Jacques, Georges en Simon. Ze hebben een lampje bij zich dat op olie brandt. Met hun handen maken ze het gat groter. Dan laat Marcel zich naar beneden glijden, door een smalle, steile gang. De anderen komen achter hem aan.",
+"Beneden is het pikdonker en koud. Ze houden het lampje omhoog.",
+"En dan zien ze het.",
+"Op de muren staan dieren. Grote paarden, in rood, geel en zwart. Herten met enorme geweien. Stieren die zo groot zijn als een auto. Het lijkt alsof ze bewegen in het flakkerende licht. De jongens kunnen hun ogen niet geloven.",
+"## Heel, heel oud",
+"De jongens vertellen het aan hun meester op school. Hij gaat zelf kijken, en daarna komen er geleerden uit heel Frankrijk. Zij snappen al snel hoe bijzonder dit is. De schilderingen zijn gemaakt door mensen die hier leefden in de ijstijd, ongeveer zeventienduizend jaar geleden. Ze schilderden met gekleurde aarde en houtskool, bij het licht van kleine lampjes met dierenvet.",
+"Niemand weet zeker waarom ze dat deden. Was het kunst? Hoorde het bij een ritueel? Wilden ze geluk hebben bij de jacht? Het blijft een raadsel.",
+"## Te veel bezoek",
+"De grot krijgt de naam van de heuvel: Lascaux. Na de oorlog mag iedereen komen kijken. Dat doen ook heel veel mensen, soms meer dan duizend op een dag.",
+"Maar al die mensen ademen. Hun adem is warm en vochtig. Langzaam gaan er groene vlekken en schimmels groeien op de muren. Schilderingen die zeventienduizend jaar goed bleven, raken in een paar jaar beschadigd.",
+"Daarom gaat de grot in 1963 dicht. Alleen onderzoekers mogen er nog in, heel af en toe. Voor bezoekers is er vlak in de buurt een kopie gemaakt, tot op de centimeter precies nagebouwd.",
+"Zo kun je de dieren nog steeds zien. Dankzij een omgevallen boom, een nieuwsgierige jongen en zijn hond."
+],
+nadenker:"Die schilders konden niet weten dat wij hun werk ooit zouden zien. Wat zou jij willen achterlaten voor mensen over duizenden jaren?",
+tip:"Nog een verhaal over iets wat weg was en terugkwam? Lees \"Het schilderij dat beroemd werd doordat het weg was\" uit Kunst, muziek en media."
+},
+{
+id:"streepjescode", laadje:"techniek", vorm:"Verhaal over een uitvinding", niveau:"instap",
+woorden:[["supermarktketen", "Een bedrijf met veel supermarkten die allemaal dezelfde naam hebben."], ["kassières", "Mensen die bij de kassa werken en het geld aannemen."], ["morse", "Een oude code met korte en lange signalen, bijvoorbeeld piepjes of lichtflitsen."], ["patent", "Een officieel bewijs dat een uitvinding van jou is, zodat anderen hem niet zomaar mogen namaken."], ["ingenieur", "Iemand die heeft geleerd om machines, apparaten of gebouwen te ontwerpen."], ["patroon", "Een vaste vorm of volgorde die steeds terugkomt."]],
+titel:"Een idee in het zand",
+teaser:"Elke dag worden er miljarden streepjescodes gescand. Het begon met een man die met zijn vingers in het zand zat te spelen.",
+body:[
+"Pak eens iets uit de keukenkast. Een pak hagelslag, een blik soep, een zak chips. Grote kans dat er ergens een rijtje zwarte streepjes op staat, met cijfers eronder. Een streepjescode. Bij de kassa piept het, en de kassa weet meteen wat je koopt en wat het kost.",
+"Hoe is iemand daar ooit op gekomen?",
+"## Een vraag in de gang",
+"Amerika, 1948. Bernard Silver is student aan een hogeschool in de stad Philadelphia. Op een dag hoort hij in de gang een gesprek. De baas van een supermarktketen vraagt aan de directeur van de school of zijn mensen een manier kunnen bedenken om boodschappen sneller af te rekenen. De kassières tikken alle prijzen nog met de hand in. Dat gaat langzaam, en ze maken fouten.",
+"De directeur zegt nee. Maar Bernard vertelt het aan zijn vriend Joe Woodland. En Joe kan het niet meer loslaten.",
+"## Morse in het zand",
+"Joe stopt met zijn studie en trekt in bij zijn opa in Miami, aan het strand. Daar denkt hij maandenlang na. Hoe maak je een code die een machine kan lezen?",
+"Op een dag zit hij in het zand en denkt aan morse. Dat kent hij van de padvinderij: een code met korte en lange signalen, punten en strepen. Zonder erbij na te denken steekt hij zijn vingers in het zand en trekt ze naar zich toe. Er ontstaan lijnen. Sommige dik, sommige dun.",
+"Dat is het, denkt hij. Geen punten en strepen, maar dikke en dunne lijnen.",
+"## Te vroeg",
+"Joe en Bernard vragen een patent aan op hun uitvinding. Dat betekent dat niemand anders het mag namaken. Maar er is een probleem. Om de streepjes te lezen, heb je een fel, smal lichtstraaltje nodig, en een computer die snel kan rekenen. Allebei bestaan ze dan nog nauwelijks. Het idee is er, maar de techniek nog niet.",
+"Pas twintig jaar later is het zover. Dan bestaan er lasers, en computers worden kleiner. Bij het bedrijf IBM maakt een ingenieur, George Laurer, er de streepjescode van die we nu kennen: een rechthoekig blokje met streepjes.",
+"## Piep",
+"Op 26 juni 1974, om iets na acht uur in de ochtend, staat er een klant bij de kassa van een supermarkt in het stadje Troy. Hij legt een pakje kauwgom op de band. Piep. Het is het eerste product ter wereld dat met een streepjescode wordt afgerekend. Het kost 67 cent.",
+"Waarom kauwgom? Omdat het zo klein is. Niemand wist zeker of je op zoiets kleins wel een streepjescode kon drukken. Het lukte.",
+"> Zo werkt het: de scanner schijnt met licht over de streepjes. Witte stukken kaatsen het licht terug, zwarte niet. Zo leest de scanner een patroon, en daar haalt de computer cijfers uit. Producten uit Nederland beginnen vaak met 87.",
+"Tegenwoordig wordt er elke dag ongeveer zes miljard keer een streepjescode gescand. Allemaal dankzij een idee in het zand."
+],
+nadenker:"Joe moest twintig jaar wachten tot de techniek zijn idee had ingehaald. Welke uitvinding zou jij willen bedenken die nu nog niet kan?",
+tip:"Wil je weten hoe een jongen zelf stroom maakte van schroot? Lees \"De jongen die de wind ving\" uit Mensen en levens."
+},
+{
+id:"monalisa", laadje:"kunst", vorm:"Waargebeurd verhaal", niveau:"instap",
+woorden:[["menigte", "Een grote groep mensen dicht bij elkaar."], ["kenners", "Mensen die veel van een onderwerp weten, bijvoorbeeld van kunst."], ["bewakers", "Mensen die op een plek letten, zodat er niets gebeurt of verdwijnt."], ["ondervraagd", "Er worden je door de politie veel vragen gesteld over wat je weet."], ["drommen", "Grote groepen mensen tegelijk."], ["kunsthandelaar", "Iemand die kunst koopt en verkoopt."]],
+titel:"Het schilderij dat beroemd werd doordat het weg was",
+teaser:"Het beroemdste schilderij ter wereld was ooit gewoon een schilderij. Tot iemand het onder zijn jas meenam.",
+body:[
+"Als je nu naar het Louvre gaat, het grote museum in Parijs, zie je in één zaal een enorme menigte staan. Honderden mensen, telefoons omhoog. Ze dringen om een klein schilderij achter dik glas: de Mona Lisa, van Leonardo da Vinci. Een vrouw met een rustige glimlach.",
+"Maar meer dan honderd jaar geleden was dat heel anders. Toen hing de Mona Lisa er gewoon, tussen andere schilderijen. Mooi, en bekend bij kenners. Maar niet het beroemdste schilderij ter wereld. Dat werd ze pas toen ze weg was.",
+"## Een gewone maandag",
+"Het is maandag 21 augustus 1911. Op maandag is het museum dicht. Er lopen alleen schoonmakers en werklui rond, in witte werkkleding.",
+"Een van die mannen is Vincenzo Peruggia, een Italiaan. Hij heeft eerder in het Louvre gewerkt en kent de weg. Hij loopt de zaal in, tilt de Mona Lisa van de muur, en neemt haar mee naar een trappenhuis. Daar haalt hij het schilderij uit de lijst. Het is op hout geschilderd en niet groot. Hij wikkelt het in zijn witte schort en wandelt zo het museum uit. Niemand houdt hem tegen.",
+"## Een lege plek",
+"Pas de volgende dag merkt iemand het. Een kunstschilder wil de Mona Lisa natekenen en vraagt waar ze is. De bewakers denken eerst dat ze ergens wordt gefotografeerd. Maar ze is nergens.",
+"Dan breekt de paniek uit. Het museum gaat een week dicht. De politie zoekt overal. Kranten over de hele wereld zetten haar gezicht op de voorpagina. Zelfs de jonge kunstenaar Pablo Picasso wordt door de politie ondervraagd. Hij heeft er niets mee te maken.",
+"Als het museum weer opengaat, gebeurt er iets vreemds. Mensen komen in drommen kijken. Niet naar een schilderij, maar naar de lege plek aan de muur, met de vier haakjes waar ze hing.",
+"## Twee jaar in een koffer",
+"Al die tijd ligt de Mona Lisa gewoon in Parijs, in een houten koffer in het kamertje van Peruggia. Twee jaar lang.",
+"In 1913 neemt hij de trein naar Florence, in Italië. Hij schrijft een kunsthandelaar dat hij de Mona Lisa heeft. De handelaar gelooft het eerst niet, maar gaat toch kijken. Het is haar echt. Hij belt de politie.",
+"Peruggia zegt dat hij het schilderij terug wilde brengen naar Italië, omdat Leonardo een Italiaan was. Veel Italianen vinden hem daarom een soort held. Hij krijgt een korte straf.",
+"## Beroemder dan ooit",
+"De Mona Lisa gaat eerst op reis door Italië en komt dan terug naar Parijs. In de eerste twee dagen komen er meer dan honderdduizend mensen naar haar kijken.",
+"Iedereen kent haar nu. Ze werd niet alleen beroemd omdat ze zo mooi geschilderd is. Ze werd beroemd omdat ze een tijdje weg was, en de hele wereld haar miste."
+],
+nadenker:"Vind je dat iets waardevoller wordt als veel mensen erover praten? Of maakt dat niets uit?",
+tip:"Zin in nog een geheim uit het verleden? Lees \"Het gat onder de omgevallen boom\" uit Geschiedenis."
+},
+{
+id:"gebarentaal", laadje:"wereld", vorm:"Waargebeurd verhaal", niveau:"instap",
+woorden:[["graafschap", "Een gebied in Engeland, een beetje zoals een provincie bij ons."], ["vasteland", "Het grote stuk land waar een eiland voor ligt."], ["generatie", "Alle mensen die ongeveer in dezelfde tijd geboren zijn. Jij, je ouders en je grootouders zijn drie generaties."], ["dorpsvergadering", "Een bijeenkomst waar de mensen uit een dorp samen beslissingen nemen."], ["overleggen", "Met elkaar praten om samen iets te beslissen."], ["onderzoeker", "Iemand die iets heel precies uitzoekt, om er nieuwe dingen over te weten te komen."]],
+titel:"Het eiland waar iedereen gebarentaal sprak",
+teaser:"Op dit eiland maakte het niet uit of je kon horen. Iedereen praatte toch met zijn handen.",
+body:[
+"Stel je een dorp voor waar iedereen twee talen spreekt. Een taal met je mond, en een taal met je handen. Op het schoolplein, in de winkel, in de kerk. Ook mensen die gewoon kunnen horen. Zo'n dorp heeft echt bestaan.",
+"## Een eiland voor de kust",
+"Voor de kust van Amerika, in het noordoosten, ligt een eiland dat Martha's Vineyard heet. Rond het jaar 1700 kwamen daar families wonen uit het graafschap Kent, in Engeland. Een van de eersten was een timmerman, Jonathan Lambert. Hij was doof.",
+"Het eiland lag ver van het vasteland en er was geen brug. Mensen bleven er hun hele leven en trouwden met iemand van het eiland zelf. Bij een aantal families zat doofheid in de familie. Zo werden er generatie na generatie dove kinderen geboren.",
+"In het dorpje Chilmark was rond 1850 ongeveer één op de vijfentwintig mensen doof. Op het vasteland was dat maar één op de bijna zesduizend. In één buurtje van Chilmark was zelfs één op de vier mensen doof.",
+"## Gewoon meedoen",
+"Op veel plekken in die tijd hadden dove mensen het zwaar. Ze werden niet begrepen, kregen minder kansen en hoorden er vaak niet echt bij.",
+"In Chilmark ging dat anders. Daar leerde iedereen al als klein kind gebarentaal. Dove en horende kinderen speelden samen. Dove mannen waren vissers en boeren, net als hun buren. Ze gingen naar de dorpsvergadering en stemden mee. Iedereen kon met iedereen praten.",
+"Horende mensen gebruikten de gebaren ook als het handig was. Vissers die op twee bootjes ver uit elkaar lagen, konden met gebaren overleggen. En in de kerk konden mensen stilletjes iets tegen elkaar zeggen, zonder de preek te storen.",
+"## Wie was er doof?",
+"Veel later, rond 1980, ging een Amerikaanse onderzoeker naar het eiland: Nora Groce. Ze praatte met de oudste mensen van het dorp over vroeger. Ze vroeg hun welke mensen van vroeger doof waren geweest.",
+"Wat haar opviel: veel van die oude mensen moesten daar echt over nadenken. Ze wisten nog precies wie er goed kon vissen, wie grappig was en wie altijd ruzie had. Maar of iemand doof was? Daar hadden ze nooit zo op gelet. Het was gewoon niet belangrijk.",
+"## Het einde van een taal",
+"In 1817 ging er op het vasteland een school voor dove kinderen open. Ook kinderen van het eiland gingen daarheen. Hun gebaren mengden zich met andere gebaren, en zo hielpen ze mee aan de Amerikaanse gebarentaal die nu nog bestaat.",
+"Later gingen mensen vaker van het eiland af en trouwden ze met mensen van ver weg. Er werden steeds minder dove kinderen geboren. In 1952 overleed Katie West, de laatste die de eilandgebarentaal als kind had geleerd. Daarmee verdween de taal.",
+"Wat bleef, is een vraag. Als je in Chilmark doof was, kon je gewoon meedoen. Hoe zou het zijn als dat overal zo was?"
+],
+nadenker:"In Chilmark paste het dorp zich aan, niet de dove mensen. Waar zou dat op jouw school of in jouw buurt ook kunnen?",
+tip:"Benieuwd naar een eiland dat zomaar uit de zee kwam? Lees \"Een eiland uit het vuur\" uit Natuur en aarde."
+},
+{
+id:"surtsey", laadje:"natuur", vorm:"Waargebeurd verhaal", niveau:"instap",
+woorden:[["uitgebarsten", "Een vulkaan die ineens lava, stenen en as naar buiten spuwt."], ["gesteente", "Steen of rots, het harde materiaal waar de aarde van gemaakt is."], ["wetenschappers", "Mensen die door onderzoek en metingen nieuwe kennis zoeken."], ["verovert", "Een plek in bezit neemt. Hier: planten en dieren gaan er langzaam wonen."], ["broeden", "Op eieren zitten om ze warm te houden, tot de jongen eruit komen."], ["vruchtbaar", "Grond waar planten goed in kunnen groeien."]],
+titel:"Een eiland uit het vuur",
+teaser:"Op een novemberochtend zag een kok op een vissersboot rook uit de zee komen. Een paar dagen later lag er een nieuw eiland.",
+body:[
+"Het is 14 november 1963, kwart over zeven in de ochtend. Ten zuiden van IJsland vaart de vissersboot Ísleifur II door het donkere water. De kok kijkt naar buiten en ziet iets vreemds. Een eind verderop stijgt een zwarte rookwolk op. Uit de zee.",
+"Zijn eerste gedachte: daar staat een schip in brand. De kapitein vaart erheen om te helpen. Maar er is geen schip. Het water kookt en borrelt. Er schieten stenen en as de lucht in.",
+"## Een vulkaan onder water",
+"Onder de zee, op ruim honderd meter diepte, is een vulkaan uitgebarsten. Al dagen kwam er gloeiend gesteente naar boven, maar het water hield het tegen. Nu komt het boven het water uit.",
+"Binnen een paar dagen ligt er een zwart, rokend eiland. Het groeit elke dag. IJslandse wetenschappers geven het een naam: Surtsey. Dat betekent het eiland van Surtur, een reus van vuur uit de oude IJslandse verhalen.",
+"Drie Franse journalisten willen er als eerste een foto van maken. Ze varen erheen en springen aan land. Na een kwartier knalt de vulkaan zo hard dat ze snel weer vertrekken.",
+"## Drie jaar lang",
+"De vulkaan houdt het lang vol. Meer dan drie jaar lang komt er lava en as naar buiten. Pas in juni 1967 stopt het. Dan is het eiland bijna 3 vierkante kilometer groot: zo'n vierhonderd voetbalvelden. Het hoogste punt ligt ongeveer 170 meter boven de zee.",
+"## Een eiland voor onderzoek",
+"IJsland neemt een bijzonder besluit. Niemand mag op Surtsey wonen of op bezoek. Alleen een kleine groep onderzoekers mag er af en toe heen. Zij willen iets zien wat bijna nooit kan: hoe het leven een helemaal nieuw stuk land verovert.",
+"Want het eiland is kaal. Zwart gesteente, as, verder niets. Wat komt er als eerste?",
+"Al in 1964 vinden ze piepkleine algjes op het strand. In 1965 groeit de eerste plant: een zeeraket, waarvan het zaadje over de zee is komen drijven. Daarna komen er mossen. Dan vogels, die zaden meenemen aan hun poten en in hun poep. Waar vogels gaan broeden, wordt de grond vruchtbaar, en daar groeien steeds meer planten.",
+"Er groeide ook eens een tomatenplantje. Dat zaadje kwam waarschijnlijk mee met een onderzoeker. Het werd meteen weggehaald, want het hoorde er niet.",
+"## Langzaam kleiner",
+"Surtsey is niet voor altijd. De golven van de zee slaan er elk jaar stukjes van af. Inmiddels is het eiland nog maar half zo groot als in 1967. Over een paar honderd jaar is er misschien alleen nog een harde kern van rots over.",
+"Een eiland dat uit het vuur kwam, en dat de zee nu langzaam terugneemt."
+],
+nadenker:"Als jij één keer op Surtsey mocht komen, wat zou je dan het liefst willen zien of onderzoeken?",
+tip:"Benieuwd naar een dier dat bijna overal kan overleven? Lees \"Kampioen overleven\", ook uit Natuur en aarde."
+},
+{
+id:"pakketpost", laadje:"raar", vorm:"Waargebeurd verhaal", niveau:"instap",
+woorden:[["pakketpost", "Een manier om pakketten met de post te versturen, net als brieven."], ["creatief", "Je bedenkt nieuwe of verrassende manieren om iets te doen."], ["officieel", "Echt volgens de regels, zoals het hoort."], ["postwagon", "Een treinwagon waarin post wordt vervoerd en gesorteerd."], ["postbeambte", "Iemand die bij de post werkt."], ["verzekeren", "Geld betalen zodat je geld terugkrijgt als er iets kwijtraakt of kapotgaat."]],
+titel:"Het meisje dat met de post werd verstuurd",
+teaser:"Een treinkaartje was te duur. Dus plakten haar ouders postzegels op haar jas.",
+body:[
+"Je kunt een pakketje sturen met een boek, een trui of een nieuwe telefoon. Maar kun je ook een kind met de post versturen? In Amerika dachten een paar ouders meer dan honderd jaar geleden van wel. En het lukte nog ook.",
+"## Een nieuwe dienst",
+"Op 1 januari 1913 begint de Amerikaanse post met iets nieuws: pakketpost. Tot dan toe kon je vooral brieven sturen. Nu mag je ook pakketten versturen, en het is goedkoop.",
+"Mensen worden er heel creatief mee. Ze sturen eieren, levende kuikens en zelfs alle bakstenen voor een nieuw bankgebouw. Er staat in de regels wel hoe zwaar een pakket mag zijn. Maar nergens staat dat je geen kind mag sturen.",
+"## May",
+"Februari 1914. In het stadje Grangeville, in de staat Idaho, woont May Pierstorff. Ze is vijf jaar. Ze wil heel graag naar haar oma, die in Lewiston woont, zo'n 120 kilometer verderop.",
+"Haar ouders hebben weinig geld. Een treinkaartje is duur. Maar May weegt nog geen 22 kilo, en een pakket mag in die tijd tot ongeveer 23 kilo wegen. Haar ouders krijgen een idee.",
+"Ze brengen May naar het postkantoor. Daar wordt ze gewogen, net als een gewoon pakket. Het kost 53 cent aan postzegels. Die worden op een label geplakt en vastgemaakt aan haar jas. Zo is May officieel een pakket.",
+"## In de postwagon",
+"Een pakket gaat niet alleen op reis. May reist mee in de postwagon van de trein, tussen de zakken met brieven en dozen. Dat is niet zo eng als het klinkt. De postbeambte in de trein is Leonard Mochel. Hij is toevallig familie van May: de neef van haar moeder.",
+"De trein rijdt door de bergen, over hoge houten bruggen. Aan het eind van de dag komen ze aan in Lewiston. Leonard brengt het pakketje netjes af bij het juiste adres: bij oma.",
+"## Dat mag dus niet",
+"Het verhaal komt in de krant. De baas van de Amerikaanse post is niet blij. Hij maakt een nieuwe regel: mensen versturen mag niet meer.",
+"Toch gebeurde het daarna nog een paar keer. Een paar ouders probeerden het gewoon. Daarna was het echt afgelopen.",
+"May werd gewoon volwassen. Over haar reis is zelfs een prentenboek gemaakt. Ze is waarschijnlijk het bekendste pakketje ooit.",
+"> Wist je dat? Ook een baby werd ooit met de post verstuurd, in 1913. De postzegels kostten 15 cent. De ouders lieten het pakket ook nog verzekeren, voor het geval het kwijtraakte."
+],
+nadenker:"Regels staan op papier, maar mensen vinden altijd gaatjes. Ken jij een regel waar een gaatje in zit?",
+tip:"Nog meer rare maar ware dingen? Lees \"Waarom een marathon 42,195 kilometer is\" uit Sport en spel."
 }
 ];

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,sans-serif"><rect width="600" height="260" fill="#bfe3f2"/>
+<circle cx="520" cy="52" r="26" fill="#ffd36b"/>
+<path d="M0 110 Q150 100 300 108 T600 104 V140 H0Z" fill="#3e8fc2"/>
+<path d="M0 132 Q150 122 300 130 T600 126 V150 H0Z" fill="#6fb3d9"/>
+<path d="M0 146 Q150 140 300 146 T600 142 V260 H0Z" fill="#f0dcaa"/>
+<g stroke="#c9ab6e" stroke-linecap="round"><path d="M70 185 q60 -6 120 2" stroke-width="4"/><path d="M68 200 q60 -6 124 2" stroke-width="10"/><path d="M70 216 q60 -6 120 2" stroke-width="3"/><path d="M72 230 q60 -6 116 2" stroke-width="7"/></g>
+<g transform="translate(200 214)"><path d="M0 0 q14 -18 30 -14 l22 6 q6 2 4 8 l-28 4z" fill="#d9a27a"/><path d="M6 -4 l-26 6 M10 0 l-28 10 M14 4 l-26 12" stroke="#d9a27a" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(360 170)"><rect x="0" y="0" width="190" height="72" rx="6" fill="#fff"/><g fill="#1d2025">
+<rect x="14" y="10" width="3" height="44"/><rect x="20" y="10" width="2" height="44"/><rect x="26" y="10" width="5" height="44"/><rect x="34" y="10" width="2" height="44"/><rect x="40" y="10" width="4" height="44"/><rect x="48" y="10" width="2" height="44"/><rect x="53" y="10" width="6" height="44"/><rect x="62" y="10" width="2" height="44"/><rect x="67" y="10" width="3" height="44"/><rect x="74" y="10" width="5" height="44"/><rect x="82" y="10" width="2" height="44"/><rect x="88" y="10" width="2" height="48"/><rect x="93" y="10" width="2" height="48"/><rect x="98" y="10" width="4" height="44"/><rect x="105" y="10" width="2" height="44"/><rect x="111" y="10" width="6" height="44"/><rect x="120" y="10" width="2" height="44"/><rect x="125" y="10" width="3" height="44"/><rect x="132" y="10" width="5" height="44"/><rect x="140" y="10" width="2" height="44"/><rect x="146" y="10" width="4" height="44"/><rect x="153" y="10" width="2" height="44"/><rect x="159" y="10" width="3" height="44"/><rect x="166" y="10" width="2" height="48"/><rect x="171" y="10" width="2" height="48"/></g>
+<text x="95" y="67" text-anchor="middle" font-size="9" fill="#1d2025" letter-spacing="2">8 712345 678906</text></g>
+<path d="M330 120 l40 50" stroke="#e4572e" stroke-width="3" stroke-dasharray="4 5"/>
+</svg>

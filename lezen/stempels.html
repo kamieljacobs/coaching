@@ -85,7 +85,8 @@ function zegel(t,link){const l=LM[t.laadje];
   return (link?`<a href="pdf/stempels-${t.id}.pdf" title="Open het stempelvel van deze tekst" style="text-decoration:none;color:inherit">`:'')+`<div class="zegelwrap"><div class="zegel" style="--k:${l.kleur}"><div class="in"><img src="img/${t.id}.svg" alt=""><div class="t">${esc(t.titel)}</div><div class="v"><span>Leeshalfuur</span><b>${nr(t)}/8</b></div></div></div></div>`+(link?'</a>':'')}
 function vel(titel,sub,inhoud){return `<section class="vel"><h2>${titel}</h2><p class="sub">${sub}</p>${inhoud}</section>`}
 const velEen=t=>vel(`Stempels: ${esc(t.titel)}`,`${LM[t.laadje].naam} · knip langs de kartelrand · 12 stuks`,`<div class="zegels">${Array(12).fill(zegel(t)).join('')}</div>`);
-const velAlle=link=>vel('Alle leesstempels van set 1',link?'Klik op een stempel om het vel met 12 stuks van die tekst te openen':'Eén van elk, om te laten zien of als voorbeeld',`<div class="zegels">${T.map(t=>zegel(t,link)).join('')}</div>`);
+const velAlle=link=>{const d=[];for(let i=0;i<T.length;i+=12)d.push(T.slice(i,i+12));
+  return d.map((g,i)=>vel('Alle leesstempels'+(d.length>1?` (${i+1}/${d.length})`:''),link?'Klik op een stempel om het vel met 12 stuks van die tekst te openen':'Eén van elk, om te laten zien of als voorbeeld',`<div class="zegels">${g.map(t=>zegel(t,link)).join('')}</div>`)).join('')};
 function spaarkaart(){
   const vakken=L.map((l,i)=>{const ts=T.filter(t=>t.laadje===l.id).map(t=>esc(t.titel)).join(' / ');
     return `<div class="cel" style="--k:${l.kleur}"><div class="vak" data-n="${i+1}"></div><div class="lab"><i></i><span><b>${l.naam}</b> · ${ts}</span></div></div>`}).join('')+
