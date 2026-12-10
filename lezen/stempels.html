@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leesstempels om te printen · Leeshalfuur</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="teksten.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+.home{color:var(--mute);text-decoration:none;font-size:15px}
+h1{font-size:clamp(30px,4.5vw,44px);margin:8px 0 6px;line-height:1.1}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 20px}
+.knoppen{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:28px}
+.knoppen a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--k,var(--ink));border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+.knoppen a:hover{border-color:var(--ink)}
+.knoppen b{font-weight:600}
+.tip{font-size:14px;color:var(--mute);max-width:70ch}
+
+/* de zegel: maten in mm zodat hij op papier klopt */
+.vel{background:#fff;color:#1d2025;width:210mm;min-height:297mm;padding:12mm 15mm;margin:0 auto 10mm;box-shadow:0 2px 14px #0002}
+.vel h2{font-size:14pt;margin:0 0 2mm}
+.vel .sub{font-size:9pt;color:#666;margin:0 0 5mm}
+.zegels{display:grid;grid-template-columns:repeat(3,56mm);gap:6mm 6mm;justify-content:center}
+.zegel{--k:#e4572e;width:56mm;height:59.5mm;position:relative;background:#f7f2e6;padding:2.2mm;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 1.05mm at center,#0000 97%,#000) -1.75mm -1.75mm/3.5mm 3.5mm;
+          mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 1.05mm at center,#0000 97%,#000) -1.75mm -1.75mm/3.5mm 3.5mm;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zegelwrap{filter:drop-shadow(0 0 .3mm #0006)}
+.zegel .in{border:.7mm solid var(--k);height:100%;display:flex;flex-direction:column;padding:1.6mm;gap:1.2mm;background:#fff}
+.zegel img{width:100%;aspect-ratio:600/300;object-fit:cover;display:block;border-radius:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zegel .t{font-size:8.6pt;font-weight:700;line-height:1.15;flex:1;display:flex;align-items:center}
+.zegel .v{display:flex;justify-content:space-between;align-items:center;font-size:6.4pt;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.zegel .v b{background:var(--k);color:#fff;border-radius:1mm;padding:.3mm 1.4mm;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* spaarkaart */
+.kaart{display:grid;grid-template-columns:repeat(3,58mm);gap:3mm 5mm;justify-content:center;margin-top:3mm}
+.cel{display:flex;flex-direction:column;gap:1mm}
+.vak{border:.5mm dashed #9aa0a8;border-radius:2mm;height:61.5mm;position:relative;background:#fafafa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vak::before{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-size:30pt;font-weight:700;color:var(--k);opacity:.18}
+.lab{font-size:7.5pt;color:#555;line-height:1.25;display:flex;gap:1.5mm;align-items:flex-start}
+.lab i{width:3mm;height:3mm;border-radius:.7mm;background:var(--k);flex:none;margin-top:.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lab b{color:#1d2025}
+.naam{display:flex;gap:8mm;font-size:10pt;margin:2mm 0 4mm}
+.naam span{flex:1;border-bottom:.3mm solid #999;padding-bottom:1mm}
+.uitd{margin-top:4mm;columns:2;column-gap:8mm;font-size:9pt;padding:0;list-style:none}
+.uitd li{break-inside:avoid;margin-bottom:2mm;display:flex;gap:2mm}
+.uitd li::before{content:'';width:3.6mm;height:3.6mm;border:.4mm solid #555;border-radius:.6mm;flex:none;margin-top:.6mm}
+.voet{font-size:7.5pt;color:#888;margin-top:5mm}
+
+#print{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .scherm{display:none!important}
+  #print{display:block!important}
+  .vel{box-shadow:none;margin:0;break-after:page;min-height:auto;height:297mm;overflow:hidden}
+  .vel:last-child{break-after:auto}
+}
+@media screen and (max-width:900px){.vel{transform:scale(.45);transform-origin:top left;margin-bottom:-160mm}}
+</style>
+</head>
+<body>
+<div class="w scherm">
+  <a class="home" href="./">← Leeshalfuur</a>
+  <h1>Leesstempels om te printen</h1>
+  <p class="lead">Elke tekst heeft een eigen zegel. Wie een tekst helemaal uitleest, krijgt de zegel en plakt hem op de spaarkaart. Acht laadjes, acht vakjes, plus een bonusvakje.</p>
+  <div class="knoppen" id="knoppen"></div>
+  <p class="tip">Tip: print de stempelvellen op een A4-stickervel (geen voorgestanst vel nodig, je knipt ze los), of op gewoon papier en plak ze met een plakstift. Zet bij het printen "Werkelijke grootte" of 100% aan.</p>
+  <h2 style="font-size:20px;margin:28px 0 10px">Zo zien ze eruit</h2>
+  <div id="voorbeeld"></div>
+</div>
+<div id="print"></div>
+
+<script>
+const L=window.LAADJES,T=window.TEKSTEN,LM=Object.fromEntries(L.map(l=>[l.id,l]));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nr=t=>L.findIndex(l=>l.id===t.laadje)+1;
+function zegel(t){const l=LM[t.laadje];
+  return `<div class="zegelwrap"><div class="zegel" style="--k:${l.kleur}"><div class="in"><img src="img/${t.id}.svg" alt=""><div class="t">${esc(t.titel)}</div><div class="v"><span>Leeshalfuur</span><b>${nr(t)}/8</b></div></div></div></div>`}
+function vel(titel,sub,inhoud){return `<section class="vel"><h2>${titel}</h2><p class="sub">${sub}</p>${inhoud}</section>`}
+const velEen=t=>vel(`Stempels: ${esc(t.titel)}`,`${LM[t.laadje].naam} · knip langs de kartelrand · 12 stuks`,`<div class="zegels">${Array(12).fill(zegel(t)).join('')}</div>`);
+const velAlle=()=>vel('Alle leesstempels van set 1','Eén van elk, om te laten zien of als voorbeeld',`<div class="zegels">${T.map(zegel).join('')}</div>`);
+function spaarkaart(){
+  const vakken=L.map((l,i)=>{const ts=T.filter(t=>t.laadje===l.id).map(t=>esc(t.titel)).join(' / ');
+    return `<div class="cel" style="--k:${l.kleur}"><div class="vak" data-n="${i+1}"></div><div class="lab"><i></i><span><b>${l.naam}</b> · ${ts}</span></div></div>`}).join('')+
+    `<div class="cel" style="--k:#1d2025"><div class="vak" data-n="★"></div><div class="lab"><i></i><span><b>Bonus</b> · een tweede tekst uit een laadje, of een tekst uit een nieuwe set</span></div></div>`;
+  return vel('Mijn leeskaart','Plak hier je stempels. Elk vakje is een laadje: lees je uit elk laadje een tekst, dan is je kaart vol.',
+   `<div class="naam"><span>Naam:</span><span>Groep:</span></div><div class="kaart">${vakken}</div>
+    <ul class="uitd"><li>Eerste stempel: één tekst helemaal uitgelezen</li><li>Proeverij: stempels uit drie laadjes</li><li>Lange adem: een lange tekst uitgelezen</li><li>Pittig: twee pittige teksten gelezen</li><li>Andere vorm: drie soorten tekst gelezen</li><li>Buiten je bubbel: de hele kaart vol</li></ul>
+    <p class="voet">Leeshalfuur · kamieljacobs.github.io/coaching/lezen · CC BY-NC-SA 4.0</p>`);
+}
+/* scherm */
+const q=new URLSearchParams(location.search).get('print');
+document.getElementById('knoppen').innerHTML=
+  `<a href="pdf/spaarkaart.pdf" download><b>↓ Spaarkaart</b> (1 A4)</a><a href="pdf/stempels-alle.pdf" download><b>↓ Alle stempels</b> (1 van elk)</a>`+
+  T.map(t=>`<a href="pdf/stempels-${t.id}.pdf" download style="--k:${LM[t.laadje].kleur}"><span>↓ <b>${esc(t.titel)}</b> (12 stuks)</span></a>`).join('');
+document.getElementById('voorbeeld').innerHTML=velAlle()+spaarkaart();
+/* printmodus voor de pdf's */
+if(q){const p=document.getElementById('print');const t=T.find(x=>x.id===q);
+  p.innerHTML=q==='spaarkaart'?spaarkaart():q==='alle'?velAlle():t?velEen(t):'';
+  document.body.classList.add('pr');document.querySelector('.scherm').style.display='none';
+  Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>document.body.dataset.ready='1');}
+</script>
+</body>
+</html>
