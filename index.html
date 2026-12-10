@@ -89,7 +89,8 @@ a{color:inherit}
 .band>h2{font-size:22px;font-weight:600;margin-bottom:12px}
 .band>.h2b{margin-top:26px;font-size:18px;color:var(--mute)}
 .grid{display:grid;gap:16px}
-.doe{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doe{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.doe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .achter{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;position:relative}
 .tile h3{font-size:21px;font-weight:600}
@@ -144,6 +145,21 @@ html{scroll-snap-type:y proximity}
       <h3>Gesprekswerkvormen</h3>
       <p>Vragen, openingen en werkvormen voor een-op-een gesprekken en voor de hele coachgroep.</p>
       <span class="go">Bekijk de werkvormen →</span>
+    </a>
+    <a class="tile live" href="kaart/">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 120 96">
+  <rect x="4" y="8" width="112" height="80" rx="10" fill="#cfe0ea" opacity=".6"/>
+  <g stroke="#9fbfd2" stroke-width="2" fill="none"><path d="M12 24 q5 -3 10 0 t10 0"/><path d="M80 80 q5 -3 10 0 t10 0"/><path d="M14 72 q5 -3 10 0 t10 0"/></g>
+  <path d="M22 42 Q18 30 32 28 Q44 24 48 34 Q54 44 42 50 Q28 54 22 42Z" fill="#5a9a3a"/>
+  <path d="M66 26 Q72 16 86 20 Q100 22 98 34 Q96 44 82 42 Q68 40 66 26Z" fill="#2f6db5"/>
+  <path d="M56 62 Q58 52 72 54 Q86 54 86 66 Q84 76 70 76 Q56 74 56 62Z" fill="#d6457e"/>
+  <path d="M100 58 Q104 52 110 56 Q114 62 108 66 Q100 66 100 58Z" fill="#f2a516"/>
+  <path d="M40 38 L64 30 L70 64" stroke="var(--ico,#2c3138)" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+  <path d="M70 64 v-16 l10 4 l-10 4" fill="#e4572e" stroke="var(--ico,#2c3138)" stroke-width="1.5"/>
+</svg></div>
+      <h3>Ontdekkaart</h3>
+      <p>Tien eilanden vol prikkelende vragen om een challenge te vinden, te bekijken door verschillende lenzen.</p>
+      <span class="go">Open de kaart →</span>
     </a>
   </div>
   <h2 class="h2b">Achtergrond</h2>
