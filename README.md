@@ -22,7 +22,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Dag beginnen** (`dag-beginnen/`) en **Dag afsluiten** (`dag-afsluiten/`): zeven manieren om de schooldag te beginnen en acht om hem af te sluiten (met een blok over opruimen voor de unit), met een korte keuzewijzer, een blok over rituelen en een printbare A4-kaart.
 
-- **Samen leren** (`samen/`): werkvormen voor coaches en het team (intervisie, drama, schrijven, teambuilding) met filters en losse print per werkvorm, een sleepbord (opener, kern, afsluiter) met 18 voorbeeldcombinaties en printbaar draaiboek (bewaard in de browser), 27 eigen beeldkaarten (`samen/kaarten.js`), spelregels en rollen, en een deel over de eigen ontwikkeling als coach. Werkvormen staan als data in het script van de pagina.
+- **Samen leren** (`samen/`): werkvormen voor coaches en het team (intervisie, drama, schrijven, teambuilding) met filters en losse print per werkvorm, een sleepbord (opener, kern, afsluiter) met 18 voorbeeldcombinaties en printbaar draaiboek (bewaard in de browser), 59 geschilderde beeldkaarten (gemaakt met ElevenLabs; gegevens in `samen/kaarten.js`, beelden in `samen/beeldkaarten/`, klein voor scherm en groot voor print), spelregels en rollen, en een deel over de eigen ontwikkeling als coach. Werkvormen staan als data in het script van de pagina.
 
 ## Komt nog
 

@@ -116,10 +116,26 @@ button{cursor:pointer}
 .titelveld:focus{outline:none;border-color:var(--ink)}
 .vorm .voeg{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
 .vorm .body .nodig{margin:0}
-.bk-scherm{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:14px}
-.bk-scherm figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
-.bk-scherm svg{display:block;width:100%;height:auto}
-.bk-scherm figcaption{font-size:11.5px;color:var(--mute);padding:3px 6px 4px;line-height:1.3}
+.bk-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}
+.bk-bar .tabs{margin:0}
+.bk-bar label{font-size:14px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.bk-scherm{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-bottom:14px}
+.bk-scherm button{padding:0;border:0;background:none;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:2/3;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.bk-scherm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.bk-scherm button:hover img{transform:scale(1.04)}
+.bk-scherm button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bk-scherm .nr{position:absolute;left:5px;top:5px;font-size:11px;background:rgb(255 255 255/.85);color:#1d2025;border-radius:5px;padding:0 5px}
+.bk-scherm .th{position:absolute;inset:auto 0 0 0;font-size:11.5px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.65));padding:14px 6px 5px;text-align:left}
+.bk-groot{position:fixed;inset:0;background:rgb(10 12 15/.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bk-groot.open{display:flex}
+.bk-groot figure{margin:0;display:flex;gap:22px;align-items:center;max-width:960px;width:100%;flex-wrap:wrap;justify-content:center}
+.bk-groot img{height:min(82vh,760px);max-width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 10px 40px rgb(0 0 0/.4)}
+.bk-groot figcaption{color:#eceef1;max-width:300px;font-size:15px}
+.bk-groot figcaption b{display:block;font-size:20px;margin-bottom:4px}
+.bk-groot figcaption .vr{margin-top:10px;font-style:italic;color:#fff}
+.bk-groot .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgb(255 255 255/.12);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:22px}
+.bk-groot .nav.l{left:12px}.bk-groot .nav.r{right:12px}
+.bk-groot .sluit{position:absolute;top:12px;right:14px;background:none;border:0;color:#fff;font-size:30px;line-height:1}
 
 /* spelregels en rollen */
 .drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -156,10 +172,10 @@ button{cursor:pointer}
   #draaiboek .regels{margin-top:4mm;font-size:8.5pt;color:#444;border-top:.3mm solid #ccc;padding-top:2mm}
   #draaiboek .voetje{margin-top:3mm;font-size:7.5pt;color:#888}
   #draaiboek .nodigtop{margin:0 0 4mm;font-size:9pt}
-  #draaiboek .kaartvel{break-before:page;display:grid;grid-template-columns:repeat(3,56mm);grid-auto-rows:72mm;gap:6mm;justify-content:center;padding-top:4mm}
+  #draaiboek .kaartvel{break-before:page;display:grid;grid-template-columns:repeat(2,88mm);grid-auto-rows:132mm;gap:5mm;justify-content:center;align-content:start}
   #draaiboek .kaartvel.eerste{break-before:auto}
-  #draaiboek .bk{border:.3mm dashed #aaa;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #draaiboek .bk svg{width:100%;height:100%;display:block}
+  #draaiboek .bk{border:.3mm dashed #999;padding:1.5mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #draaiboek .bk img{width:100%;height:100%;object-fit:cover;display:block}
 }
 </style>
 </head>
@@ -220,17 +236,19 @@ button{cursor:pointer}
       <div class="rij"><label for="start">Start om</label><input type="time" id="start" value="15:00"><label for="pauze" style="margin-left:8px">Wisseltijd per onderdeel</label><select id="pauze"><option value="0">geen</option><option value="2" selected>2 min</option><option value="5">5 min</option></select></div>
       <div class="tijdlijn" id="tijdlijn"></div>
       <div id="banen"></div>
-      <div class="som"><strong id="totaal"></strong><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn klein" id="wis">Bord leegmaken</button><button class="btn hoofd" id="print">Draaiboek printen</button></span></div>
+      <div class="som"><strong id="totaal"></strong><span style="display:flex;gap:8px;flex-wrap:wrap"><label id="metKaartenL" style="font-size:13px;color:var(--mute);display:none;gap:5px;align-items:center"><input type="checkbox" id="metKaarten" checked> met beeldkaarten</label><button class="btn klein" id="wis">Bord leegmaken</button><button class="btn hoofd" id="print">Draaiboek printen</button></span></div>
     </div>
   </div>
 </section>
 
 <section class="w sec" id="beeldkaarten">
   <h2>Beeldkaarten</h2>
-  <p class="lead">Voor de opener <b>Kaart kiezen</b>, en bruikbaar bij elke vraag als "hoe zit ik erbij?" of "hoe ging deze periode?". Bewust zonder woorden: ieder legt er zijn eigen betekenis in. Ze komen vanzelf mee in het draaiboek als Kaart kiezen op je bord staat. Print op stevig papier en knip langs de stippellijn.</p>
+  <p class="lead">59 geschilderde kaarten voor de opener <b>Kaart kiezen</b>, en bruikbaar bij elke vraag als "hoe zit ik erbij?" of "hoe ging deze periode?". Bij 24 thema's (energie, twijfel, trots, grenzen …) is er steeds een <b>metafoor</b> en een <b>concreet</b> beeld, voor wie liever iets herkenbaars kiest. 11 <b>vrije</b> kaarten houden ruimte voor eigen betekenis. Er staan geen woorden op de kaart: het thema en een vraag kun je hier tonen, maar de groep hoeft ze niet te weten.</p>
+  <div class="bk-bar"><div class="tabs" id="bkFilter"></div><label><input type="checkbox" id="bkInfo"> Toon thema en vraag</label><button class="btn" id="bkTrek">Trek een kaart</button><button class="btn hoofd" id="printKaarten">Print deze kaarten</button></div>
   <div class="bk-scherm" id="bkScherm"></div>
-  <button class="btn hoofd" id="printKaarten">Beeldkaarten printen (27 stuks, 3 A4)</button>
+  <p class="lead" style="font-size:14px">Printen gaat per vier op A4 (bijna A6, 88 × 132 mm), met snijlijnen. Stevig papier of laten lamineren maakt een set die jaren meegaat. Gemaakt met ElevenLabs, in één stijl op basis van één voorbeeldschilderij.</p>
 </section>
+<div class="bk-groot" id="bkGroot" role="dialog" aria-modal="true" aria-label="Beeldkaart"><button class="sluit" data-bk="sluit" aria-label="Sluiten">×</button><button class="nav l" data-bk="vorige" aria-label="Vorige">‹</button><figure><img id="bkImg" alt=""><figcaption id="bkCap"></figcaption></figure><button class="nav r" data-bk="volgende" aria-label="Volgende">›</button></div>
 
 <section class="w sec" id="spelregels">
   <h2>Spelregels en rollen</h2>
@@ -366,7 +384,7 @@ const VORMEN=[
   w:'Een korte, duidelijke afsluiting. Samenvatten helpt onthouden.'},
 
  {id:'checkin',n:'Kaart kiezen',s:'team',r:'open',m:10,g:'3–20',k:'Iedereen kiest een beeldkaart of foto die past bij hoe hij erbij zit.',
-  st:['Leg de beeldkaarten van deze pagina op tafel (of ansichtkaarten of foto\'s).','Iedereen kiest er één bij de vraag "Hoe zit ik erbij?" of "Hoe gaat het met coachen?".','Rondje: in één of twee zinnen waarom deze kaart.','Luister alleen, geen reacties.'],
+  st:['Leg de beeldkaarten van deze pagina op tafel (of ansichtkaarten of foto\'s). Bij een kleine groep: kies er vooraf 20 tot 30 uit.','Iedereen kiest er één bij de vraag "Hoe zit ik erbij?" of "Hoe gaat het met coachen?".','Rondje: in één of twee zinnen waarom deze kaart.','Luister alleen, geen reacties.'],
   let:'Houd het kort: hooguit een minuut per persoon.',
   w:'Een beeld maakt het makkelijker iets te zeggen over hoe het gaat. Iedereen is even gehoord voordat het echte werk begint.'},
  {id:'handleiding',n:'Persoonlijke handleiding',s:'team',r:'kern',m:30,g:'3–20',k:'Ieder schrijft een korte gebruiksaanwijzing van zichzelf als collega.',
@@ -421,7 +439,7 @@ const ZELF=[
   w:'Een concrete leervraag maakt van losse ervaringen een leerlijn. Het is hetzelfde wat we van leerlingen vragen bij hun challenges.'}
 ];
 const NODIG={
- incident:'Pen en papier voor iedereen',checkin:'De beeldkaarten (zie onder), of ansichtkaarten of foto\'s',succes:'Post-its, stiften, een flap',
+ incident:'Pen en papier voor iedereen',checkin:'De beeldkaarten (zie onder, 59 stuks), of ansichtkaarten of foto\'s',succes:'Post-its, stiften, een flap',
  leesclub:'De tekst, vooraf rondgestuurd',rollenspel:'Twee stoelen tegenover elkaar, ruimte om te spelen',forum:'Lege ruimte als speelvlak, stoelen in een halve kring',
  beelden:'Lege ruimte in het midden',hotseat:'Eén stoel voor de groep',vrij:'Pen, papier, een timer',kritisch:'Pen en papier',brief:'Papier, eventueel enveloppen',
  perspectief:'Pen en papier',estafette:'Een A4 per persoon',zeswoorden:'Post-its of kaartjes',handleiding:'Papier of een werkblad met vier kopjes',
@@ -489,6 +507,7 @@ function bouw(){
       <span class="knoppen"><button data-op="${k}:${x.i}" aria-label="Omhoog" ${x.i?'':'disabled'}>↑</button><button data-neer="${k}:${x.i}" aria-label="Omlaag" ${x.i<bord[k].length-1?'':'disabled'}>↓</button><button data-weg="${k}:${x.i}" aria-label="Verwijderen">×</button></span></div>`).join('')||`<p class="leegbaan">Sleep hier een ${ROL[k].toLowerCase()} naartoe</p>`}</div>`).join('');
   document.getElementById('totaal').textContent=uit.length?`${tot} minuten · klaar om ${hhmm(eind)}`:'Het bord is leeg';
   document.getElementById('print').disabled=!uit.length;
+  document.getElementById('metKaartenL').style.display=uit.some(x=>x.id==='checkin')?'inline-flex':'none';
   opslaan();
 }
 document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>{const m=p.ids.reduce((a,id)=>a+VM[id].m,0);
@@ -515,19 +534,38 @@ document.addEventListener('dragend',()=>{sleep=null;wisMarkering()});
 
 /* printen */
 const blok=(v,van)=>`<div class="blok" style="--c:${SOORT[v.s].hex}"><h2>${van!=null?hhmm(van)+' · ':''}${esc(v.n)}<span>${v.m} min · ${SOORT[v.s].naam}${v.g?' · '+v.g+' pers.':''}</span></h2><ol>${v.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${NODIG[v.id]?`<p class="let"><b>Nodig:</b> ${esc(NODIG[v.id])}</p>`:''}<p class="let">Let op: ${esc(v.let)}</p></div>`;
-const kaartvellen=()=>{let h='';for(let i=0;i<KAARTEN.length;i+=9)h+=`<div class="kaartvel">${KAARTEN.slice(i,i+9).map(([n,bg,svg])=>`<div class="bk"><svg viewBox="0 0 120 150" role="img" aria-label="${esc(n)}"><rect width="120" height="150" fill="${bg}"/>${svg}</svg></div>`).join('')}</div>`;return h};
+const kaartvellen=(lijst=KAARTEN)=>{let h='';for(let i=0;i<lijst.length;i+=4)h+=`<div class="kaartvel">${lijst.slice(i,i+4).map(k=>`<div class="bk"><img src="beeldkaarten/${k.id}.jpg" alt="${esc(k.beeld)}"></div>`).join('')}</div>`;return h};
 const REGELS='<p class="regels"><b>Spelregels.</b> Wat hier gezegd wordt, blijft hier. Leerlingen blijven anoniem. De inbrenger houdt de regie. Eerst begrijpen, dan pas tips. Passen mag altijd. We praten over ons eigen handelen.</p>';
 const VOETJE='<p class="voetje">kamieljacobs.github.io/coaching/samen · CC BY-NC-SA 4.0</p>';
 function draaiboekHtml(){const {uit,eind}=planning();
   const nodig=[...new Set(uit.map(x=>NODIG[x.id]).filter(Boolean))];
   return `<h1>${esc(titel.value||'Bijeenkomst')}</h1><p class="sub">${uit[0]?hhmm(uit[0].van):''} tot ${hhmm(eind)} · Rollen: gespreksleider, tijdbewaker, inbrenger</p>`+
    (nodig.length?`<p class="nodigtop"><b>Klaarzetten:</b> ${nodig.map(esc).join(' · ')}</p>`:'')+
-   uit.map(x=>blok(x.v,x.van)).join('')+REGELS+VOETJE+(uit.some(x=>x.id==='checkin')?kaartvellen():'')}
+   uit.map(x=>blok(x.v,x.van)).join('')+REGELS+VOETJE+(uit.some(x=>x.id==='checkin')&&document.getElementById('metKaarten').checked?kaartvellen():'')}
 let eigenPrint=false;
-function printMet(html){document.getElementById('draaiboek').innerHTML=html;eigenPrint=true;window.print();setTimeout(()=>eigenPrint=false,500)}
+async function printMet(html){const el=document.getElementById('draaiboek');el.innerHTML=html;eigenPrint=true;
+  await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  window.print();setTimeout(()=>eigenPrint=false,500)}
 window.addEventListener('beforeprint',()=>{if(!eigenPrint)document.getElementById('draaiboek').innerHTML=draaiboekHtml()});
 
-document.getElementById('bkScherm').innerHTML=KAARTEN.map(([n,bg,svg])=>`<figure><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="${bg}"/>${svg}</svg><figcaption>${esc(n)}</figcaption></figure>`).join('');
+/* beeldkaarten op het scherm */
+let bkF='',bkI=0;let bkLijst=KAARTEN;
+const bkInfo=document.getElementById('bkInfo');
+function bkRender(){
+  document.getElementById('bkFilter').innerHTML=[['','Alle 59'],['Metafoor','Metafoor'],['Concreet','Concreet'],['Vrij','Vrij']].map(([v,t])=>`<button data-bkf="${v}" aria-pressed="${bkF===v}">${t}</button>`).join('');
+  bkLijst=KAARTEN.filter(k=>!bkF||k.soort===bkF);
+  document.getElementById('bkScherm').innerHTML=bkLijst.map((k,i)=>`<button data-bki="${i}" aria-label="Kaart ${k.nr}"><img src="beeldkaarten/klein/${k.id}.jpg" alt="" loading="lazy" width="320" height="482"><span class="nr">${k.nr}</span>${bkInfo.checked?`<span class="th">${esc(k.thema)}</span>`:''}</button>`).join('');
+  document.getElementById('printKaarten').textContent=`Print deze ${bkLijst.length} kaarten (${Math.ceil(bkLijst.length/4)} A4)`;
+}
+function bkOpen(i){bkI=(i+bkLijst.length)%bkLijst.length;const k=bkLijst[bkI];
+  document.getElementById('bkImg').src=`beeldkaarten/${k.id}.jpg`;document.getElementById('bkImg').alt=k.beeld;
+  document.getElementById('bkCap').innerHTML=`<span style="opacity:.7">Kaart ${k.nr} · ${k.soort}</span>`+(bkInfo.checked?`<b>${esc(k.thema)}</b>${esc(k.gevoel)}<p class="vr">${esc(k.vraag)}</p>`:'');
+  document.getElementById('bkGroot').classList.add('open')}
+bkInfo.addEventListener('change',bkRender);
+document.addEventListener('keydown',e=>{if(!document.getElementById('bkGroot').classList.contains('open'))return;
+  if(e.key==='Escape')document.getElementById('bkGroot').classList.remove('open');if(e.key==='ArrowRight')bkOpen(bkI+1);if(e.key==='ArrowLeft')bkOpen(bkI-1)});
+document.getElementById('bkGroot').addEventListener('click',e=>{if(e.target.id==='bkGroot')e.target.classList.remove('open')});
+bkRender();
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -540,7 +578,13 @@ document.addEventListener('click',e=>{
   if(d.neer){const [k,i]=pos(d.neer);[bord[k][i+1],bord[k][i]]=[bord[k][i],bord[k][i+1]];bouw();return}
   if(d.weg){const [k,i]=pos(d.weg);bord[k].splice(i,1);bouw();return}
   if(d.printvorm){const v=VM[d.printvorm];printMet(`<h1>${esc(v.n)}</h1><p class="sub">${esc(v.k)}</p>`+blok(v,null)+`<p class="let" style="margin-top:3mm"><b>Waarom:</b> ${esc(v.w)}</p>`+(v.s!=='zelf'?REGELS:'')+VOETJE+(v.id==='checkin'?kaartvellen():''));return}
-  if(b.id==='printKaarten'){printMet(`<h1>Beeldkaarten</h1><p class="sub">Knip langs de stippellijn. Print op stevig papier voor een set die lang meegaat.</p>`+kaartvellen().replace('class="kaartvel"','class="kaartvel eerste"')+VOETJE);return}
+  if(b.id==='printKaarten'){printMet(kaartvellen(bkLijst).replace('class="kaartvel"','class="kaartvel eerste"'));return}
+  if(d.bkf!==undefined){bkF=d.bkf;bkRender();return}
+  if(d.bki!==undefined){bkOpen(+d.bki);return}
+  if(b.id==='bkTrek'){bkOpen(Math.floor(Math.random()*bkLijst.length));return}
+  if(d.bk==='sluit'){document.getElementById('bkGroot').classList.remove('open');return}
+  if(d.bk==='vorige'){bkOpen(bkI-1);return}
+  if(d.bk==='volgende'){bkOpen(bkI+1);return}
   if(b.id==='wis'){bord={open:[],kern:[],af:[]};bouw();return}
   if(b.id==='print'){printMet(draaiboekHtml());return}
 });
