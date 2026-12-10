@@ -22,6 +22,8 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Dag beginnen** (`dag-beginnen/`) en **Dag afsluiten** (`dag-afsluiten/`): elk zeven manieren om de schooldag te beginnen of af te sluiten, met een korte keuzewijzer, een blok over rituelen en een printbare A4-kaart.
 
+- **Samen leren** (`samen/`): werkvormen voor coaches en het team (intervisie, drama, schrijven, teambuilding) met filters, een sessiebouwer met printbaar draaiboek (bewaard in de browser), spelregels en rollen, en een deel over de eigen ontwikkeling als coach. Werkvormen staan als data in het script van de pagina.
+
 ## Komt nog
 
 - Leeslijst bij de kaders

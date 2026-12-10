@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samen leren · Coachen</title>
+<meta name="description" content="Intervisie, drama, schrijven en teambuilding voor coaches en het team, plus manieren om jezelf als coach te ontwikkelen. Met een sessiebouwer en printbaar draaiboek.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: een collega die een werkplaats openzet voor het team, praktisch en eerlijk
+   IDEA: een kring stoelen met een flip-over: samen stilstaan bij het werk
+   LAYOUT: titel + kring, werkvormen met filters (soort, duur), sessiebouwer met draaiboek, spelregels en rollen, eigen ontwikkeling, bronnen */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);
+--int:#17a398;--dra:#e4572e;--sch:#2f6db5;--team:#f2a516;--zelf:#8c5fb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:50ch;margin:14px 0 0}
+.kring svg{width:100%;height:auto;display:block}
+.sprong{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:15px}
+.sprong a{text-decoration:none;font-weight:600}.sprong a:hover{text-decoration:underline}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.sec{padding-block:40px 8px}
+.sec>h2{font-size:26px;font-weight:700;margin-bottom:6px}
+.sec>.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.tabs button i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--ink));display:inline-block}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .sep{width:10px}
+
+/* werkvormen */
+.wv{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start;margin-top:8px}
+.vorm{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;overflow:hidden}
+.vorm summary{list-style:none;cursor:pointer;padding:13px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.vorm summary::-webkit-details-marker{display:none}
+.vorm .kop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vorm h3{font-size:18px}
+.vorm .kop span{font-size:13px;color:var(--mute);white-space:nowrap}
+.vorm .kort{margin:0;color:var(--mute);font-size:15px}
+.labels{display:flex;flex-wrap:wrap;gap:5px}
+.lab{font-size:12px;background:var(--soft);border-radius:6px;padding:1px 8px;display:inline-flex;align-items:center;gap:5px}
+.lab i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.vorm .meer{font-size:13px;font-weight:600;margin-top:2px}
+.vorm[open] .meer{font-size:0}.vorm[open] .meer::after{content:'Inklappen';font-size:13px}
+.vorm .body{padding:0 16px 16px;border-top:1px solid var(--line);font-size:15px}
+.vorm .body h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:14px 0 4px}
+.vorm .body ol{margin:0;padding-left:20px}
+.vorm .body ol li{margin-bottom:4px}
+.vorm .body p{margin:0}
+.vorm .body .let{background:var(--soft);border-radius:8px;padding:8px 12px}
+.vorm .voeg{margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.klein{font-size:13px;padding:4px 10px}
+.leeg{color:var(--mute)}
+
+/* sessiebouwer */
+.bouw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+@media(max-width:900px){.bouw{grid-template-columns:minmax(0,1fr)}}
+.paneel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.paneel h3{font-size:17px;margin-bottom:8px}
+.presets{display:flex;flex-direction:column;gap:8px}
+.preset{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+.preset:hover{border-color:var(--ink)}
+.preset b{display:block;font-size:15px}
+.preset span{font-size:13px;color:var(--mute)}
+.rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.rij label{font-size:14px;color:var(--mute)}
+.rij select,.rij input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:14px;max-width:100%}
+.tijdlijn{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft);margin:10px 0 12px}
+.tijdlijn i{display:block;background:var(--c);border-right:2px solid var(--card)}
+.stap{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.stap .tijd{font-size:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.stap b{font-size:15px;display:flex;gap:7px;align-items:center}
+.stap b i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.stap small{display:block;color:var(--mute);font-size:13px}
+.stap .knoppen{display:flex;gap:4px}
+.stap .knoppen button{border:1px solid var(--line);background:var(--bg);border-radius:6px;width:30px;height:30px;font-size:14px;line-height:1}
+.som{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.som strong{font-size:17px}
+.titelveld{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:19px;font-weight:600;padding:2px 0 6px;margin-bottom:4px}
+.titelveld:focus{outline:none;border-color:var(--ink)}
+
+/* spelregels en rollen */
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.drie{grid-template-columns:minmax(0,1fr)}}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pr h3{font-size:16px;margin-bottom:4px}
+.pr p{margin:0;color:var(--mute);font-size:14.5px}
+.rollen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:980px){.rollen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rollen{grid-template-columns:minmax(0,1fr)}}
+.rol{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px}
+.rol h3{font-size:15px;margin-bottom:2px}
+.rol p{margin:0;font-size:14px;color:var(--mute)}
+
+.bronnen{font-size:14px;color:var(--mute);max-width:82ch}
+.bronnen li{margin-bottom:4px}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+
+/* print: alleen het draaiboek */
+#draaiboek{display:none}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:9.5pt}
+  body>*:not(#draaiboek){display:none!important}
+  #draaiboek{display:block!important}
+  #draaiboek h1{font-size:17pt;margin:0 0 1mm}
+  #draaiboek .sub{color:#555;margin:0 0 5mm;font-size:9pt}
+  #draaiboek .blok{border:.3mm solid #ccc;border-left:1.8mm solid var(--c);border-radius:2mm;padding:2.5mm 4mm;margin-bottom:3mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #draaiboek .blok h2{font-size:11pt;margin:0 0 1mm;display:flex;justify-content:space-between;gap:4mm}
+  #draaiboek .blok h2 span{font-weight:400;color:#555;font-size:9pt}
+  #draaiboek ol{margin:0;padding-left:5mm}
+  #draaiboek li{margin-bottom:.6mm}
+  #draaiboek .let{color:#555;font-size:8.5pt;margin:1mm 0 0}
+  #draaiboek .regels{margin-top:4mm;font-size:8.5pt;color:#444;border-top:.3mm solid #ccc;padding-top:2mm}
+  #draaiboek .voetje{margin-top:3mm;font-size:7.5pt;color:#888}
+}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Samen leren</h1>
+    <p>Werkvormen voor coaches en het team: intervisie, drama, schrijven en teambuilding. Om stil te staan bij het werk, van elkaar te leren en elkaar beter te leren kennen. Met daarnaast wat ik zelf doe om als coach te blijven groeien.</p>
+    <div class="sprong"><a href="#werkvormen">Werkvormen</a><a href="#bouwer">Bijeenkomst samenstellen</a><a href="#spelregels">Spelregels en rollen</a><a href="#zelf">Mijn ontwikkeling</a></div>
+  </div>
+  <figure class="kring" style="margin:0" aria-hidden="true">
+    <svg viewBox="0 0 520 300">
+      <rect x="0" y="0" width="520" height="300" rx="18" fill="var(--soft)"/>
+      <ellipse cx="260" cy="190" rx="200" ry="70" fill="var(--card)"/>
+      <!-- flip-over -->
+      <path d="M232 152 L220 212 M288 152 L300 212 M260 152 v60" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="218" y="56" width="84" height="98" rx="4" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <rect x="212" y="50" width="96" height="10" rx="4" fill="var(--mute)"/>
+      <circle cx="242" cy="90" r="9" fill="none" stroke="var(--int)" stroke-width="3"/><circle cx="278" cy="90" r="9" fill="none" stroke="var(--dra)" stroke-width="3"/>
+      <circle cx="260" cy="118" r="9" fill="none" stroke="var(--sch)" stroke-width="3"/>
+      <path d="M232 140 h56" stroke="var(--team)" stroke-width="4" stroke-linecap="round"/>
+      <!-- stoelen in een kring -->
+      <g>
+        <ellipse cx="110" cy="248" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="86" y="206" width="48" height="16" rx="7" fill="var(--int)"/><rect x="86" y="172" width="12" height="44" rx="6" fill="var(--int)"/><path d="M92 222 l-4 24 M128 222 l4 24" stroke="#2c3138" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="410" cy="248" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="386" y="206" width="48" height="16" rx="7" fill="var(--dra)"/><rect x="422" y="172" width="12" height="44" rx="6" fill="var(--dra)"/><path d="M392 222 l-4 24 M428 222 l4 24" stroke="#2c3138" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="96" cy="168" rx="24" ry="4" fill="#000" opacity=".06"/><rect x="76" y="136" width="40" height="13" rx="6" fill="var(--sch)"/><rect x="76" y="108" width="10" height="36" rx="5" fill="var(--sch)"/><path d="M81 149 l-3 18 M111 149 l3 18" stroke="#2c3138" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="424" cy="168" rx="24" ry="4" fill="#000" opacity=".06"/><rect x="404" y="136" width="40" height="13" rx="6" fill="var(--team)"/><rect x="434" y="108" width="10" height="36" rx="5" fill="var(--team)"/><path d="M409 149 l-3 18 M439 149 l3 18" stroke="#2c3138" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="200" cy="274" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="176" y="234" width="48" height="16" rx="7" fill="var(--zelf)"/><path d="M182 250 l-4 22 M218 250 l4 22" stroke="#2c3138" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="320" cy="274" rx="30" ry="5" fill="#000" opacity=".08"/><rect x="296" y="234" width="48" height="16" rx="7" fill="#d6457e"/><path d="M302 250 l-4 22 M338 250 l4 22" stroke="#2c3138" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <!-- koffie en post-its -->
+      <rect x="150" y="34" width="30" height="30" rx="2" fill="#f2b134" transform="rotate(-6 165 49)"/>
+      <rect x="352" y="30" width="30" height="30" rx="2" fill="#7fd3c9" transform="rotate(5 367 45)"/>
+      <rect x="380" y="70" width="30" height="30" rx="2" fill="#f4a3bf" transform="rotate(-3 395 85)"/>
+    </svg>
+  </figure>
+</header>
+
+<section class="w sec" id="werkvormen">
+  <h2>Werkvormen</h2>
+  <p class="lead">Klik op een werkvorm voor de stappen, waar je op moet letten en waar het vandaan komt. Met <b>+ In mijn bijeenkomst</b> zet je hem in de sessiebouwer hieronder.</p>
+  <div class="tabs" id="fSoort"></div>
+  <div class="tabs" id="fDuur"></div>
+  <div class="wv" id="wv"></div>
+</section>
+
+<section class="w sec" id="bouwer">
+  <h2>Een bijeenkomst samenstellen</h2>
+  <p class="lead">Begin met een voorbeeld of bouw zelf: een opener, één of twee kernvormen en een afsluiter. De tijden lopen automatisch mee, en het draaiboek kun je printen. Je samenstelling blijft in deze browser bewaard.</p>
+  <div class="bouw">
+    <div class="paneel">
+      <h3>Voorbeelden</h3>
+      <div class="presets" id="presets"></div>
+      <div class="rij">
+        <label for="kies">Of voeg toe:</label>
+        <select id="kies"></select>
+        <button class="btn klein" id="voegtoe">Toevoegen</button>
+      </div>
+    </div>
+    <div class="paneel">
+      <input class="titelveld" id="titel" aria-label="Titel van de bijeenkomst" value="Onze bijeenkomst">
+      <div class="rij" style="margin-top:4px"><label for="start">Start om</label><input type="time" id="start" value="15:00"><label for="pauze" style="margin-left:8px">Wisseltijd per onderdeel</label><select id="pauze"><option value="0">geen</option><option value="2" selected>2 min</option><option value="5">5 min</option></select></div>
+      <div class="tijdlijn" id="tijdlijn"></div>
+      <div id="stappen"></div>
+      <div class="som"><strong id="totaal"></strong><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn klein" id="wis">Leegmaken</button><button class="btn hoofd" id="print">Draaiboek printen</button></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="w sec" id="spelregels">
+  <h2>Spelregels en rollen</h2>
+  <p class="lead">Wat in elke vorm geldt. Spreek het de eerste keer samen af, en lees het daarna kort voor aan het begin. Het maakt de bijeenkomst veiliger, juist als het over lastige momenten gaat.</p>
+  <div class="drie">
+    <div class="pr"><h3>Wat hier gezegd wordt, blijft hier</h3><p>Je mag meenemen wat je zelf leerde, niet wat een ander vertelde. Ook niet in de koffiekamer.</p></div>
+    <div class="pr"><h3>Leerlingen blijven anoniem</h3><p>Geen namen, geen details waaraan iemand te herkennen is. Bij drama en schrijven spelen we samengestelde of verzonnen leerlingen, nooit een echte.</p></div>
+    <div class="pr"><h3>De inbrenger houdt de regie</h3><p>Wie een casus inbrengt, kiest zelf wat hij met de vragen en tips doet. Het doel is dat hij verder kan, niet dat de groep gelijk krijgt.</p></div>
+    <div class="pr"><h3>Eerst begrijpen, dan pas tips</h3><p>Bijna elke intervisievorm heeft een vragenronde vóór de adviesronde. Houd die volgorde vast, ook als je al een goed idee hebt.</p></div>
+    <div class="pr"><h3>Passen mag altijd</h3><p>Bij drama en schrijven bepaal je zelf hoe ver je gaat. Meedoen als toeschouwer is ook meedoen.</p></div>
+    <div class="pr"><h3>Over je eigen handelen</h3><p>We bespreken wat jíj deed en kunt doen, niet wat de leerling, ouder of collega fout deed. Daar ligt je invloed.</p></div>
+  </div>
+  <div class="rollen">
+    <div class="rol" style="--c:var(--int)"><h3>Inbrenger</h3><p>Brengt een eigen situatie of vraag in, kort en concreet. Formuleert aan het eind wat hij meeneemt.</p></div>
+    <div class="rol" style="--c:var(--sch)"><h3>Gespreksleider</h3><p>Bewaakt de stappen en de spelregels. Rouleert, zodat iedereen het leert.</p></div>
+    <div class="rol" style="--c:var(--team)"><h3>Tijdbewaker</h3><p>Geeft een seintje bij elke overgang. Een bijeenkomst die op tijd eindigt, komt er de volgende keer weer.</p></div>
+    <div class="rol" style="--c:var(--dra)"><h3>Deelnemers</h3><p>Vragen eerst, tips later. Spreken vanuit zichzelf: "ik zou…", "ik vraag me af…".</p></div>
+  </div>
+</section>
+
+<section class="w sec" id="zelf">
+  <h2>Mijn ontwikkeling als coach</h2>
+  <p class="lead">Wat ik tussen de bijeenkomsten door doe om te blijven leren. Kleine gewoontes, die samen een soort eigen supervisie vormen. De theorie erachter staat bij <a href="../kaders/">Kaders</a>.</p>
+  <div class="wv" id="zelfwv"></div>
+</section>
+
+<section class="w sec">
+  <h2 style="font-size:20px">Waar dit op steunt</h2>
+  <ul class="bronnen">
+    <li>Intervisie in Nederland is sterk gevormd door Jeroen Hendriksen (o.a. de incidentmethode, de roddelmethode en de Balintmethode in zijn handboeken). De Balintmethode gaat terug op de groepen van Michael Balint met huisartsen.</li>
+    <li>Reflecting team: Tom Andersen (1987), uit de systeemtherapie. Het team praat hardop en voorzichtig over de casus terwijl de inbrenger luistert.</li>
+    <li>Waarderend onderzoeken (appreciative inquiry): David Cooperrider. Leren van wat al goed gaat in plaats van alleen van problemen.</li>
+    <li>Forumtheater en beeldend theater: Augusto Boal, Theater van de onderdrukten. Dubbelen en rolwisseling komen uit het psychodrama van Jacob Moreno.</li>
+    <li>Vrij schrijven: Peter Elbow. Kritische incidenten: David Tripp, die liet zien dat juist gewone momenten veel zeggen over hoe je lesgeeft.</li>
+    <li>Kernkwadranten: Daniel Ofman. De marshmallow-challenge is bekend geworden door Tom Wujec.</li>
+    <li>Reflectie op eigen handelen: Fred Korthagen (ALACT-model, kernreflectie). Onderzoek naar collegiaal leren laat zien dat het vooral werkt als het structureel is, over echte praktijk gaat en een duidelijke vorm heeft; losse bijeenkomsten doen minder.</li>
+    <li>Over effecten: voor intervisie en dramavormen in het onderwijs is weinig hard effectonderzoek; veel steunt op ervaring en kwalitatief onderzoek. Wat ik schrijf bij "waarom" is daarom vaak een verwachting, geen bewezen effect.</li>
+  </ul>
+</section>
+
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0. Casussen blijven altijd anoniem: deze werkvormen gaan over hoe je werkt, nooit over het vastleggen van wat een leerling of collega vertelt.</footer>
+
+<div id="draaiboek"></div>
+
+<script>
+const SOORT={
+ int:{naam:'Intervisie',c:'var(--int)',hex:'#17a398'},
+ dra:{naam:'Drama',c:'var(--dra)',hex:'#e4572e'},
+ sch:{naam:'Schrijven',c:'var(--sch)',hex:'#2f6db5'},
+ team:{naam:'Teambuilding',c:'var(--team)',hex:'#f2a516'},
+ zelf:{naam:'Zelf',c:'var(--zelf)',hex:'#8c5fb8'}};
+const ROL={open:'Opener',kern:'Kern',af:'Afsluiter'};
+/* id, n=naam, s=soort, r=rol, m=minuten, g=groep, k=kort, st=stappen, let=let op, w=waarom/bron */
+const VORMEN=[
+ {id:'incident',n:'Incidentmethode',s:'int',r:'kern',m:60,g:'4–8',k:'Eén kort, concreet moment waarop je moest handelen. Iedereen denkt eerst zelf: wat zou ik doen?',
+  st:['De inbrenger vertelt een incident: een kort moment waarop hij direct moest reageren, tot vlak vóór hij handelde (5 min).','De groep stelt alleen informatieve vragen: wie, wat, waar, wat wist je toen (10 min).','Ieder schrijft op wat hij zelf op dat moment zou doen, en waarom (5 min).','Rondje: iedereen leest voor. De inbrenger luistert en zegt nog niets (10 min).','De inbrenger vertelt wat hij echt deed, en hoe dat afliep (5 min).','Gesprek: welke keuzes zie je, wat zegt dit over hoe we werken (15 min).','De inbrenger zegt wat hij meeneemt; ieder noemt één eigen leerpunt (10 min).'],
+  let:'Kies echt een incident (een paar minuten), geen heel verhaal over een leerling. Dat houdt het concreet en anoniem.',
+  w:'Door eerst zelf te kiezen zie je hoe verschillend collega\'s handelen in dezelfde situatie. Dat zegt vaak meer dan een discussie over "de juiste aanpak". Beschreven door Hendriksen.'},
+ {id:'roddel',n:'Roddelmethode',s:'int',r:'kern',m:45,g:'4–8',k:'De inbrenger draait zijn stoel om en luistert terwijl de groep over zijn vraag praat.',
+  st:['De inbrenger vertelt zijn vraag of probleem (5 min).','De groep stelt verhelderende vragen (10 min).','De inbrenger draait zijn stoel om, met de rug naar de groep, en luistert.','De groep praat over de vraag alsof de inbrenger er niet is: wat zou er spelen, wat zou hij kunnen proberen (15 min).','De inbrenger draait terug en vertelt wat hem raakte en wat hij meeneemt (10 min).','Kort nagesprek: hoe was het om zo te luisteren? (5 min)'],
+  let:'Roddelen betekent hier: vrijuit en hardop denken, met respect. Geen oordelen over de persoon.',
+  w:'Wie niet hoeft te reageren, luistert anders. De inbrenger hoort zonder zich te verdedigen, en de groep durft vrijer te denken. Beschreven door Hendriksen.'},
+ {id:'balint',n:'Balintmethode',s:'int',r:'kern',m:60,g:'5–10',k:'Over de relatie met een leerling: welke gevoelens en beelden roept de situatie op?',
+  st:['De inbrenger vertelt over een leerling met wie het contact hem bezighoudt, zonder naam (10 min).','De groep stelt alleen feitelijke vragen (5 min).','De inbrenger schuift iets naar achteren en luistert.','De groep associeert: wat voel ik als ik dit hoor? Hoe zou het voor de leerling zijn? Welk beeld komt op? (25 min)','De inbrenger komt terug en vertelt wat hij herkende en wat nieuw was (10 min).','Afronding: wat betekent dit voor het volgende contact? (10 min)'],
+  let:'Dit gaat over gevoelens, ook die van de coach. Een rustige, vaste groep werkt het best. Geen therapie: blijf bij het contact met de leerling.',
+  w:'Gevoelens die een leerling bij jou oproept, zeggen vaak iets over wat er in het contact speelt. Door ze hardop te maken in een groep, krijg je er meer grip op. Gaat terug op Michael Balint.'},
+ {id:'reflecting',n:'Reflecting team',s:'int',r:'kern',m:45,g:'5–9',k:'Een gesprek met de inbrenger, terwijl een team meeluistert en daarna hardop reflecteert.',
+  st:['Een gespreksleider interviewt de inbrenger over zijn vraag. Het team luistert zonder iets te zeggen (12 min).','Het team praat onderling hardop over wat ze hoorden. Voorzichtig en waarderend: "ik vraag me af…", "wat me opviel…" (10 min).','De inbrenger en gespreksleider luisteren alleen.','De gespreksleider vraagt de inbrenger: wat hoorde je, wat raakte je? (10 min)','Eventueel nog een korte tweede ronde van het team (5 min).','Afronding: wat neem je mee? (5 min)'],
+  let:'Het team spreekt nooit rechtstreeks tegen de inbrenger en geeft geen opdrachten. Alles is een aanbod.',
+  w:'Door ideeën als vraag of mogelijkheid te brengen, kan de inbrenger kiezen wat past. Komt uit de systeemtherapie (Tom Andersen).'},
+ {id:'kwartier',n:'Kwartiertje consultatie',s:'int',r:'kern',m:15,g:'3–6',k:'Snel een vraag voorleggen aan collega\'s, in vier strakke stappen.',
+  st:['De inbrenger stelt zijn vraag in één of twee zinnen (2 min).','Verhelderende vragen, nog geen tips (4 min).','Iedereen geeft één tip of idee. De inbrenger schrijft mee en zegt niets (5 min).','De inbrenger kiest welke tip hij gaat proberen, en wanneer (2 min).'],
+  let:'Ideaal voor aan het begin van een teamoverleg. Een tijdbewaker is hier echt nodig.',
+  w:'Kort en vaak werkt in de praktijk beter dan lang en zelden. Het is dezelfde vorm die leerlingen in de coachgroep gebruiken (zie Gesprekswerkvormen).'},
+ {id:'succes',n:'Succesverhaal',s:'int',r:'kern',m:45,g:'4–20',k:'In tweetallen een coachmoment uitvragen dat goed ging, en samen zoeken wat dat mogelijk maakte.',
+  st:['Ieder denkt aan een moment waarop coachen goed lukte, hoe klein ook (2 min).','In tweetallen: de een vertelt, de ander vraagt door. Wat deed je precies? Wat maakte het mogelijk? (8 min)','Wisselen (8 min).','Ieder tweetal schrijft de twee of drie dingen die het verschil maakten op post-its.','Plenair: post-its op een flap, clusteren. Wat zien we terug? (15 min)','Afronding: wat willen we vaker doen, als team? (10 min)'],
+  let:'Vraag door op gedrag ("wat zei je toen?"), niet op eigenschappen ("je bent gewoon goed met kinderen").',
+  w:'Waarderend onderzoeken (appreciative inquiry): leren van wat al werkt geeft energie, en maakt zichtbaar wat een team kan. Goed als tegenwicht als intervisie vooral over problemen gaat.'},
+ {id:'leesclub',n:'Leesclub',s:'int',r:'kern',m:40,g:'3–12',k:'Iedereen leest vooraf hetzelfde artikel of hoofdstuk; samen bespreek je wat het betekent voor je werk.',
+  st:['Kies samen iets korts om te lezen, bijvoorbeeld een kader van deze site.','Lees het vooraf. Noteer één zin die je raakte en één vraag.','Rondje: ieder leest zijn zin voor en zegt waarom (10 min).','Gesprek over de vragen (20 min).','Ieder noemt één ding dat hij de komende weken uitprobeert (10 min).','Volgende keer: kort terugkijken. Wat heb je geprobeerd?'],
+  let:'Kies iets wat te lezen is in een kwartier. Een te lange tekst wordt door niemand gelezen.',
+  w:'Theorie wordt pas bruikbaar als je hem verbindt met je eigen praktijk. Het terugkijken de volgende keer maakt dat er echt iets mee gebeurt.'},
+
+ {id:'jaen',n:'Ja, en…',s:'dra',r:'open',m:10,g:'4–30',k:'Een opwarmer uit de improvisatie: samen een plan maken waarbij elke zin begint met "ja, en".',
+  st:['In tweetallen bedenk je een uitje voor het team. Elke zin begint met "Ja, maar…" (2 min).','Nu opnieuw, maar elke zin begint met "Ja, en…" (2 min).','Vraag: wat voelde je verschil? Welk plan werd mooier?','Koppel het aan coachen: hoe vaak zeggen wij "ja, maar" tegen een leerling?'],
+  let:'Houd het licht. Het mag gek worden, dat is de bedoeling.',
+  w:'Een korte opwarmer verlaagt de drempel om te gaan spelen. En het verschil tussen "ja, maar" en "ja, en" is direct te voelen in een coachgesprek.'},
+ {id:'rollenspel',n:'Rollenspel met time-out',s:'dra',r:'kern',m:45,g:'4–12',k:'Een lastig gesprek naspelen, met een pauzeknop voor iedereen.',
+  st:['De inbrenger kiest een gesprek dat lastig was of gaat worden, met een samengestelde leerling.','Een collega speelt de leerling. De inbrenger vertelt hem in twee minuten hoe die leerling is.','Speel het gesprek (5 min). Iedereen mag "time-out" roepen als hij iets ziet.','Bij een time-out: wat gebeurt er hier? Wat zou je kunnen proberen?','Speel het moment opnieuw, op een andere manier.','Vraag de "leerling" hoe beide versies voelden. Dat is vaak het leerzaamst.','Variant: de inbrenger speelt zelf de leerling (rolwisseling).'],
+  let:'Laat de spelers na afloop bewust uit hun rol stappen: even opstaan en zeggen "ik ben weer mezelf".',
+  w:'In een rollenspel oefen je het echte gedrag, niet alleen het idee. De time-out maakt het veilig om te stoppen en het opnieuw te doen.'},
+ {id:'forum',n:'Forumtheater',s:'dra',r:'kern',m:50,g:'8–25',k:'Een korte scène die misloopt; het publiek mag ingrijpen en het zelf anders proberen.',
+  st:['Een paar collega\'s bereiden een korte scène voor (3 min) waarin iets misgaat, bijvoorbeeld een kringgesprek waarin een leerling buiten de groep valt.','Speel de scène één keer helemaal.','Speel opnieuw. Nu mag iedereen uit het publiek "stop!" roepen, de plek van de coach innemen en iets anders proberen.','De andere spelers reageren zoals hun personage echt zou doen, ook als het niet meteen werkt.','Na elke poging: wat veranderde er?','Afronding: welke interventies werkten, en waarom?'],
+  let:'Een spelleider (de "joker") houdt het tempo erin en moedigt aan. Vervang alleen de coach, niet degene die "fout" doet.',
+  w:'Je ziet meteen wat een andere reactie doet, in plaats van erover te praten. Komt uit het theater van Augusto Boal.'},
+ {id:'beelden',n:'Standbeelden',s:'dra',r:'kern',m:30,g:'5–20',k:'Zonder woorden een situatie neerzetten met collega\'s als beelden: hoe is het nu, hoe zou je het willen?',
+  st:['Een "beeldhouwer" zet collega\'s neer als standbeeld van een situatie, bijvoorbeeld "mijn coachgroep nu". Zonder te praten, alleen door te kneden of voor te doen.','De groep kijkt rond: wat zie je? Wie staat waar? (geen interpretaties van de beeldhouwer nog)','De beeldhouwer maakt een tweede beeld: zo zou ik het willen.','Samen: wat moet er gebeuren om van beeld 1 naar beeld 2 te komen? Laat de beelden langzaam bewegen.','De beeldhouwer vertelt wat hij zag en wat hij meeneemt.'],
+  let:'Spreek af hoe je elkaar aanraakt, of laat de beeldhouwer alleen voordoen. Ook hier: geen herkenbare leerlingen.',
+  w:'Een beeld laat dingen zien die je moeilijk in woorden zegt: afstand, wie in het midden staat, wie wegkijkt. Uit het beeldend theater van Boal.'},
+ {id:'hotseat',n:'Hot seat',s:'dra',r:'kern',m:30,g:'4–15',k:'Een collega zit als verzonnen leerling in de stoel; de rest oefent met vragen stellen.',
+  st:['Maak samen een leerling: leeftijd, een challenge die vastloopt, een paar eigenschappen. Verzonnen, samengesteld uit ervaring.','Een collega neemt plaats in de stoel en wordt die leerling.','De anderen stellen om de beurt één coachende vraag. De leerling antwoordt zoals hij denkt dat die leerling zou doen (15 min).','De speler stapt uit de rol en vertelt welke vragen hem openden en welke dicht deden.','Verzamel de vragen die werkten.'],
+  let:'De speler mag het moeilijk maken, maar niet onmogelijk. Het gaat om oefenen.',
+  w:'Je hoort direct hoe je vragen binnenkomen. Een mooie manier om de vragenbank van Gesprekswerkvormen echt te oefenen.'},
+ {id:'dubbelen',n:'Dubbelen',s:'dra',r:'kern',m:30,g:'4–12',k:'Tijdens een rollenspel staat iemand achter een speler en zegt hardop wat die misschien denkt.',
+  st:['Start een kort rollenspel, bijvoorbeeld een coachgesprek over een gemiste afspraak.','Een collega gaat achter de "leerling" staan, legt eventueel een hand op diens schouder.','Op momenten zegt de dubbel hardop wat de leerling zou kunnen denken of voelen ("ik schaam me eigenlijk").','De speler mag het overnemen of zeggen "nee, zo is het niet".','Wissel: nu dubbelt iemand de coach. Wat gaat er in de coach om?','Nabespreken: wat hoorde je dat normaal onzichtbaar blijft?'],
+  let:'Spreek af dat de speler altijd mag corrigeren. De dubbel biedt aan, hij bepaalt niet.',
+  w:'Maakt de binnenkant van een gesprek hoorbaar. Uit het psychodrama van Jacob Moreno.'},
+
+ {id:'vrij',n:'Vrij schrijven',s:'sch',r:'open',m:10,g:'1–30',k:'Zeven minuten schrijven zonder te stoppen, bij één zin om mee te beginnen.',
+  st:['Geef een beginzin, bijvoorbeeld "Wat ik deze week van een leerling leerde…" of "Coachen is voor mij…".','Iedereen schrijft zeven minuten zonder te stoppen. Niet lezen, niet verbeteren. Weet je niets, schrijf dan "ik weet niets" tot er iets komt.','Lees het voor jezelf terug en onderstreep één zin.','Wie wil, leest alleen die zin voor.'],
+  let:'Zeg vooraf dat niemand hoeft voor te lezen. Dan wordt het eerlijker.',
+  w:'Schrijven zonder de rem van de criticus in je hoofd brengt gedachten boven die je in een gesprek niet zou vinden. Peter Elbow.'},
+ {id:'kritisch',n:'Kritisch incident',s:'sch',r:'kern',m:40,g:'3–15',k:'Een gewoon moment uitschrijven en dan onderzoeken wat het zegt over hoe jij coacht.',
+  st:['Kies een alledaags moment uit de afgelopen weken dat bleef hangen.','Schrijf eerst alleen wat er gebeurde: wat zei en deed je, wat zei de leerling (10 min).','Schrijf daarna: waarom deed ik dat? Wat vond ik belangrijk? (5 min)','In drietallen: lees voor. De anderen vragen: wat zegt dit over hoe jij werkt? (15 min)','Ieder schrijft zijn inzicht in één zin op (5 min).'],
+  let:'Het moment hoeft niet dramatisch te zijn. Juist gewone momenten laten zien wat je vanzelf doet.',
+  w:'Een moment wordt "kritisch" doordat je het onderzoekt, niet doordat het groot was. David Tripp.'},
+ {id:'brief',n:'Brief aan jezelf',s:'sch',r:'kern',m:25,g:'1–30',k:'Schrijf aan jezelf als beginnende coach, of aan jezelf over een jaar.',
+  st:['Kies: een brief aan jezelf in je eerste jaar als coach, of aan jezelf aan het eind van dit schooljaar.','Schrijf 15 minuten. Wat had je willen weten? Wat hoop je dat je dan kunt?','Lees hem stil terug. Wat valt je op?','Wie wil, deelt één zin in tweetallen.','Variant: stop de brief aan het eind van het jaar in een envelop en open hem in juni.'],
+  let:'Persoonlijk. Delen is altijd vrijwillig.',
+  w:'Afstand in tijd helpt om milder en helderder naar jezelf te kijken. Past bij het onderzoek naar afstand nemen (zie Kaders).'},
+ {id:'perspectief',n:'Perspectiefwissel',s:'sch',r:'kern',m:30,g:'2–15',k:'Schrijf een coachgesprek opnieuw, maar nu vanuit de leerling, in de ik-vorm.',
+  st:['Denk aan een type gesprek dat je vaak voert, bijvoorbeeld over een challenge die niet afkomt.','Schrijf het gesprek vanuit een verzonnen leerling: wat denkt hij als hij binnenkomt, wat hoort hij jou zeggen? (15 min)','Lees terug. Waar zat de leerling op een ander spoor dan jij?','In tweetallen bespreken (10 min).'],
+  let:'Een verzonnen, samengestelde leerling, geen echte. Anders wordt het een verhaal óver iemand.',
+  w:'Je eigen vragen klinken anders als je ze door een ander hoort. Dat maakt zichtbaar waar je bedoeling en het effect uiteenlopen.'},
+ {id:'estafette',n:'Schrijfestafette',s:'sch',r:'kern',m:25,g:'4–12',k:'Ieder schrijft een vraag op papier; het blad gaat drie keer door en komt vol reacties terug.',
+  st:['Ieder schrijft bovenaan een blad een vraag uit het eigen coachwerk (3 min).','Geef het blad door. Lees de vraag en schrijf een reactie, ervaring of wedervraag (4 min).','Vouw je eigen reactie niet om: de volgende mag erop voortbouwen. Nog twee keer doorgeven.','Het blad komt terug bij de eigenaar. Lees stil en onderstreep wat bruikbaar is.','Rondje: wat neem je mee?'],
+  let:'Werkt mooi in een stille groep: iedereen komt aan bod zonder te hoeven praten.',
+  w:'Schriftelijk reageren geeft introverte collega\'s even veel ruimte als de snelle praters, en je krijgt de ideeën op papier mee naar huis.'},
+ {id:'zeswoorden',n:'Zes woorden',s:'sch',r:'af',m:5,g:'2–30',k:'Vat de bijeenkomst of je periode samen in precies zes woorden.',
+  st:['Iedereen schrijft precies zes woorden over wat hij meeneemt.','Rondje: lees ze voor, zonder uitleg.','Eventueel ophangen of in Teams zetten.'],
+  let:'Precies zes, niet meer. De beperking maakt het juist scherp.',
+  w:'Een korte, duidelijke afsluiting. Samenvatten helpt onthouden.'},
+
+ {id:'checkin',n:'Kaart kiezen',s:'team',r:'open',m:10,g:'3–20',k:'Iedereen kiest een beeldkaart of foto die past bij hoe hij erbij zit.',
+  st:['Leg een stapel beeldkaarten of foto\'s op tafel (ansichtkaarten werken ook).','Iedereen kiest er één bij de vraag "Hoe zit ik erbij?" of "Hoe gaat het met coachen?".','Rondje: in één of twee zinnen waarom deze kaart.','Luister alleen, geen reacties.'],
+  let:'Houd het kort: hooguit een minuut per persoon.',
+  w:'Een beeld maakt het makkelijker iets te zeggen over hoe het gaat. Iedereen is even gehoord voordat het echte werk begint.'},
+ {id:'handleiding',n:'Persoonlijke handleiding',s:'team',r:'kern',m:30,g:'3–20',k:'Ieder schrijft een korte gebruiksaanwijzing van zichzelf als collega.',
+  st:['Vul vier kopjes in: Zo werk ik het best. Hier krijg ik energie van. Hier kun je me mee helpen. Hier word ik onrustig van (10 min).','In tweetallen lezen en doorvragen (10 min).','Plenair: wat zie je terug in het team? Waar zitten verschillen die handig zijn om te weten? (10 min)','Bundel ze, als iedereen dat wil, in een gedeelde map.'],
+  let:'Ieder bepaalt zelf wat hij deelt. Het is een kennismaking, geen beoordeling.',
+  w:'Veel wrijving in een team komt door verschillen die niemand heeft uitgesproken. Met een handleiding weet je sneller hoe je elkaar helpt.'},
+ {id:'kernkwadrant',n:'Kernkwadranten',s:'team',r:'kern',m:45,g:'4–20',k:'Je kwaliteit, je valkuil, je uitdaging en je allergie. En wat dat betekent voor samenwerken.',
+  st:['Leg het kernkwadrant kort uit: kwaliteit, valkuil (te veel van het goede), uitdaging (het positieve tegenovergestelde van de valkuil), allergie (te veel van de uitdaging).','In tweetallen: benoem een kwaliteit van de ander als coach, en vul samen het kwadrant in (15 min).','Wissel (15 min).','Plenair: welke allergieën hebben wij voor elkaars kwaliteiten? (10 min)'],
+  let:'Begin altijd bij de kwaliteit. Een valkuil is een kwaliteit die doorschiet, geen tekortkoming.',
+  w:'Maakt bespreekbaar waarom collega\'s je soms irriteren: vaak hebben ze precies wat jij nodig hebt. Daniel Ofman.'},
+ {id:'marshmallow',n:'Marshmallow-challenge',s:'team',r:'kern',m:35,g:'8–40',k:'In 18 minuten de hoogste toren bouwen van spaghetti, met een marshmallow bovenop.',
+  st:['Groepjes van vier krijgen 20 sliertjes spaghetti, een meter tape, een meter touw en een marshmallow.','Bouw in 18 minuten de hoogste vrijstaande toren. De marshmallow moet bovenop.','Meet de torens.','Nabespreken: hoe begonnen jullie? Wie nam de leiding? Wanneer probeerden jullie de marshmallow erop?','Koppel het aan challenges van leerlingen: proberen en bijsturen versus eerst alles plannen.'],
+  let:'Het gaat niet om winnen, maar om het nagesprek. Plan daar minstens tien minuten voor.',
+  w:'Laat zien hoe een groep samenwerkt onder tijdsdruk, en dat vroeg uitproberen vaak beter werkt dan lang plannen. Bekend geworden door Tom Wujec.'},
+ {id:'levenslijn',n:'Levenslijn',s:'team',r:'kern',m:40,g:'3–15',k:'Teken je weg naar coach zijn, met hoogtepunten en dalen, en deel het in kleine groepjes.',
+  st:['Ieder tekent een lijn op A3: van het moment dat je besloot het onderwijs in te gaan tot nu. Pieken en dalen, met korte woorden erbij (10 min).','In drietallen: vertel je lijn (7 min per persoon).','De luisteraars vragen: wat hielp je door de dalen? Waar ben je trots op?','Plenair: wat valt op in onze verhalen?'],
+  let:'Ieder kiest zelf wat hij tekent en vertelt. Het mag ook een werklijn zijn, geen levenslijn.',
+  w:'Je leert collega\'s kennen achter hun rol. Dat maakt het makkelijker om later ook lastige dingen samen te bespreken.'},
+ {id:'wandel',n:'Duowandeling',s:'team',r:'kern',m:25,g:'2–40',k:'In tweetallen naar buiten met één vraag; halverwege wisselen.',
+  st:['Maak tweetallen, liefst met iemand met wie je weinig samenwerkt.','Geef één vraag mee, bijvoorbeeld "Waar wil je dit jaar in groeien als coach?".','Wandel tien minuten; de een vertelt, de ander vraagt door.','Bij het keerpunt wisselen.','Terug binnen: ieder zegt in één zin wat hij van de ander hoorde (met toestemming).'],
+  let:'Spreek een tijd af om terug te zijn. Bij slecht weer: door de school lopen werkt ook.',
+  w:'Naast elkaar lopen praat vaak makkelijker dan tegenover elkaar zitten. Dezelfde reden waarom een wandelgesprek met een leerling goed kan werken.'},
+ {id:'waardering',n:'Waarderingsrondje',s:'team',r:'af',m:10,g:'3–20',k:'Ieder zegt tegen zijn linkerbuur wat hij in hem waardeert als collega.',
+  st:['Ga in een kring zitten.','Om de beurt: zeg tegen je linkerbuur één concreet ding dat je in hem waardeert.','De ontvanger zegt alleen "dank je". Geen "ach, nee".','Variant: op briefjes, die iedereen mee naar huis neemt.'],
+  let:'Concreet maakt het waar: niet "je bent fijn", maar "je bleef rustig toen…".',
+  w:'Waardering uitspreken kost weinig tijd en wordt in het dagelijkse werk vaak vergeten. Het sluit een bijeenkomst warm af.'},
+ {id:'meenemen',n:'Wat neem ik mee',s:'team',r:'af',m:5,g:'2–30',k:'Rondje: iedereen noemt één ding dat hij meeneemt naar zijn werk.',
+  st:['Rondje of popcorn: wie wil, zegt het.','Eén zin, één ding, liefst iets wat je deze week doet.','De gespreksleider sluit af met wat hij meeneemt.'],
+  let:'Bewaar de zinnen, en begin de volgende bijeenkomst met: wat is ervan gekomen?',
+  w:'Een helder einde, en een brug naar de praktijk.'}
+];
+const ZELF=[
+ {id:'opname',n:'Een gesprek terugluisteren',s:'zelf',m:30,k:'Neem af en toe een eigen coachgesprek op en luister het terug met één kijkvraag.',
+  st:['Vraag vooraf toestemming aan de leerling, en volg de afspraken van je school (soms ook ouders).','Neem alleen geluid op, op een schoolapparaat. Wis de opname na het terugluisteren.','Luister met één vraag: hoe veel praat ik? Hoeveel open vragen stel ik? Vat ik samen?','Turf een paar minuten. Kies één ding om de volgende keer anders te doen.'],
+  let:'Gebruik nooit AI of een cloud-app om het gesprek uit te schrijven: het blijft een gesprek met een leerling.',
+  w:'Wat je denkt dat je doet en wat je echt doet, verschilt vaak. Een opname is de eerlijkste spiegel die er is.'},
+ {id:'logboek',n:'Coachlogboek',s:'zelf',m:5,k:'Na een coachdag drie regels: wat deed ik, wat werkte, wat probeer ik.',
+  st:['Houd een schrift of document bij, zonder namen van leerlingen.','Schrijf na een coachdag drie regels: wat deed ik, wat werkte, wat probeer ik volgende keer.','Lees eens per maand terug. Welke patronen zie je?','Neem wat je opvalt mee naar intervisie.'],
+  let:'Kort houden, anders hou je het niet vol.',
+  w:'Reflecteren op je eigen handelen (Korthagen) werkt het best als het een vaste gewoonte is, en als je terugleest.'},
+ {id:'meekijken',n:'Een collega laten meekijken',s:'zelf',m:30,k:'Vraag een collega om een groepsmoment bij te wonen met één kijkvraag van jou.',
+  st:['Kies een groepsmoment met je coachgroep, bijvoorbeeld een kringgesprek.','Geef de collega één kijkvraag: "Wie komt er aan het woord en wie niet?"','De collega noteert alleen wat hij ziet, geen oordeel.','Na afloop tien minuten: wat zag je? Wat valt mij op?','Doe het omgekeerd ook bij de ander.'],
+  let:'Laat de kijkvraag van jou komen. Dan blijft het jouw leerproces, geen beoordeling.',
+  w:'Een tweede paar ogen ziet wat jij midden in het gesprek mist. Wederkerig maakt het gelijkwaardig.'},
+ {id:'feedback',n:'Feedback van leerlingen',s:'zelf',m:15,k:'Eens per periode een kort, anoniem formulier voor je coachleerlingen.',
+  st:['Maak drie vragen: Waar heb je het meest aan in de coachgesprekken? Wat mag anders? Wat wil je nog kwijt?','Laat het anoniem invullen.','Lees het op een rustig moment. Wat herken je?','Vertel de groep wat je ermee doet. Dat maakt de volgende ronde eerlijker.'],
+  let:'Vraag niet naar cijfers voor jezelf, maar naar wat helpt. Dat levert bruikbaardere antwoorden op.',
+  w:'Leerlingen zien dingen die collega\'s niet zien. En vragen om feedback is ook een voorbeeld voor hen.'},
+ {id:'leervraag',n:'Een leervraag per periode',s:'zelf',m:15,k:'Kies elke periode één ding om aan te werken, en verbind het aan een kader en een werkvorm.',
+  st:['Formuleer een leervraag: "Hoe kan ik meer stilte laten vallen na een vraag?"','Kies een kader dat erbij past (zie Kaders) en één werkvorm om het te oefenen.','Neem de vraag mee naar intervisie of een rollenspel.','Kijk aan het eind van de periode terug: wat is er veranderd?'],
+  let:'Eén vraag tegelijk. Meer leidt tot niets.',
+  w:'Een concrete leervraag maakt van losse ervaringen een leerlijn. Het is hetzelfde wat we van leerlingen vragen bij hun challenges.'}
+];
+const PRESETS=[
+ {n:'Eerste intervisie',t:'Kennismaken met de vorm, rustig tempo',ids:['checkin','incident','zeswoorden']},
+ {n:'Snel in het teamoverleg',t:'Twee vragen in een half uur',ids:['kwartier','kwartier']},
+ {n:'Dramamiddag',t:'Opwarmen, spelen, waarderen',ids:['jaen','beelden','rollenspel','waardering']},
+ {n:'Schrijfuur',t:'Stil werken, dan delen',ids:['vrij','kritisch','zeswoorden']},
+ {n:'Teamstart na de zomer',t:'Elkaar leren kennen en samen bouwen',ids:['wandel','handleiding','marshmallow','meenemen']},
+ {n:'Leren van wat goed gaat',t:'Waarderend en energiek',ids:['checkin','succes','waardering']}
+];
+const VM=Object.fromEntries([...VORMEN,...ZELF].map(v=>[v.id,v]));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let fS=null,fD=null;
+const DUUR=[['kort','Tot 15 min',m=>m<=15],['mid','20 tot 45 min',m=>m>15&&m<=45],['lang','Langer',m=>m>45]];
+
+function kaart(v,metKnop){const so=SOORT[v.s];
+  return `<details class="vorm" style="--c:${so.c}"><summary><div class="kop"><h3>${esc(v.n)}</h3><span>${v.m} min${v.g?' · '+v.g+' pers.':''}</span></div><p class="kort">${esc(v.k)}</p>
+   <div class="labels"><span class="lab" style="--c:${so.c}"><i></i>${so.naam}</span>${v.r?`<span class="lab">${ROL[v.r]}</span>`:''}</div><span class="meer">Hoe doe je het</span></summary>
+   <div class="body"><h4>Stappen</h4><ol>${v.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h4>Let op</h4><p class="let">${esc(v.let)}</p><h4>Waarom</h4><p>${esc(v.w)}</p>
+   ${metKnop?`<div class="voeg"><button class="btn klein" data-add="${v.id}">+ In mijn bijeenkomst</button></div>`:''}</div></details>`}
+function filters(){
+  document.getElementById('fSoort').innerHTML='<button data-s="" aria-pressed="'+(fS===null)+'">Alle soorten</button>'+['int','dra','sch','team'].map(k=>`<button data-s="${k}" aria-pressed="${fS===k}" style="--c:${SOORT[k].c}"><i></i>${SOORT[k].naam}</button>`).join('');
+  document.getElementById('fDuur').innerHTML='<button data-d="" aria-pressed="'+(fD===null)+'">Elke duur</button>'+DUUR.map(([k,t])=>`<button data-d="${k}" aria-pressed="${fD===k}">${t}</button>`).join('');
+  const dt=fD&&DUUR.find(d=>d[0]===fD)[2];
+  const lijst=VORMEN.filter(v=>(!fS||v.s===fS)&&(!dt||dt(v.m)));
+  document.getElementById('wv').innerHTML=lijst.map(v=>kaart(v,true)).join('')||'<p class="leeg">Geen werkvorm voor deze combinatie.</p>';
+}
+document.getElementById('zelfwv').innerHTML=ZELF.map(v=>kaart(v,false)).join('');
+
+/* sessiebouwer */
+let sessie=[];
+const opslaan=()=>{try{localStorage.setItem('samen-sessie',JSON.stringify({ids:sessie,titel:titel.value,start:start.value,pauze:pauze.value}))}catch(e){}};
+const titel=document.getElementById('titel'),start=document.getElementById('start'),pauze=document.getElementById('pauze');
+try{const o=JSON.parse(localStorage.getItem('samen-sessie')||'null');if(o){sessie=(o.ids||[]).filter(id=>VM[id]);titel.value=o.titel||titel.value;start.value=o.start||start.value;pauze.value=o.pauze??pauze.value}}catch(e){}
+if(!sessie.length)sessie=[...PRESETS[0].ids];
+const hhmm=min=>{min=((min%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')};
+function planning(){const [h,mi]=(start.value||'15:00').split(':').map(Number);let t=h*60+mi;const p=+pauze.value;
+  return sessie.map((id,i)=>{const v=VM[id];const r={v,van:t};t+=v.m+(i<sessie.length-1?p:0);return r}).concat([{eind:t}])}
+function bouw(){
+  const pl=planning(),eind=pl.pop().eind,tot=sessie.reduce((a,id)=>a+VM[id].m,0)+Math.max(0,sessie.length-1)*(+pauze.value);
+  document.getElementById('tijdlijn').innerHTML=sessie.map(id=>`<i style="--c:${SOORT[VM[id].s].c};flex:${VM[id].m}" title="${esc(VM[id].n)}"></i>`).join('');
+  document.getElementById('stappen').innerHTML=pl.map(({v,van},i)=>`<div class="stap"><span class="tijd">${hhmm(van)}</span><div><b style="--c:${SOORT[v.s].c}"><i></i>${esc(v.n)}</b><small>${v.m} min · ${SOORT[v.s].naam} · ${ROL[v.r]}</small></div>
+    <span class="knoppen"><button data-op="${i}" aria-label="Omhoog" ${i?'':'disabled'}>↑</button><button data-neer="${i}" aria-label="Omlaag" ${i<sessie.length-1?'':'disabled'}>↓</button><button data-weg="${i}" aria-label="Verwijderen">×</button></span></div>`).join('')||'<p class="leeg" style="padding:8px 0">Nog leeg. Kies een voorbeeld of voeg een werkvorm toe.</p>';
+  document.getElementById('totaal').textContent=sessie.length?`${tot} minuten · klaar om ${hhmm(eind)}`:'';
+  document.getElementById('print').disabled=!sessie.length;
+  opslaan();
+}
+document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>{const m=p.ids.reduce((a,id)=>a+VM[id].m,0);return `<button class="preset" data-preset="${i}"><b>${esc(p.n)}</b><span>${esc(p.t)} · ± ${m+(p.ids.length-1)*2} min</span></button>`}).join('');
+document.getElementById('kies').innerHTML=['open','kern','af'].map(r=>`<optgroup label="${ROL[r]}s">${VORMEN.filter(v=>v.r===r).map(v=>`<option value="${v.id}">${esc(v.n)} (${v.m} min)</option>`).join('')}</optgroup>`).join('');
+
+function draaiboek(){const pl=planning();pl.pop();
+  document.getElementById('draaiboek').innerHTML=`<h1>${esc(titel.value||'Bijeenkomst')}</h1><p class="sub">${hhmm(pl[0]?pl[0].van:0)} tot ${document.getElementById('totaal').textContent.split('klaar om ')[1]||''} · Rollen: gespreksleider, tijdbewaker, inbrenger</p>`+
+   pl.map(({v,van})=>`<div class="blok" style="--c:${SOORT[v.s].hex}"><h2>${hhmm(van)} · ${esc(v.n)}<span>${v.m} min · ${SOORT[v.s].naam}</span></h2><ol>${v.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="let">Let op: ${esc(v.let)}</p></div>`).join('')+
+   `<p class="regels"><b>Spelregels.</b> Wat hier gezegd wordt, blijft hier. Leerlingen blijven anoniem. De inbrenger houdt de regie. Eerst begrijpen, dan pas tips. Passen mag altijd. We praten over ons eigen handelen.</p><p class="voetje">kamieljacobs.github.io/coaching/samen · CC BY-NC-SA 4.0</p>`}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.s!==undefined){fS=d.s||null;filters();return}
+  if(d.d!==undefined){fD=d.d||null;filters();return}
+  if(d.add){sessie.push(d.add);bouw();b.textContent='✓ Toegevoegd';setTimeout(()=>b.textContent='+ In mijn bijeenkomst',1400);return}
+  if(d.preset!==undefined){const p=PRESETS[+d.preset];sessie=[...p.ids];titel.value=p.n;bouw();return}
+  if(d.op!==undefined){const i=+d.op;[sessie[i-1],sessie[i]]=[sessie[i],sessie[i-1]];bouw();return}
+  if(d.neer!==undefined){const i=+d.neer;[sessie[i+1],sessie[i]]=[sessie[i],sessie[i+1]];bouw();return}
+  if(d.weg!==undefined){sessie.splice(+d.weg,1);bouw();return}
+  if(b.id==='voegtoe'){sessie.push(document.getElementById('kies').value);bouw();return}
+  if(b.id==='wis'){sessie=[];bouw();return}
+  if(b.id==='print'){draaiboek();window.print();return}
+});
+[titel,start,pauze].forEach(el=>el.addEventListener('input',bouw));
+window.addEventListener('beforeprint',draaiboek);
+filters();bouw();
+</script>
+</body>
+</html>
