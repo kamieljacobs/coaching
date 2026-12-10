@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starten in Agora · Coachen</title>
+<meta name="description" content="Voor stagiairs en beginnende docenten op een Agora-school: wat Agora is en waarom, hoe je eerste weken eruitzien, je rol als coach en vakexpert, wat lastig kan zijn en een woordenlijst.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: een ervaren collega die je wegwijs maakt: warm, concreet en eerlijk over wat lastig is
+   IDEA: een open leerplein waar je de weg nog moet vinden
+   PICTURE: plattegrond van een plein met werkplekken, een coachhoek en een stilteplek
+   COLOUR and TYPE: site-basis; teal als accent voor Agora; Lexend
+   LAYOUT: titel en plein, inhoud, vijf delen in kaarten, bronnen */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);--ac:light-dark(#11807a,#5fd0c4);--actint:light-dark(#e3f4f1,#16302d);--warm:light-dark(#b5541f,#f0a070);--wtint:light-dark(#fbeee5,#33241a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--ac)}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+.hero h1{font-size:clamp(36px,5vw,54px);font-weight:700}
+.hero p{color:var(--mute);font-size:17px;max-width:50ch;margin:14px 0 0}
+.voor{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;background:var(--actint);color:var(--ac)}
+.plein svg{width:100%;height:auto;display:block}
+.plein figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a:hover{border-color:var(--ac)}
+.toc b{color:var(--ac);margin-right:6px}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Starten in Agora</h1>
+    <p>Voor stagiairs en beginnende docenten op een Agora-school. Wat Agora is, hoe je eerste weken eruitzien, wat er van je verwacht wordt en wat lastig kan zijn. Geschreven door een collega die er zelf ook ooit nieuw was.</p>
+    <span class="voor">voor stagiairs en nieuwe collega's</span>
+    <nav class="toc" aria-label="Op deze pagina">
+      <a href="#wat"><b>1</b>Wat Agora is</a>
+      <a href="#start"><b>2</b>Je eerste weken</a>
+      <a href="#rol"><b>3</b>Jouw rol</a>
+      <a href="#eerlijk"><b>4</b>Eerlijk gezegd</a>
+      <a href="#woorden"><b>5</b>Woordenlijst</a>
+    </nav>
+  </div>
+  <figure class="plein" style="margin:0" aria-hidden="true">
+    <svg viewBox="0 0 480 330">
+      <rect x="0" y="0" width="480" height="330" rx="18" fill="var(--soft)"/>
+      <!-- muren en ramen -->
+      <rect x="14" y="14" width="452" height="302" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <path d="M120 14h90M280 14h120" stroke="#9fd0e6" stroke-width="6" stroke-linecap="round"/>
+      <!-- stilteplek -->
+      <rect x="28" y="28" width="118" height="92" rx="8" fill="var(--actint)" stroke="var(--ac)" stroke-dasharray="5 4"/>
+      <text x="87" y="112" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" fill="var(--ac)">stilteplek</text>
+      <g fill="var(--ac)" opacity=".85"><rect x="44" y="46" width="28" height="18" rx="3"/><rect x="100" y="46" width="28" height="18" rx="3"/><rect x="44" y="74" width="28" height="18" rx="3"/><rect x="100" y="74" width="28" height="18" rx="3"/></g>
+      <!-- coachhoek -->
+      <circle cx="404" cy="78" r="44" fill="var(--wtint)"/>
+      <circle cx="404" cy="78" r="14" fill="#2c3138" opacity=".8"/>
+      <circle cx="378" cy="66" r="9" fill="#2f6db5"/><circle cx="430" cy="90" r="9" fill="#8c5fb8"/>
+      <text x="404" y="138" text-anchor="middle" font-family="Lexend,sans-serif" font-size="12" fill="var(--warm)">coachhoek</text>
+      <!-- werktafels op het plein -->
+      <g>
+        <rect x="176" y="150" width="70" height="40" rx="8" fill="#f2b134"/>
+        <circle cx="168" cy="170" r="8" fill="#e4572e"/><circle cx="254" cy="170" r="8" fill="#17a398"/><circle cx="211" cy="142" r="8" fill="#2f6db5"/>
+        <rect x="290" y="196" width="70" height="40" rx="8" fill="#5a9a3a"/>
+        <circle cx="282" cy="216" r="8" fill="#d6457e"/><circle cx="368" cy="216" r="8" fill="#f2b134"/><circle cx="325" cy="244" r="8" fill="#8c5fb8"/>
+        <rect x="70" y="210" width="70" height="40" rx="8" fill="#2f6db5"/>
+        <circle cx="62" cy="230" r="8" fill="#5a9a3a"/><circle cx="148" cy="230" r="8" fill="#e4572e"/>
+      </g>
+      <!-- instructiehoek -->
+      <rect x="380" y="232" width="74" height="72" rx="8" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+      <rect x="390" y="242" width="54" height="10" rx="2" fill="var(--mute)" opacity=".6"/>
+      <g fill="var(--mute)" opacity=".5"><circle cx="396" cy="276" r="6"/><circle cx="417" cy="276" r="6"/><circle cx="438" cy="276" r="6"/></g>
+      <text x="417" y="298" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" fill="var(--mute)">instructie</text>
+      <!-- jij: de nieuwe collega met looproute -->
+      <path d="M210 300 C200 270 220 250 250 260 S300 290 340 270" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <circle cx="210" cy="300" r="10" fill="none" stroke="var(--ac)" stroke-width="3"/>
+      <text x="228" y="312" font-family="Lexend,sans-serif" font-size="12" font-weight="600" fill="var(--ac)">jij</text>
+    </svg>
+    <figcaption>Een leerplein: geen rijen tafels, maar werkplekken, een coachhoek, een stilteplek en een hoek voor instructie. Je weg vinden kost even tijd.</figcaption>
+  </figure>
+</header>
+
+<style>
+.sec{padding-block:44px 8px;scroll-margin-top:12px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.sec-h .nr{font-size:15px;font-weight:700;color:var(--ac)}
+.sec-h h2{font-size:26px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.k h3{font-size:19px;font-weight:600}
+.k p{margin:0;font-size:15px}
+.k ul,.k ol{margin:0;padding-left:20px;font-size:15px}
+.k li{margin-bottom:4px}
+.lbl{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.k .link{font-size:14.5px;margin-top:auto;padding-top:4px}
+.vraag{background:var(--actint);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.vraag b{color:var(--ac)}
+@media(max-width:980px){.grid.drie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.grid,.grid.drie{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="w sec" id="wat">
+  <div class="sec-h"><span class="nr">1</span><h2>Wat Agora is en waarom</h2></div>
+  <p class="lead">Agora is geen methode die je uit een boek leert, maar een manier van school maken. Elke Agora-school vult het anders in. Wat hieronder staat is de kern; vraag op je eigen school hoe zij het doen.</p>
+  <div class="grid">
+    <article class="k">
+      <h3>Waar het vandaan komt</h3>
+      <p>Agora begon in augustus 2014 in Roermond, als laboratoriumschool binnen vmbo-school Niekée. De eerste groep bestond uit 34 leerlingen met adviezen van vmbo tot vwo, allemaal door elkaar. Sindsdien hebben meer scholen in Nederland en daarbuiten het concept overgenomen en aangepast.</p>
+      <p>De bedenkers vonden dat het gewone onderwijs vastliep: leerlingen raakten hun motivatie kwijt en docenten hun energie. Agora draait het daarom om: niet het rooster en de methode staan centraal, maar de leerling met zijn eigen vragen.</p>
+    </article>
+    <article class="k">
+      <h3>De uitgangspunten</h3>
+      <ul>
+        <li><b>Een eigen leerroute.</b> Ieder kind leert op zijn eigen manier. Honderd leerlingen betekent honderd routes.</li>
+        <li><b>Leren vanuit nieuwsgierigheid.</b> Leerlingen werken aan challenges: projecten rond een vraag die ze zelf kiezen.</li>
+        <li><b>Coachen in plaats van lesgeven.</b> De docent helpt een leerling zijn vraag scherp te krijgen, te plannen en verder te komen.</li>
+        <li><b>Samen, door elkaar.</b> Geen jaarklassen of niveaugroepen, maar leerlingen van verschillende leeftijden en niveaus naast elkaar.</li>
+      </ul>
+      <p>In de oorspronkelijke opzet waren er geen lessen, rooster, vakken, methoden of cijfers. Op veel scholen is daar inmiddels wel weer iets van terug, zeker richting het examen.</p>
+    </article>
+    <article class="k">
+      <h3>Wat er anders is dan je gewend bent</h3>
+      <p>Op de lerarenopleiding leer je vaak een les te ontwerpen voor een klas. In Agora is die klas er meestal niet. Je hebt te maken met:</p>
+      <ul>
+        <li>een open ruimte waar veel tegelijk gebeurt;</li>
+        <li>leerlingen die elk met iets anders bezig zijn;</li>
+        <li>vragen die je niet van tevoren kunt voorspellen;</li>
+        <li>korte instructies aan een groepje in plaats van een les aan dertig.</li>
+      </ul>
+      <p>Je goede lessen ontwerpen is dus niet weg, maar het vindt plaats in kleinere stukjes en op het moment dat een leerling eraan toe is.</p>
+    </article>
+    <article class="k">
+      <h3>En het examen?</h3>
+      <p>Ook een Agora-leerling doet gewoon centraal examen. Hoe scholen die overstap regelen, verschilt. In Roermond kregen de eerste examenkandidaten een aparte examengroep, een eigen examenplan en per vak een vakexpert die het schoolexamen begeleidde.</p>
+      <p>Een evaluatie van dat eerste examenjaar liet zien dat de stap van vrijheid naar verplichte onderdelen en deadlines groot was. Basisvaardigheden als lezen, schrijven, rekenen en Engels moesten beter aansluiten.</p>
+      <div class="vraag"><b>Vraag op je school:</b> vanaf wanneer werken leerlingen met een PTA, en wie houdt dat bij?</div>
+    </article>
+  </div>
+</section>
+
+<section class="w sec" id="start">
+  <div class="sec-h"><span class="nr">2</span><h2>Je eerste weken</h2></div>
+  <p class="lead">De eerste weken voelen vaak chaotisch: er is geen rooster dat je kunt volgen en iedereen lijkt te weten wat hij doet. Dat is normaal. Gebruik ze om te kijken, te vragen en mensen te leren kennen.</p>
+  <div class="grid drie">
+    <article class="k">
+      <h3>Wie is wie</h3>
+      <ul>
+        <li><b>Coach:</b> begeleidt een vaste groep leerlingen, ook persoonlijk.</li>
+        <li><b>Vakexpert:</b> het aanspreekpunt voor de inhoud van een vak.</li>
+        <li><b>Teamleider:</b> verantwoordelijk voor het team en de organisatie.</li>
+        <li><b>Werkplekbegeleider:</b> als stagiair je vaste begeleider op school.</li>
+        <li><b>Ondersteuning:</b> zorgcoördinator, mentor of intern begeleider, de namen verschillen per school.</li>
+      </ul>
+    </article>
+    <article class="k">
+      <h3>Het ritme van de week</h3>
+      <p>Er is geen lesrooster, maar wel een ritme. Vaak zit er iets als dit in:</p>
+      <ul>
+        <li>een dagstart met de coachgroep;</li>
+        <li>werktijd waarin leerlingen aan hun challenges werken;</li>
+        <li>coachgesprekken, kort of langer;</li>
+        <li>instructiemomenten of workshops;</li>
+        <li>een afsluiting van de dag of de week.</li>
+      </ul>
+      <div class="vraag"><b>Vraag:</b> hoe ziet een gewone week eruit, en welke momenten liggen vast?</div>
+    </article>
+    <article class="k">
+      <h3>De systemen</h3>
+      <p>Leerlingen plannen en leggen hun challenges vast in een digitaal systeem, een challengemonitor (op sommige scholen LEO). Daarnaast is er meestal een leerplatform voor berichten en bestanden.</p>
+      <ul>
+        <li>Vraag een account en laat iemand het een keer met je doorlopen.</li>
+        <li>Kijk mee in de challenges van een paar leerlingen: hoe ziet een goede eruit, en een zwakke?</li>
+      </ul>
+    </article>
+    <article class="k">
+      <h3>Kijken met een opdracht</h3>
+      <p>Rondlopen op een plein levert veel indrukken op, maar weinig inzicht. Kijk liever gericht:</p>
+      <ul>
+        <li>Kies drie leerlingen en volg ze een week. Wat doen ze, waar lopen ze vast?</li>
+        <li>Schuif aan bij een paar coachgesprekken van verschillende collega's.</li>
+        <li>Let op hoe ervaren collega's een groep stil krijgen zonder klas.</li>
+      </ul>
+    </article>
+    <article class="k">
+      <h3>Eerst de relatie</h3>
+      <p>In Agora loopt bijna alles via de relatie met de leerling. Een leerling die je niet kent, laat je niet zomaar meekijken in zijn plannen.</p>
+      <ul>
+        <li>Leer namen, snel.</li>
+        <li>Vraag naar wat iemand doet, ook buiten school.</li>
+        <li>Kom terug op wat een leerling vorige keer vertelde.</li>
+      </ul>
+      <a class="link" href="../kaders/">Waarom de relatie zo belangrijk is →</a>
+    </article>
+    <article class="k">
+      <h3>Een eerste eigen stap</h3>
+      <p>Na een week of twee kun je zelf iets doen dat klein en overzichtelijk is:</p>
+      <ul>
+        <li>een korte instructie aan een groepje over iets uit je vak;</li>
+        <li>een dagstart begeleiden;</li>
+        <li>met een leerling een challenge opzetten, met je begeleider erbij.</li>
+      </ul>
+      <a class="link" href="../dagstart/">Ideeën voor een dagstart →</a>
+    </article>
+  </div>
+</section>
+
+<section class="w sec" id="rol">
+  <div class="sec-h"><span class="nr">3</span><h2>Jouw rol als coach en vakexpert</h2></div>
+  <p class="lead">Je hebt in Agora vaak twee petten op. Als coach help je een leerling met het leren zelf. Als vakexpert help je met de inhoud. Het helpt om te weten welke pet je op hebt.</p>
+  <div class="grid">
+    <article class="k">
+      <h3>Een challenge begeleiden</h3>
+      <p>Een challenge doorloopt meestal een paar fasen. Per fase helpt een andere vraag.</p>
+      <ol>
+        <li><b>Idee.</b> "Waar ben je nieuwsgierig naar? Wat zou je willen kunnen?"</li>
+        <li><b>Leervraag.</b> "Wat wil je precies te weten komen? Hoe merk je dat je het weet?"</li>
+        <li><b>Plan.</b> "Wat is je eerste stap, en wanneer zet je die?"</li>
+        <li><b>Doen.</b> "Wat lukt er al? Waar zit je vast?"</li>
+        <li><b>Laten zien.</b> "Wie wil je het laten zien, en in welke vorm?"</li>
+        <li><b>Terugkijken.</b> "Wat heb je geleerd, over het onderwerp en over jezelf?"</li>
+      </ol>
+      <a class="link" href="../kaart/">Ideeën voor challenges: de Ontdekkaart →</a>
+      <a class="link" href="../reflectiekast/">Werkbladen voor terugkijken: de Reflectiekast →</a>
+    </article>
+    <article class="k">
+      <h3>Het coachgesprek</h3>
+      <p>Een coachgesprek is geen controlemoment. Je helpt de leerling zelf na te denken over wat hij doet.</p>
+      <ul>
+        <li>Begin bij de persoon, pas daarna bij de planning.</li>
+        <li>Stel een vraag en wacht. Stilte is denktijd.</li>
+        <li>Geef feedback op wat iemand deed, niet op wie iemand is.</li>
+        <li>Eindig met een volgende stap die de leerling zelf formuleert.</li>
+      </ul>
+      <div class="vraag"><b>Handige vraag:</b> "Wat zou je tegen een vriend zeggen die hier vastzit?"</div>
+      <a class="link" href="../gesprekken/">Vragen en werkvormen voor gesprekken →</a>
+    </article>
+    <article class="k">
+      <h3>Als vakexpert</h3>
+      <p>Een leerling komt met een vraag over jouw vak. De verleiding is om meteen het antwoord te geven. Probeer eerst:</p>
+      <ul>
+        <li>te vragen wat de leerling al weet en waar hij het zocht;</li>
+        <li>te kijken of meer leerlingen dezelfde vraag hebben. Dan is een korte instructie aan een groepje efficiënter;</li>
+        <li>te wijzen op een goede bron, in plaats van het hele verhaal te vertellen.</li>
+      </ul>
+      <p>Uitleggen mag gewoon. Een goede, korte uitleg op het juiste moment is in Agora juist goud waard.</p>
+    </article>
+    <article class="k">
+      <h3>Vrijheid en structuur</h3>
+      <p>Agora geeft leerlingen veel vrijheid. Toch blijkt uit onderzoek dat vrijheid alleen werkt als er ook structuur is: duidelijke verwachtingen, tussenstappen en hulp waar het nodig is. Onderzoekend leren zonder begeleiding werkt minder goed.</p>
+      <ul>
+        <li>Geef keuze binnen grenzen: "Kies een van deze drie" werkt vaak beter dan "Kies maar".</li>
+        <li>Spreek kleine deadlines af en kom erop terug.</li>
+        <li>Meer structuur voor wie dat nodig heeft is geen verraad aan het concept.</li>
+      </ul>
+      <a class="link" href="../kaders/">Meer over motivatie en structuur: Kaders →</a>
+    </article>
+  </div>
+</section>
+
+<style>
+.eerlijk .k{border-color:color-mix(in srgb,var(--warm) 35%,var(--line))}
+.tip{background:var(--wtint);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.tip b{color:var(--warm)}
+</style>
+<section class="w sec eerlijk" id="eerlijk">
+  <div class="sec-h"><span class="nr">4</span><h2>Eerlijk gezegd: wat lastig kan zijn</h2></div>
+  <p class="lead">Agora is inspirerend, maar ook zwaar. Niet iedereen voelt zich er meteen thuis, en dat is niet erg. Hieronder wat ik en collega's als lastig ervaren, met wat helpt.</p>
+  <div class="grid drie">
+    <article class="k">
+      <h3>Veel prikkels</h3>
+      <p>Een open plein met veel leerlingen die allemaal iets anders doen, is vermoeiend. Je wordt de hele dag aangesproken.</p>
+      <div class="tip"><b>Wat helpt:</b> plan bewust rustige momenten, voer gesprekken op een rustige plek en zoek na een drukke dag even de stilte op.</div>
+    </article>
+    <article class="k">
+      <h3>Werk dat nooit af is</h3>
+      <p>Zonder lesrooster is er altijd nog een leerling, een gesprek of een challenge. Taken lopen in elkaar over en kosten vaak meer tijd dan je denkt.</p>
+      <div class="tip"><b>Wat helpt:</b> bepaal per dag wat goed genoeg is. Houd een paar weken bij waar je tijd heen gaat en bespreek dat met je leidinggevende.</div>
+    </article>
+    <article class="k">
+      <h3>Een vage rol</h3>
+      <p>Bij lesgeven weet je wanneer je klaar bent. Bij coachen niet. Wat precies van jou verwacht wordt, is niet altijd duidelijk.</p>
+      <div class="tip"><b>Wat helpt:</b> vraag concreet wat je taken zijn, en welke niet. Leg afspraken vast.</div>
+    </article>
+    <article class="k">
+      <h3>Niet elke leerling bloeit op</h3>
+      <p>Sommige leerlingen worden echt beter van de vrijheid. Andere dwalen, of lijken druk bezig zonder veel te leren. Onderwijsonderzoeker Monique Volman waarschuwt dat dit soort onderwijs de verschillen tussen leerlingen kan vergroten.</p>
+      <div class="tip"><b>Wat helpt:</b> houd vooral leerlingen in de gaten die thuis weinig steun krijgen. Geef hen meer structuur en check vaker.</div>
+    </article>
+    <article class="k">
+      <h3>Basisvaardigheden</h3>
+      <p>Lezen, schrijven en rekenen komen in challenges niet altijd vanzelf aan bod. In de evaluatie van het eerste Agora-examenjaar was dat een van de verbeterpunten.</p>
+      <div class="tip"><b>Wat helpt:</b> let in elke challenge op de taal en het rekenwerk erin, en kijk of het niveau groeit.</div>
+      <a class="link" href="../taal/">Taal in je vak: Taalbewust lesgeven →</a>
+    </article>
+    <article class="k">
+      <h3>Weinig hard onderzoek</h3>
+      <p>Over Agora zelf bestaan vooral beschrijvende evaluaties met kleine groepen. Een vergelijking met gewone scholen is lastig. Over de losse bouwstenen, zoals coachen, feedback en motivatie, is wel veel bekend.</p>
+      <div class="tip"><b>Wat helpt:</b> wees nieuwsgierig én kritisch. Vraag bij een nieuwe aanpak wat ervoor pleit, en kijk wat het doet bij jouw leerlingen.</div>
+    </article>
+  </div>
+</section>
+
+<style>
+.woorden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0}
+.woorden div{padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.woorden dt{font-weight:600}
+.woorden dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.woorden{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w sec" id="woorden">
+  <div class="sec-h"><span class="nr">5</span><h2>Woordenlijst</h2></div>
+  <p class="lead">Agora heeft zijn eigen woorden. Niet elke school gebruikt dezelfde, maar deze kom je vaak tegen.</p>
+  <dl class="woorden">
+    <div><dt>Challenge</dt><dd>Een project rond een vraag of doel dat de leerling zelf kiest. De belangrijkste manier van leren in Agora.</dd></div>
+    <div><dt>Leervraag</dt><dd>De vraag die een challenge stuurt: wat wil de leerling precies te weten komen of leren kunnen?</dd></div>
+    <div><dt>Coach</dt><dd>Docent die een vaste groep leerlingen begeleidt in hun leren en hun ontwikkeling als persoon.</dd></div>
+    <div><dt>Coachgroep</dt><dd>De vaste groep leerlingen van één coach, van verschillende leeftijden en niveaus.</dd></div>
+    <div><dt>Coachgesprek</dt><dd>Een gesprek tussen coach en leerling over voortgang, plannen en hoe het gaat.</dd></div>
+    <div><dt>Vakexpert</dt><dd>Docent die het aanspreekpunt is voor de inhoud van een vak, en vaak ook voor toetsen en het schoolexamen.</dd></div>
+    <div><dt>Werelden</dt><dd>Indeling van de inhoud in brede gebieden, bijvoorbeeld een wetenschappelijke, maatschappelijke, kunstzinnige of ethische wereld. Niet elke school gebruikt ze.</dd></div>
+    <div><dt>Challengemonitor</dt><dd>Het systeem waarin leerlingen hun challenges plannen en vastleggen, zodat coach en leerling de voortgang kunnen volgen. Op sommige scholen heet het LEO.</dd></div>
+    <div><dt>Plein of leerplein</dt><dd>De open ruimte waar leerlingen werken, in plaats van lokalen met rijen tafels.</dd></div>
+    <div><dt>Dagstart</dt><dd>Het begin van de dag met de coachgroep: plannen, landen of even contact maken.</dd></div>
+    <div><dt>Instructie of workshop</dt><dd>Een korte uitleg aan een groepje leerlingen dat op hetzelfde punt staat.</dd></div>
+    <div><dt>Eigen leerroute</dt><dd>Het idee dat elke leerling zijn eigen weg door de leerstof gaat, in eigen tempo en volgorde.</dd></div>
+  </dl>
+</section>
+
+<style>
+.bronnen{padding-block:44px 48px}
+.bronnen h2{font-size:22px;margin-bottom:12px}
+.bronnen ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute);columns:2 340px;column-gap:40px}
+.bronnen li{margin-bottom:8px;break-inside:avoid}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 36px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="w bronnen">
+  <h2>Bronnen</h2>
+  <ul>
+    <li>Claessen, J. (2019). <a href="https://www.ou.nl/documents/40554/694368/AGORA_en_de_eerste_horden_2019.pdf/e9897e57-651b-95ce-14e1-a3fc1ae0e8b3">Agora en de eerste horden</a>. Welten-instituut, Open Universiteit.</li>
+    <li>Voion. <a href="https://www.voion.nl/media/2608/agorategelsvanagorarapport.pdf">Onderzoeksrapport over het eerste jaar van Agora Roermond</a> (2014-2015), met de uitgangspunten en een vragenlijst onder leerlingen.</li>
+    <li>Claessen, J. <a href="https://newsroom.didactiefonline.nl/uploads/PDF/Agora_rapport_NR507_totaal.pdf">Leren voor een leven lang ontwikkelen, katern 3: Over de drempel</a>. Over oud-leerlingen van Agora in het hoger onderwijs.</li>
+    <li>NOS Nieuwsuur. <a href="https://nos.nl/nieuwsuur/artikel/2236464-eerste-leerlingen-agora-school-geslaagd-wij-waren-de-proefkonijnen">Eerste leerlingen Agora-school geslaagd: 'Wij waren de proefkonijnen'</a>.</li>
+    <li><a href="https://drakenvlieg.substack.com/p/vrijheid-is-geen-vrijblijvendheid">Vrijheid is geen vrijblijvendheid</a>. Bespreking van het boek <i>Je mag geen eisen aan leerlingen stellen</i>, met de kanttekening van Monique Volman.</li>
+    <li>Lazonder, A. &amp; Harmsen, R. (2016). Meta-analysis of inquiry-based learning: effects of guidance. <i>Review of Educational Research</i>.</li>
+    <li>Meer onderzoek over motivatie, relatie en coachen staat op de pagina <a href="../kaders/">Kaders</a>.</li>
+  </ul>
+</section>
+<footer class="w foot">
+  <span>Gemaakt door Kamiel, coach en docent biologie</span>
+  <span>Vrij te gebruiken onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></span>
+</footer>
+</body>
+</html>
