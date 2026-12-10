@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaders · Coachen</title>
+<meta name="description" content="De theorie onder coachgesprekken met leerlingen: motivatie, relatie, het coachende gesprek, reflecteren, doelen, en verdieping over malen, afstand nemen en emoties. Met hoe sterk het onderzoek is.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig en eerlijk; laat zien wat stevig staat en wat nog open is
+   IDEA: een fundering met lagen: de basis onderaan, verdieping erop gebouwd
+   PICTURE: schema van de kaders als lagen, met het gesprek als middelpunt
+   COLOUR and TYPE: site-basis; basis in grafiet, verdieping in violet; Lexend
+   LAYOUT: titel en schema, basis-kaarten, verdieping-kaarten, leeftijd, bronnen */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--basis:light-dark(#2c3138,#cfd5dd);--verd:light-dark(#7b54a8,#b99be0);--vtint:light-dark(#f2edf8,#241e30);--ac:light-dark(#2f6db5,#7aa8e6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--ac)}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+.hero h1{font-size:clamp(36px,5vw,54px);font-weight:700}
+.hero p{color:var(--mute);font-size:17px;max-width:50ch;margin:14px 0 0}
+.lagen{display:flex;flex-direction:column;gap:8px}
+.laag{border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.laag b{font-size:13px;font-weight:600;white-space:nowrap}
+.laag span{font-size:14.5px}
+.laag.top{background:var(--vtint);border:1px dashed var(--verd)}
+.laag.top b{color:var(--verd)}
+.laag.mid{background:var(--card);border:1px solid var(--line);text-align:center;grid-template-columns:1fr;font-weight:600;padding:16px}
+.laag.bot{background:var(--basis);color:var(--bg)}
+.lag-cap{font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.laag{grid-template-columns:1fr}}
+</style>
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Kaders</h1>
+    <p>De theorie onder mijn coachgesprekken. Bovenaan staat de basis: wat volgens onderzoek stevig staat en wat elke coach kan gebruiken. Daaronder de verdieping, waar ik zelf graag verder in duik.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="lagen" aria-label="Opbouw van de kaders">
+      <div class="laag top"><b>Verdieping</b><span>malen of reflecteren · afstand nemen · woorden voor gevoel · gespreksmethoden · kanttekeningen</span></div>
+      <div class="laag mid">het coachgesprek met de leerling</div>
+      <div class="laag bot"><b>Basis</b><span>motivatie · relatie · het coachende gesprek · reflecteren · doelen en voortgang</span></div>
+    </div>
+    <figcaption class="lag-cap">De basis draagt het gesprek. De verdieping helpt bij leerlingen waar de basis niet genoeg is.</figcaption>
+  </figure>
+</header>
+
+<style>
+.sec{padding-block:36px 8px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.sec-h h2{font-size:26px}
+.sec-h .pill{font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px}
+.pill.b{background:var(--basis);color:var(--bg)}
+.pill.v{background:var(--vtint);color:var(--verd);border:1px dashed var(--verd)}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.k.v{border-style:dashed;border-color:color-mix(in srgb,var(--verd) 55%,var(--line))}
+.k h3{font-size:19px;font-weight:600}
+.k p{margin:0;font-size:15px}
+.lbl{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;padding:1px 9px;border-radius:10px}
+.b-sterk{background:light-dark(#e3f3ea,#183324);color:light-dark(#1d6b3e,#8fd3ab)}
+.b-gemengd{background:light-dark(#fbf0d9,#3a2f14);color:light-dark(#7a5410,#e6c37a)}
+.b-jong{background:light-dark(#ece7f6,#2a2340);color:light-dark(#5a3f94,#c2b0ec)}
+.k ul{margin:0;padding-left:18px;font-size:15px}
+.k li{margin-bottom:4px}
+.k .link{font-size:14.5px;margin-top:auto;padding-top:4px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w sec">
+  <div class="sec-h"><h2>Basis</h2><span class="pill b">voor elke coach</span></div>
+  <p class="lead">Zes kaders met stevig onderzoek eronder. Wie alleen deze gebruikt, heeft al een goede basis voor gesprekken met leerlingen.</p>
+  <div class="grid">
+
+    <article class="k">
+      <h3>Motivatie: drie basisbehoeften</h3>
+      <p>Volgens de zelfdeterminatietheorie van Ryan en Deci groeit echte motivatie als drie behoeften vervuld zijn. Autonomie betekent achter je eigen handelen staan, wat iets anders is dan alles zelf kiezen. Competentie is het gevoel dat je iets kunt en beter wordt. Verbondenheid gaat over wederzijds ertoe doen: je geeft om anderen en anderen geven om jou.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>In een meta-analyse over meer dan 79.000 leerlingen voorspelde competentie de motivatie het sterkst, gevolgd door autonomie en verbondenheid. Een meta-analyse uit 2025 laat zien dat autonomieondersteuning en structuur het best samen werken.</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Vraag welke behoefte nu het minst vervuld is, en begin daar.</li><li>Geef keuze binnen duidelijke grenzen. Vrijheid zonder structuur ondermijnt juist het gevoel van "ik kan dit".</li></ul></div>
+      <a class="link" href="../reflectiekast/#motivatie">Werkblad: Drie meters →</a>
+    </article>
+
+    <article class="k">
+      <h3>De relatie</h3>
+      <p>Alles in coaching loopt via de relatie. Een leerling die zich gezien voelt, durft eerlijk te zijn over wat niet lukt.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Uit meta-analyses van Roorda en collega's blijkt dat de band tussen docent en leerling middelgroot tot sterk samenhangt met betrokkenheid, en klein tot middelgroot met prestaties. Het effect op prestaties loopt deels via die betrokkenheid.</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Begin bij de persoon, niet bij de planning.</li><li>Onthoud wat een leerling vorige keer vertelde, en kom erop terug.</li></ul></div>
+    </article>
+
+    <article class="k">
+      <h3>Het coachende gesprek</h3>
+      <p>Didactisch coachen (Lia Voerman) onderscheidt drie basisvormen: een vraag stellen, feedback geven en een aanwijzing geven. Goede feedback beantwoordt drie vragen: waar wil ik heen, waar sta ik nu en wat is de volgende stap (Hattie en Timperley).</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">feedback sterk</span><span class="badge b-gemengd">didactisch coachen vooral kleinschalig</span></div>
+      <p>Een meta-analyse van 435 studies vond een middelgroot effect van feedback (d = 0,48), met grote verschillen per soort. Wat er in de feedback staat bepaalt veel, en op kennis werkt feedback sterker dan op motivatie of gedrag.</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Geef feedback op het proces ("je plande eerst, dat hielp") in plaats van een algemeen compliment.</li><li>Stel vragen die echt denkwerk vragen, en wacht op het antwoord.</li></ul></div>
+      <a class="link" href="../reflectiekast/#samenwerken">Werkbladen: Feedback ontvangen en geven →</a>
+    </article>
+
+    <article class="k">
+      <h3>Reflecteren</h3>
+      <p>Reflecteren is nadenken over je eigen leren: wat deed ik, wat werkte, wat ga ik anders doen. Het is een vaardigheid die je leert, niet iets wat leerlingen vanzelf kunnen.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Bij het schrijven van leerverslagen helpen vragen die leerlingen laten nadenken over hun begrip en hun aanpak. Wie die steun te lang krijgt, gaat er echter slechter van presteren: aan het eind van een periode deed de groep met blijvende vragen het slechter dan de groep bij wie de vragen werden afgebouwd. Zelfbeoordeling versterkt het vertrouwen in eigen kunnen (effect 0,73 in vier meta-analyses).</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Geef eerst veel structuur en bouw die af. Dat is precies wat de drie niveaus van de Reflectiekast doen.</li><li>Laat een leerling een cijfer geven én uitleggen waarom. Het cijfer maakt het concreet, de uitleg maakt het leren.</li></ul></div>
+      <a class="link" href="../reflectiekast/">Naar de Reflectiekast →</a>
+    </article>
+
+    <article class="k">
+      <h3>Doelen en voortgang</h3>
+      <p>Een doel werkt pas als je het opknipt, obstakels voorziet en bijhoudt hoe het gaat.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Een meta-analyse van 138 experimenten liet zien dat voortgang bijhouden helpt om doelen te bereiken. Het effect was groter als de voortgang werd opgeschreven of met anderen gedeeld. WOOP (wens, uitkomst, obstakel, plan) helpt met een klein tot middelgroot effect, en sterker in gesprek met een ander dan alleen op papier.</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Laat voortgang vastleggen, bijvoorbeeld met een cijfer per week, en bespreek het verloop.</li><li>Vraag altijd naar de eerste stap en wanneer die gezet wordt.</li></ul></div>
+      <a class="link" href="../reflectiekast/#vooruit">Werkblad: Doel in kleine stappen →</a>
+    </article>
+
+    <article class="k">
+      <h3>Reflectie en leeftijd</h3>
+      <p>Leerlingen van 12 reflecteren anders dan leerlingen van 17. Dat zit niet in intelligentie, maar in ontwikkeling.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-gemengd">kleine studies, consistent beeld</span></div>
+      <p>Het vermogen om in te schatten hoe goed je iets deed, verbetert duidelijk tussen 11 en 17 jaar en is het hoogst in de late adolescentie. Het onderscheiden van emoties daalt juist tijdelijk in de adolescentie en stijgt daarna weer.</p></div>
+      <div><div class="lbl">In het gesprek</div>
+      <ul><li>Bij jongere leerlingen: meer structuur, kiesopties en een cijfer. "Weet ik niet" is vaak een eerlijk antwoord, geen onwil.</li><li>Het niveau van een werkblad kies je op reflectievaardigheid, niet op leeftijd of havo/vwo. Leeftijd geeft wel een eerste richting.</li></ul></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="w sec">
+  <div class="sec-h"><h2>Verdieping</h2><span class="pill v">vooral voor mij</span></div>
+  <p class="lead">Kaders waar ik zelf graag verder in lees. Bruikbaar bij leerlingen bij wie de basis niet genoeg is, of als achtergrond om beter te begrijpen wat er gebeurt.</p>
+  <div class="grid">
+
+    <article class="k v">
+      <h3>Reflecteren of malen?</h3>
+      <p>Nadenken over jezelf kan helpen, maar ook ontsporen in malen. Onderzoekers maken onderscheid tussen piekeren (somber blijven hangen in wat er mis is) en reflectief nadenken (actief zoeken naar inzicht en oplossingen).</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Bij jongeren voorspelde piekeren, maar niet reflectief nadenken, het ontstaan van depressieve klachten in de tijd, vooral bij meisjes.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li>Elk reflectieblad eindigt met een volgende stap, zodat nadenken uitkomt bij handelen.</li><li>Ik let op leerlingen die in een gesprek steeds terugkomen op wat er mis ging, zonder vooruit te kijken.</li></ul></div>
+    </article>
+
+    <article class="k v">
+      <h3>Afstand nemen</h3>
+      <p>Je kunt over een moeilijke ervaring nadenken alsof je er van een afstand naar kijkt: met je eigen naam, vanuit de toekomst of als toeschouwer. Dat onderzoek naar self-distancing is opgebouwd door onder anderen Özlem Ayduk en Ethan Kross.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">labonderzoek sterk</span><span class="badge b-jong">in school nog weinig</span></div>
+      <p>Wie op afstand over een negatieve ervaring nadenkt, kijkt meer naar het geheel, voelt minder stress en gaat minder malen. In experimenten verminderde het de emotionele reactie, ook bij heftige ervaringen.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li>"Wat zou je zeggen tegen een vriend die hiermee zit?" werkt verrassend goed in een coachgesprek.</li><li>Laat een leerling het gevoel voor en na een cijfer geven. Dan wordt het effect zichtbaar.</li></ul></div>
+      <a class="link" href="../reflectiekast/#motivatie">Werkblad: Afstand nemen →</a>
+    </article>
+
+    <article class="k v">
+      <h3>Woorden voor gevoel</h3>
+      <p>Wie precies kan benoemen wat hij voelt, kan er beter mee omgaan. Dit verbindt coaching met taalbewust lesgeven.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-jong">jong, veelbelovend</span></div>
+      <p>In een jaar lang onderzoek bij jongeren beschermde een goed onderscheidingsvermogen voor emoties tegen angst- en depressieklachten na stress. De groepen zijn nog klein.</p></div>
+      <a class="link" href="../taal/">Meer op de pagina Taalbewust lesgeven →</a>
+    </article>
+
+    <article class="k v">
+      <h3>Schrijven over gevoelens</h3>
+      <p>Expressief schrijven, oorspronkelijk van James Pennebaker, betekent een paar keer vrij schrijven over een moeilijke ervaring.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-gemengd">gemengd</span></div>
+      <p>Bij jongeren is het gemiddelde effect positief maar klein (g = 0,13). De onderzoekers noemen het veelbelovend, maar niet doorslaggevend, en raden aan het protocol aan te passen, bijvoorbeeld met meer nadruk op betekenis geven.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li>Geen vrij "alles eruit schrijven", maar schrijven met een richting: wat gebeurde er, wat betekent het, wat neem ik mee.</li></ul></div>
+    </article>
+
+    <article class="k v">
+      <h3>Gespreksmethoden</h3>
+      <p>Motiverende gespreksvoering helpt bij twijfel en weerstand. Oplossingsgericht werken zoekt naar wat al wel lukt.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-gemengd">bruikbaar, wisselend</span></div>
+      <p>Van motiverende gespreksvoering bij leerlingen bestaat een meta-analyse van 38 schoolstudies, en een recente review vindt consistente uitkomsten voor schoolprestaties, welzijn en loopbaan. Een meta-analyse van oplossingsgericht werken omvat 50 schoolstudies. Oudere reviews vonden wisselende, maar veelbelovende resultaten, vooral bij risicoleerlingen.</p></div>
+    </article>
+
+    <article class="k v">
+      <h3>Kanttekeningen</h3>
+      <p>Niet alles wat populair is, werkt zoals beloofd. Dit hou ik in mijn achterhoofd.</p>
+      <div><div class="lbl">Onderzoek</div>
+      <ul><li><b>Minimale begeleiding:</b> onderzoekend leren werkt alleen met goede begeleiding. Vrijheid zonder sturing is minder effectief.</li>
+      <li><b>Growth mindset:</b> in de studies van de hoogste kwaliteit was het effect van interventies op leerprestaties niet significant (d = 0,02). Andere onderzoekers vinden wel effecten bij risicogroepen.</li>
+      <li><b>Mentoring:</b> gemiddeld een klein effect op prestaties, en slechte begeleiding kan erger zijn dan geen. De kwaliteit van het gesprek maakt het verschil.</li></ul></div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+.later{padding-block:28px 8px}
+.later .box{border:1px dashed var(--line);border-radius:12px;padding:18px 22px;color:var(--mute);font-size:15px}
+.later b{color:var(--ink)}
+.bronnen{padding-block:36px 48px}
+.bronnen h2{font-size:22px;margin-bottom:12px}
+.bronnen ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute);columns:2 340px;column-gap:40px}
+.bronnen li{margin-bottom:8px;break-inside:avoid}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 36px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="w later"><div class="box"><b>Komt nog:</b> een leeslijst met de boeken en artikelen die ik gelezen heb, en per boek wat ik eruit gebruik.</div></section>
+
+<section class="w bronnen">
+  <h2>Bronnen</h2>
+  <ul>
+    <li>Bureau, J. e.a. (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8935530">Pathways to student motivation: a meta-analysis of antecedents of autonomous and controlled motivations</a>. <i>Review of Educational Research</i>.</li>
+    <li>Patzak, A. &amp; Zhang, X. (2025). <a href="https://link.springer.com/article/10.1007/s10648-025-09994-2">Blending teacher autonomy support and provision of structure in the classroom for optimal motivation</a>. <i>Educational Psychology Review</i>.</li>
+    <li>Ryan, R. &amp; Deci, E. (2017). <i>Self-determination theory: basic psychological needs in motivation, development, and wellness.</i> Guilford.</li>
+    <li>Roorda, D. e.a. (2011, 2017). Meta-analyses over de affectieve relatie tussen docent en leerling. <a href="https://dare.uva.nl/id/d9356df2-f30e-40d3-982c-ea433bd26050"><i>School Psychology Review</i></a>.</li>
+    <li>Voerman, L. (2018). <a href="https://maken.wikiwijs.nl/bestanden/1112895/Voerman-2018-Effectief%20coachen%20is%20vragen%20stellen%20%C3%A9n%20feedback%20geven.pdf">Effectief coachen is vragen stellen én feedback geven</a>.</li>
+    <li>Wisniewski, B., Zierer, K. &amp; Hattie, J. (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456">The power of feedback revisited</a>. <i>Frontiers in Psychology</i>.</li>
+    <li>Nückles, M. e.a. (2010). <a href="https://link.springer.com/doi/10.1007/s11251-009-9106-9">Expertise reversal effects in writing-to-learn</a>. <i>Instructional Science</i>.</li>
+    <li>Panadero, E., Jonsson, A. &amp; Botella, J. (2017). Effects of self-assessment on self-regulated learning and self-efficacy: four meta-analyses. <i>Educational Research Review</i>, 22.</li>
+    <li>Harkin, B. e.a. (2016). <a href="https://eprints.whiterose.ac.uk/87431">Does monitoring goal progress promote goal attainment?</a> <i>Psychological Bulletin</i>.</li>
+    <li>Wang, G., Wang, Y. &amp; Gai, X. (2021). <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.565202/full">A meta-analysis of the effects of mental contrasting with implementation intentions on goal attainment</a>.</li>
+    <li>Weil, L. e.a. (2013). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3719211">The development of metacognitive ability in adolescence</a>. <i>Consciousness and Cognition</i>.</li>
+    <li>Nook, E. e.a. (2018). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6088506">Charting the development of emotion comprehension and abstraction from childhood to adulthood</a>.</li>
+    <li>Burwell, R. &amp; Shirk, S. (2007). <a href="https://informahealthcare.com/doi/full/10.1080/15374410709336568">Subtypes of rumination in adolescence</a>. <i>Journal of Clinical Child &amp; Adolescent Psychology</i>.</li>
+    <li>Kross, E. &amp; Ayduk, Ö. (2011). <a href="https://rascl.studentorg.berkeley.edu/assets/files/kross_ayduk_2011_cd.pdf">Making meaning out of negative experiences by self-distancing</a>. <i>Current Directions in Psychological Science</i>.</li>
+    <li>Orvell, A. e.a. (2021). Does distanced self-talk facilitate emotion regulation across a range of emotionally intense experiences? <i>Clinical Psychological Science</i>.</li>
+    <li>Starr, L. e.a. (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8315101">High emotion differentiation buffers against internalizing symptoms following exposure to stressful life events in adolescence</a>.</li>
+    <li>Travagin, G., Margola, D. &amp; Revenson, T. (2015). How effective are expressive writing interventions for adolescents? <i>Clinical Psychology Review</i>, 36.</li>
+    <li>Gersib, J. e.a. (2024). Motivational interviewing for students in school settings: a meta-analysis. <i>Journal of School Psychology</i>, 107.</li>
+    <li>Franklin, C. e.a. (2022). <a href="https://researchconnect.stonybrook.edu/en/publications/solution-focused-brief-therapy-for-students-in-schools-a-comparat/">Solution-focused brief therapy for students in schools</a>.</li>
+    <li>Lazonder, A. &amp; Harmsen, R. (2016). Meta-analysis of inquiry-based learning: effects of guidance. <i>Review of Educational Research</i>.</li>
+    <li>Macnamara, B. &amp; Burgoyne, A. (2023). <a href="https://pubmed.ncbi.nlm.nih.gov/36326645/">Do growth mindset interventions impact students' academic achievement?</a> <i>Psychological Bulletin</i>.</li>
+    <li>Education Endowment Foundation. <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/mentoring">Mentoring</a> (Teaching and Learning Toolkit).</li>
+  </ul>
+</section>
+<footer class="w foot">
+  <span>Gemaakt door Kamiel, coach en docent biologie</span>
+  <span>Vrij te gebruiken onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></span>
+</footer>
+</body>
+</html>

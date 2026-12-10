@@ -10,9 +10,11 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Taalbewust lesgeven** (`taal/`): theorie en onderzoek over taal in het vak, de koppeling met reflectie en eigen werkvormen.
 
+- **Kaders** (`kaders/`): de theorie onder de coachgesprekken, verdeeld in basis en verdieping, met de sterkte van het onderzoek.
+
 ## Komt nog
 
-- Kaders: zelfdeterminatietheorie, afstand nemen (Ethan Kross, *Chatter*), didactisch coachen
+- Leeslijst bij de kaders
 - Gesprekswerkvormen
 
 ## Licentie
