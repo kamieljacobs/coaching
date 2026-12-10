@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: rustig, praktisch, voor een coach die snel het juiste blad pakt
-   IDEA: een metalen ladekast met gekleurde laadjes en labelhouders
-   PICTURE: de kast zelf is de navigatie; open laadje toont A4-bladen als papier
-   COLOUR and TYPE: grafiet kast, elk laadje een eigen kleur; Lexend (leesbaarheid)
-   LAYOUT: kast links, open laadje rechts; onder 760px kast als rij laadjes */
+   IDEA: een zakelijke catalogus van werkbladen, per laadje een kleurcode
+   PICTURE: per werkblad drie kleine A4-voorbeelden naast titel en doel
+   COLOUR and TYPE: neutraal, alleen kleurblokjes per laadje; Lexend (leesbaarheid)
+   LAYOUT: lijst laadjes links, werkbladen als rijen rechts; onder 760px laadjes als rij */
 :root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--kast:light-dark(#2c3138,#0c0e11);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,51 +28,56 @@ button{font:inherit;color:inherit}
 .top h1{font-size:clamp(32px,4vw,46px);font-weight:700;letter-spacing:-.01em}
 .top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:6px;padding:6px 0}.home:hover{color:var(--ink)}
-.acties{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
-.acties a,.acties button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
-.acties .hoofd{background:var(--ac);border-color:var(--ac);color:#fff}
+.acties{display:flex;flex-wrap:wrap;gap:8px}
+.acties a,.acties button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.acties .hoofd{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .acties a:focus-visible,.acties button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:16px max(4vw,16px) 56px;max-width:1360px;margin:0 auto;align-items:start}
-.kast{background:var(--kast);border-radius:10px;padding:12px 12px 22px;position:sticky;top:12px;box-shadow:0 14px 0 -6px rgba(0,0,0,.25),0 2px 0 rgba(255,255,255,.06) inset}
-.kast::after{content:"";display:block;height:10px;margin:14px 18px -22px;background:rgba(0,0,0,.35);border-radius:0 0 6px 6px}
-.lade{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;margin:0 0 8px;padding:10px 12px;background:var(--c);cursor:pointer;text-align:left;position:relative;transition:transform .25s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);min-height:62px}
-.lade:last-child{margin-bottom:0}
-.lade:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lade .lab{background:#fff;color:#1d2025;border-radius:3px;padding:5px 9px;font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
-.lade .lab b{display:block;font-weight:600}
-.lade .lab small{color:#5d636c;font-size:12px}
-.lade .grip{width:46px;height:14px;border-radius:8px;background:linear-gradient(#e9ebee,#9aa1aa);box-shadow:0 3px 0 rgba(0,0,0,.3)}
-.lade[aria-pressed=true]{transform:translateX(14px)}
-.lade[aria-pressed=true]::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:14px;background:rgba(0,0,0,.35);border-radius:4px 0 0 4px}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.kast{position:static;display:flex;gap:8px;overflow-x:auto;padding:10px;scroll-snap-type:x mandatory}.kast::after{display:none}.lade{flex:0 0 190px;margin:0;scroll-snap-align:start}.lade[aria-pressed=true]{transform:translateY(-4px)}.lade[aria-pressed=true]::before{display:none}}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding:16px max(4vw,16px) 56px;max-width:1360px;margin:0 auto;align-items:start}
+.kast{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:16px}
+.kast .kh{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px 12px}
+.lade{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;width:100%;border:0;border-radius:8px;padding:10px 12px;background:none;cursor:pointer;text-align:left;font-size:15px;min-height:44px}
+.lade:hover{background:var(--card)}
+.lade:focus-visible{outline:3px solid var(--c);outline-offset:1px}
+.lade .sw{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.lade .nm{line-height:1.25}
+.lade .ct{font-size:13px;color:var(--mute)}
+.lade[aria-pressed=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--c),0 0 0 1px var(--line);font-weight:600}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.kast{position:static;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}.kast .kh{display:none}.lade{flex:0 0 auto;width:auto;grid-template-columns:12px auto}.lade .ct{display:none}}
 </style>
 <header class="top">
-  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Zeven laadjes met werkbladen om leerlingen te laten terugkijken op hun challenges, hun voortgang en zichzelf. Elk blad bestaat in drie niveaus.</p></div>
+  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Reflectiewerkbladen voor leerlingen, in zeven laadjes. Elk werkblad bestaat in drie niveaus: Start, Verdieping en Expert.</p></div>
 </header>
 <div class="wrap">
 <nav class="kast" id="kast" aria-label="Laadjes"></nav>
 <main id="main">
 <style>
-.kop{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
-.kop h2{font-size:32px;font-weight:700}
-.kop .sub{color:var(--mute);margin-top:6px;max-width:60ch}
-.niv{display:flex;gap:6px;flex-wrap:wrap}
-.niv button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
-.niv button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.niv button:focus-visible,.blad:focus-visible,.dlg button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}.dots i.on{background:currentColor}
-.coach{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:8px;padding:16px 20px;margin-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;font-size:15px}
+.kop{margin-bottom:16px}
+.kop h2{font-size:30px;font-weight:700}
+.kop .sub{color:var(--mute);margin:6px 0 0;max-width:64ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.niv{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.niv button{min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--line);background:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.niv button:last-child{border-right:0}
+.niv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.niv button:focus-visible,.blad:focus-visible,.dlg button:focus-visible,.coach summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.dots{display:inline-flex;gap:3px;flex:none}.dots i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}.dots i.on{background:currentColor}
+.coach{border-bottom:1px solid var(--line);font-size:15px}
+.coach summary{cursor:pointer;padding:12px 0;color:var(--mute);font-weight:600;min-height:44px;list-style-position:inside}
+.coach .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px;padding:0 0 16px}
 .coach h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:3px}
 .coach p{margin:0}
-.groep{margin-bottom:26px}
-.groep h3{font-size:19px;font-weight:600;margin-bottom:4px}
-.groep>p{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:70ch}
-.rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.groep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.groep h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.groep>div>p{margin:0;color:var(--mute);font-size:15px;max-width:52ch}
+.rij{display:flex;gap:12px}
+.rij .blad{width:92px}
+@media(max-width:640px){.groep{grid-template-columns:minmax(0,1fr)}.rij{gap:14px}.rij .blad{width:96px}.blad .cap{font-size:12px;gap:5px;white-space:nowrap}.niv{max-width:100%}.niv button{padding:0 10px;font-size:14px;gap:6px}.bar .acties{width:100%}}
 .blad{border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
 .thumb{aspect-ratio:210/297;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.15),0 8px 20px -10px rgba(0,0,0,.35);background:#fff}
 .thumb .sheet{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .thumb .lines{background:linear-gradient(to bottom,transparent calc(100% - 1.1mm),#c3c7cd calc(100% - 1.1mm)) 0 0/100% 8.2mm repeat-y}
-.blad .cap{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
+.blad .cap{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mute)}
+.thumb{transition:box-shadow .15s}.blad:hover .thumb{box-shadow:0 0 0 2px var(--ac)}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
 .dlg{position:fixed;inset:0;background:rgba(10,12,15,.78);display:none;z-index:9;padding:16px;overflow:auto}
 .dlg.open{display:block}
@@ -705,16 +710,18 @@ function printSheets(html){const pr=document.getElementById('printroot');pr.inne
 const kast=document.getElementById('kast'),box=document.getElementById('laadje');
 let cur=L[1].id,niv=0,list=[],idx=0;
 try{const s=localStorage.getItem('rk-niv');if(s!==null)niv=+s}catch(e){}
-kast.innerHTML=L.map((l,i)=>`<button class="lade" style="--c:${l.k}" data-id="${l.id}" aria-pressed="false"><span class="lab"><b>${esc(l.n)}</b><small>${esc(l.kort)}</small></span><span class="grip"></span></button>`).join('');
+kast.innerHTML='<p class="kh">Laadjes</p>'+L.map(l=>`<button class="lade" style="--c:${l.k}" data-id="${l.id}" aria-pressed="false"><span class="sw"></span><span class="nm">${esc(l.n)}</span><span class="ct">${T.filter(t=>t.lad===l.id).length}</span></button>`).join('');
 function show(){const l=lad(cur);document.documentElement.style.setProperty('--ac',l.k);
  kast.querySelectorAll('.lade').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
+ {const ab=kast.querySelector(`.lade[data-id="${cur}"]`);if(ab&&kast.scrollWidth>kast.clientWidth)ab.scrollIntoView({block:'nearest',inline:'center'})}
  const ts=T.filter(t=>t.lad===cur);list=[];
  const ns=niv?[niv]:[1,2,3];
- box.innerHTML=`<div class="kop"><div><h2>${esc(l.n)}</h2><p class="sub">${esc(l.sub)}</p></div><div class="niv" role="group" aria-label="Niveau">${[0,1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===niv}">${n?dots(n)+' '+NIV[n]:'Alle niveaus'}</button>`).join('')}</div></div>
- <div class="acties"><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van dit laadje</a><button id="printlade">Print ${niv?'niveau '+niv+' van ':''}dit laadje</button><a href="pdf/reflectiekast-compleet.pdf" download>Hele kast als PDF</a></div>
- <div class="coach"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div>
- ${ts.map(t=>`<div class="groep"><h3>${esc(t.titel)}</h3><p>${esc(t.doel)}</p><div class="rij">${ns.map(n=>{list.push([t,n]);return `<button class="blad" data-k="${list.length-1}" aria-label="${esc(t.titel)}, niveau ${n}"><div class="thumb">${sheet(t,n)}</div><div class="cap">${dots(n)} ${NIV[n]}</div></button>`}).join('')}</div></div>`).join('')}
- <p class="note">Tip: klik op een blad om het groot te bekijken en los te printen.</p>`;
+ box.innerHTML=`<div class="kop"><h2>${esc(l.n)}</h2><p class="sub">${esc(l.sub)}</p></div>
+ <div class="bar"><div class="niv" role="group" aria-label="Niveau">${[0,1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===niv}">${n?dots(n)+' '+NIV[n]:'Alle'}</button>`).join('')}</div>
+ <div class="acties"><button id="printlade">Print ${niv?'niveau '+niv:'laadje'}</button><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van dit laadje</a></div></div>
+ <details class="coach"><summary>Coachkaart: wanneer en hoe je dit laadje inzet</summary><div class="cg"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div></details>
+ ${ts.map(t=>`<div class="groep"><div><h3>${esc(t.titel)}</h3><p>${esc(t.doel)}</p></div><div class="rij">${ns.map(n=>{list.push([t,n]);return `<button class="blad" data-k="${list.length-1}" aria-label="${esc(t.titel)}, niveau ${n}"><div class="thumb">${sheet(t,n)}</div><div class="cap">${dots(n)} ${NIV[n]}</div></button>`}).join('')}</div></div>`).join('')}
+ <p class="note">Klik op een blad om het groot te bekijken en los te printen. De <a href="pdf/reflectiekast-compleet.pdf" download>hele kast als één PDF</a> kan ook.</p>`;
  fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{box.querySelectorAll('.sheet').forEach(fill)});}
 function fit(){document.querySelectorAll('.thumb').forEach(th=>{const s=th.querySelector('.sheet');if(s)s.style.transform=`scale(${th.clientWidth/s.offsetWidth})`})}
 const fitR=new ResizeObserver(()=>{fit();if(dlg.classList.contains('open'))fitD()});fitR.observe(box);

@@ -11,6 +11,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 ## Komt nog
 
 - Kaders: zelfdeterminatietheorie, afstand nemen (Ethan Kross, *Chatter*), didactisch coachen
+- Taalbewust lesgeven
 - Gesprekswerkvormen
 
 ## Licentie
