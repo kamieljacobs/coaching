@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesprekswerkvormen · Coachen</title>
+<meta name="description" content="Vragen, openingen en werkvormen voor individuele coachgesprekken en voor momenten met de hele coachgroep.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: een collega die laat zien wat hij doet, praktisch en eerlijk over wat werkt
+   IDEA: een gesprek heeft een boog: openen, verkennen, richting kiezen, afsluiten
+   LAYOUT: titel + gespreksboog, vragenbank per fase, werkvormen (een-op-een / groep) met filters, uitgangspunten, printkaart */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);
+--f1:#f2a516;--f2:#17a398;--f3:#2f6db5;--f4:#8c5fb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:48ch;margin:14px 0 0}
+.boog svg{width:100%;height:auto;display:block}
+.boog figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.sec{padding-block:40px 8px}
+.sec>h2{font-size:26px;font-weight:700;margin-bottom:6px}
+.sec>.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.tabs button i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--ink));display:inline-block}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* vragenbank */
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fase{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 16px}
+.fase h3{font-size:17px;margin-bottom:2px}
+.fase .doel{font-size:13px;color:var(--mute);margin:0 0 8px}
+.fase ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fase li{font-size:15px;line-height:1.4;padding-left:14px;position:relative}
+.fase li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.fase li small{display:block;color:var(--mute);font-size:12.5px}
+@media(max-width:980px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fases{grid-template-columns:minmax(0,1fr)}}
+.trek{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.getrokken{font-size:18px;font-weight:600;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--ink));border-radius:10px;padding:10px 14px;flex:1 1 320px;min-height:48px}
+.getrokken:empty{display:none}
+
+/* werkvormen */
+.wv{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}
+.vorm{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vorm summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.vorm summary::-webkit-details-marker{display:none}
+.vorm .kop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vorm h3{font-size:18px}
+.vorm .kop span{font-size:13px;color:var(--mute);white-space:nowrap}
+.vorm .kort{margin:0;color:var(--mute);font-size:15px}
+.labels{display:flex;flex-wrap:wrap;gap:5px}
+.lab{font-size:12px;background:var(--soft);border-radius:6px;padding:1px 8px;display:inline-flex;align-items:center;gap:5px}
+.lab i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.vorm .meer{font-size:13px;font-weight:600;margin-top:2px}
+.vorm[open] .meer{font-size:0}.vorm[open] .meer::after{content:'Inklappen';font-size:13px}
+.vorm .body{padding:0 16px 16px;border-top:1px solid var(--line);font-size:15px}
+.vorm .body h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:14px 0 4px}
+.vorm .body ol{margin:0;padding-left:20px}
+.vorm .body ol li{margin-bottom:4px}
+.vorm .body p{margin:0}
+.vorm .body .zin{background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-style:italic}
+
+.principes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pr h3{font-size:16px;margin-bottom:4px}
+.pr p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.principes{grid-template-columns:minmax(0,1fr)}}
+.bronnen{font-size:14px;color:var(--mute);max-width:80ch}
+.bronnen li{margin-bottom:4px}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+
+/* printkaart */
+#kaart{display:none}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:9.5pt}
+  body>*:not(#kaart){display:none!important}
+  #kaart{display:block!important}
+  #kaart h1{font-size:18pt;margin-bottom:1mm}
+  #kaart .sub{color:#555;margin:0 0 4mm;font-size:9pt}
+  #kaart .kol{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+  #kaart .blok{border:.3mm solid #ccc;border-top:1.6mm solid var(--c);border-radius:2mm;padding:3mm 4mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #kaart .blok h2{font-size:11pt;margin:0 0 1mm}
+  #kaart .blok p{margin:0 0 1.5mm;color:#555;font-size:8.5pt}
+  #kaart ul{margin:0;padding-left:4mm}
+  #kaart li{margin-bottom:.8mm}
+  #kaart .onder{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+  #kaart .voetje{margin-top:4mm;font-size:7.5pt;color:#888}
+}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Gesprekswerkvormen</h1>
+    <p>Vragen, openingen en werkvormen die ik gebruik in coachgesprekken, een-op-een en met de hele coachgroep. Geen script, wel een gereedschapskist: kies wat past bij deze leerling op dit moment.</p>
+    <p style="font-size:15px"><a href="gesprekskaart.pdf" download style="color:var(--ink);font-weight:600">↓ Gesprekskaart om te printen (A4, pdf)</a></p>
+  </div>
+  <figure class="boog" style="margin:0">
+    <svg viewBox="0 0 520 220" role="img" aria-label="De boog van een gesprek: openen, verkennen, richting kiezen, afsluiten">
+      <path d="M30 180 C110 30 410 30 490 180" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M30 180 C110 30 410 30 490 180" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g font-family="Lexend,sans-serif" text-anchor="middle">
+        <circle cx="62" cy="128" r="16" fill="var(--f1)"/><text x="62" y="134" font-size="15" font-weight="700" fill="#fff">1</text><text x="62" y="175" font-size="14" fill="var(--ink)">Openen</text>
+        <circle cx="190" cy="66" r="16" fill="var(--f2)"/><text x="190" y="72" font-size="15" font-weight="700" fill="#fff">2</text><text x="190" y="40" font-size="14" fill="var(--ink)">Verkennen</text>
+        <circle cx="330" cy="66" r="16" fill="var(--f3)"/><text x="330" y="72" font-size="15" font-weight="700" fill="#fff">3</text><text x="330" y="40" font-size="14" fill="var(--ink)">Richting kiezen</text>
+        <circle cx="458" cy="128" r="16" fill="var(--f4)"/><text x="458" y="134" font-size="15" font-weight="700" fill="#fff">4</text><text x="458" y="175" font-size="14" fill="var(--ink)">Afsluiten</text>
+        <text x="260" y="140" font-size="13" fill="var(--mute)">de leerling praat het meest</text>
+        <text x="260" y="208" font-size="12" fill="var(--mute)">10 tot 15 minuten is vaak genoeg</text>
+      </g>
+    </svg>
+    <figcaption>De boog van een gesprek. Niet elk gesprek gaat alle stappen door, maar het helpt om te weten waar je bent.</figcaption>
+  </figure>
+</header>
+
+<section class="w sec" id="vragen">
+  <h2>Vragenbank</h2>
+  <p class="lead">Per fase een handvol vragen die openen in plaats van sluiten. Stel er één tegelijk, en laat daarna de stilte even staan: het antwoord komt vaak pas na een paar seconden.</p>
+  <div class="tabs" id="vFilter"></div>
+  <div class="fases" id="fases"></div>
+  <div class="trek"><button class="btn hoofd" id="trek">Trek een vraag</button><div class="getrokken" id="getrokken" aria-live="polite"></div></div>
+</section>
+
+<section class="w sec" id="werkvormen">
+  <h2>Werkvormen</h2>
+  <p class="lead">Klik op een werkvorm voor de stappen, een zin om mee te beginnen en waarom het werkt.</p>
+  <div class="tabs" id="wFilter"></div>
+  <div class="wv" id="wv"></div>
+</section>
+
+<section class="w sec" id="principes">
+  <h2>Uitgangspunten</h2>
+  <p class="lead">Wat ik probeer vast te houden, welke werkvorm ik ook kies. Meer theorie staat bij <a href="../kaders/">Kaders</a>.</p>
+  <div class="principes">
+    <div class="pr"><h3>Keuze geven</h3><p>Laat de leerling waar het kan kiezen: waarover we praten, welke werkvorm, welk blad. Dat versterkt het gevoel achter je eigen keuzes te staan.</p></div>
+    <div class="pr"><h3>Eerst luisteren</h3><p>Vat samen in de woorden van de leerling voordat je iets toevoegt. Een goede samenvatting is vaak behulpzamer dan een goed advies.</p></div>
+    <div class="pr"><h3>Kijken naar wat al werkt</h3><p>Zoek de momenten waarop het wel lukte. Daar zit de bouwsteen voor de volgende stap, en het geeft vertrouwen.</p></div>
+    <div class="pr"><h3>Klein en concreet</h3><p>Eén stap voor de komende week is beter dan een groot plan. Liefst met een moment erbij: als … dan doe ik ….</p></div>
+    <div class="pr"><h3>Veilig in de groep</h3><p>In de coachgroep geldt altijd: je mag passen. Persoonlijke dingen horen in het een-op-een gesprek, niet in de kring.</p></div>
+    <div class="pr"><h3>Niet malen, wel afstand</h3><p>Blijft een leerling rondjes draaien om een probleem? Help dan een stap terug te zetten: hoe zou je dit over een jaar zien, wat zou je een vriend zeggen?</p></div>
+  </div>
+</section>
+
+<section class="w sec">
+  <h2 style="font-size:20px">Waar dit op steunt</h2>
+  <ul class="bronnen">
+    <li>Zelfdeterminatietheorie (Ryan &amp; Deci): autonomie, competentie en verbondenheid als basisbehoeften. Zie <a href="../kaders/">Kaders</a>.</li>
+    <li>Motiverende gespreksvoering (Miller &amp; Rollnick): open vragen, bevestigen, reflecteren, samenvatten. In schoolstudies klein maar positief effect.</li>
+    <li>Oplossingsgericht werken (De Shazer, Insoo Kim Berg): schaalvragen, uitzonderingen, de wondervraag. In schoolonderzoek veelbelovend, met wisselende kwaliteit van de studies.</li>
+    <li>Didactisch coachen (Voerman, Faber): vragen die de leerling zelf laten denken, en feedback die vooruit kijkt.</li>
+    <li>Afstand nemen van je eigen gedachten (onderzoekslijn van Ayduk en Kross) en het verschil tussen malen en reflecteren.</li>
+    <li>Als-dan-plannen en WOOP (Gollwitzer, Oettingen): een doel met een concreet moment erbij wordt vaker uitgevoerd.</li>
+    <li>Voortgang bijhouden helpt meer als je het opschrijft of deelt (Harkin e.a., 2016).</li>
+  </ul>
+</section>
+
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0. Werkvormen gaan over hoe je praat, nooit over het vastleggen van wat een leerling vertelt.</footer>
+
+<div id="kaart"></div>
+
+<script>
+const FASEN=[
+ {id:'open',naam:'Openen',c:'var(--f1)',doel:'Contact maken, ruimte geven',vragen:[
+  ['Hoe zit je erbij vandaag, op een schaal van 1 tot 10?','Daarna: wat maakt dat het geen cijfer lager is?'],
+  ['Wat wil jij dat we vandaag in elk geval bespreken?',''],
+  ['Wat is er sinds de vorige keer gebeurd dat goed ging, hoe klein ook?',''],
+  ['Waar zit je hoofd nu het meest mee?',''],
+  ['Waar heb je deze week energie van gekregen? En waar kostte het energie?','']]},
+ {id:'verken',naam:'Verkennen',c:'var(--f2)',doel:'Begrijpen hoe het zit, voor de leerling zelf',vragen:[
+  ['Vertel eens: hoe ging dat precies?','Concreet maken: wanneer, waar, wie erbij.'],
+  ['Wanneer lukte het wél? Wat deed je toen anders?','Uitzonderingen zoeken.'],
+  ['Wat maakt dit belangrijk voor jou?',''],
+  ['Wat zou iemand die jou goed kent hierover zeggen?',''],
+  ['Als je dit over een jaar terugkijkt, hoe ziet het er dan uit?','Afstand nemen.'],
+  ['Wat weet je al wel? En wat nog niet?','']]},
+ {id:'richting',naam:'Richting kiezen',c:'var(--f3)',doel:'Van inzicht naar een volgende stap',vragen:[
+  ['Wat zou één stapje hoger op de schaal zijn?',''],
+  ['Wat wil je proberen, en wanneer precies?','Als … dan doe ik ….'],
+  ['Wat kan je tegenhouden? Wat doe je dan?','Het obstakel van WOOP.'],
+  ['Wie of wat kan je daarbij helpen?',''],
+  ['Wat heb je van mij nodig?','']]},
+ {id:'af',naam:'Afsluiten',c:'var(--f4)',doel:'Samenvatten, vastleggen, bedanken',vragen:[
+  ['Wat neem je mee uit dit gesprek, in één zin?','Laat de leerling samenvatten, niet jijzelf.'],
+  ['Wat is je stap, en hoe merken we volgende keer of het gelukt is?',''],
+  ['Waar heb je in dit gesprek het meest aan gehad? Wat kan ik anders doen?','Feedback op je coaching.'],
+  ['Wanneer zien we elkaar weer, en wat bespreken we dan als eerste?','']]}
+];
+const VORMEN=[
+ {n:'Schaalvraag',v:'een',t:'5–10 min',f:'verken',k:'Een cijfer als anker, daarna praten over wat het cijfer betekent.',
+  s:['Vraag: waar sta je nu, van 1 tot 10? (voortgang, motivatie, hoe het gaat).','Vraag: wat maakt dat het een 5 is en geen 3?','Vraag: wat zou een 6 zijn? Hoe merk je dat?','Spreek één ding af dat naar die 6 helpt.'],
+  z:'Stel dat 1 is "het loopt helemaal vast" en 10 is "het gaat precies zoals ik wil". Waar sta je nu?',
+  w:'Komt uit het oplossingsgericht werken. Het cijfer maakt iets vaags bespreekbaar, en de vraag "waarom niet lager" laat de leerling zelf benoemen wat al werkt.'},
+ {n:'Uitzondering zoeken',v:'een',t:'5 min',f:'verken',k:'Zoek samen het moment waarop het probleem er níét was.',
+  s:['Laat de leerling het probleem kort vertellen.','Vraag: wanneer was het de laatste keer minder erg of juist goed?','Maak dat moment heel concreet: wat deed je, wie was er, hoe laat was het?','Vraag: wat daarvan kun je deze week opnieuw doen?'],
+  z:'Je zegt dat je nooit aan plannen toekomt. Was er een week waarin het wél een beetje lukte?',
+  w:'Een leerling die alleen over het probleem praat, raakt vaak verder ontmoedigd. Uitzonderingen laten zien dat er al iets werkt, en dat geeft een begin.'},
+ {n:'Wat zou je tegen een vriend zeggen?',v:'een',t:'5 min',f:'verken',k:'Afstand nemen van je eigen gedachten door ernaar te kijken als buitenstaander.',
+  s:['Merk op dat de leerling vastzit of rondjes draait.','Vraag: stel dat een vriend dit precies zo tegen jou vertelde. Wat zou je zeggen?','Laat het antwoord even landen. Vraag: geldt dat ook voor jou?','Variant: vertel het eens over jezelf in de derde persoon ("Sam merkt dat…").'],
+  z:'Als je beste vriend dit had, wat zou je dan tegen hem of haar zeggen?',
+  w:'Onderzoek naar afstand nemen (self-distancing) laat zien dat mensen milder en helderder denken over hun eigen probleem als ze het van een afstandje bekijken. Het helpt vooral tegen malen.'},
+ {n:'Als … dan …',v:'een',t:'5 min',f:'richting',k:'Een voornemen koppelen aan een concreet moment.',
+  s:['Laat de leerling één stap kiezen.','Vraag: wanneer precies? Wat gebeurt er vlak daarvoor?','Maak samen de zin af: "Als … dan doe ik …".','Laat de leerling de zin zelf opschrijven, in de agenda of in LEO.'],
+  z:'Als ik dinsdag na de pauze in het lokaal kom, dan open ik eerst mijn planner.',
+  w:'Als-dan-plannen (implementatie-intenties) maken het merkbaar vaker dat iemand een voornemen ook echt uitvoert, omdat het moment zelf de herinnering wordt.'},
+ {n:'WOOP in vier vakjes',v:'een',t:'10 min',f:'richting',k:'Wens, beste uitkomst, obstakel, plan. Dromen en realistisch blijven in één.',
+  s:['Wens: wat wil je bereiken, de komende weken?','Uitkomst: wat is het mooiste dat het oplevert? Laat het even voorstellen.','Obstakel: wat in jezélf staat in de weg? (niet: de docent, de wifi)','Plan: als dat obstakel komt, dan doe ik …. Er is een werkblad voor in de Reflectiekast.'],
+  z:'Wat is het mooiste dat het je oplevert als dit lukt? En wat in jezelf kan je dan tegenhouden?',
+  w:'Alleen positief fantaseren kan motivatie juist verlagen. Door het obstakel erbij te nemen, wordt een doel haalbaarder. Het werkt het best als je het samen doet en bespreekt.'},
+ {n:'Teruggeven in eigen woorden',v:'een',t:'doorlopend',f:'verken',k:'Samenvatten en reflecteren in plaats van vragen stellen of adviseren.',
+  s:['Luister zonder meteen te reageren.','Geef terug wat je hoort, met de woorden van de leerling: "Dus je …".','Voeg soms toe wat eronder lijkt te zitten: "en dat maakt je onzeker".','Wacht. De leerling verbetert of vult zelf aan.'],
+  z:'Als ik het goed hoor, wil je het wel, maar weet je niet waar je moet beginnen.',
+  w:'De kern van motiverende gespreksvoering. Een leerling die zich gehoord voelt, praat verder en komt vaker zelf met redenen om iets te veranderen.'},
+ {n:'Kaartje kiezen',v:'een',t:'5–10 min',f:'open',k:'Laat de leerling een werkblad of kaartje uit de Reflectiekast kiezen als opening.',
+  s:['Leg drie of vier kaartjes of bladen neer, bijvoorbeeld uit het laadje Snelle kaartjes.','Laat de leerling er één kiezen en invullen of hardop beantwoorden.','Vraag: waarom koos je deze?','Ga verder op wat er opvalt.'],
+  z:'Kies er maar één uit. Welke spreekt je vandaag het meest aan?',
+  w:'Keuze vergroot autonomie, en een blad geeft houvast voor leerlingen die niet zo makkelijk beginnen met praten. Zie de Reflectiekast.'},
+ {n:'Wandelgesprek',v:'een',t:'10–15 min',f:'open',k:'Naast elkaar lopen in plaats van tegenover elkaar zitten.',
+  s:['Spreek een korte route af, binnen of buiten de school.','Begin met iets lichts; het zware komt vaak vanzelf.','Gebruik dezelfde vragen als anders, maar laat meer stilte toe.','Sluit binnen af met de afspraak, eventueel even opgeschreven.'],
+  z:'Zullen we vandaag even een rondje lopen?',
+  w:'Naast elkaar lopen voelt voor veel jongeren minder als een verhoor: er is geen oogcontact dat je moet volhouden. Dit is vooral ervaring uit de praktijk, niet zozeer hard onderzoek.'},
+ {n:'Feedback op mijn coaching',v:'een',t:'2 min',f:'af',k:'Vraag aan het eind wat de leerling aan het gesprek had.',
+  s:['Neem de laatste twee minuten.','Vraag: waar had je het meest aan? Wat mag anders?','Bedank, ook als het kritisch is.','Doe er de volgende keer iets mee, en zeg dat.'],
+  z:'Wat had je vandaag het meest aan dit gesprek? En wat zou ik anders kunnen doen?',
+  w:'Het maakt de relatie gelijkwaardiger en je leert snel wat werkt voor deze leerling. Een goede relatie tussen leraar en leerling hangt samen met betrokkenheid en leren.'},
+
+ {n:'Weerbericht',v:'groep',t:'5 min',f:'open',k:'Iedereen geeft zijn weer van de dag: zon, wolken, regen, storm.',
+  s:['Teken vier weersymbolen op het bord.','Iedereen noemt of wijst zijn weer. Uitleg mag, hoeft niet.','Zeg zelf ook je weer.','Onthoud wie storm of regen gaf; vraag later een-op-een hoe het gaat.'],
+  z:'Wat voor weer is het vandaag in je hoofd?',
+  w:'Een korte, veilige check-in laat iedereen even aan het woord, zonder dat iemand iets hoeft uit te leggen. Het geeft jou een signaal wie aandacht nodig heeft.'},
+ {n:'Opstelling op een lijn',v:'groep',t:'10 min',f:'verken',k:'Leerlingen gaan op een denkbeeldige lijn staan bij een stelling of schaal.',
+  s:['Maak een lijn door het lokaal: helemaal eens tot helemaal oneens, of 1 tot 10.','Lees een stelling voor, bijvoorbeeld "Ik weet wat mijn volgende challenge wordt".','Iedereen kiest een plek. Vraag een paar mensen waarom ze daar staan.','Variant: laat buren elkaar één vraag stellen.'],
+  z:'Ga staan waar je vindt dat je hoort. Er is geen goed of fout.',
+  w:'Bewegen en kiezen zonder iets te hoeven zeggen verlaagt de drempel. Iedereen ziet dat anderen er ook verschillend in staan.'},
+ {n:'Maatjescoaching',v:'groep',t:'10–15 min',f:'richting',k:'Leerlingen stellen elkaar in tweetallen drie vaste vragen.',
+  s:['Deel een kaartje uit met drie vragen, bijvoorbeeld: wat ging goed, waar loop je vast, wat is je volgende stap?','Tweetallen: de een vraagt, de ander antwoordt, vijf minuten. Dan wisselen.','De vrager vat aan het eind samen in één zin.','Optioneel: iedereen schrijft zijn eigen stap op.'],
+  z:'Jij bent nu even de coach. Je mag alleen vragen stellen, geen advies geven.',
+  w:'Leerlingen oefenen zelf met coachende vragen, en leren dat ze elkaar kunnen helpen. Het vergroot verbondenheid in de groep.'},
+ {n:'Doel van de week',v:'groep',t:'5 + 5 min',f:'richting',k:'Iedereen zegt op maandag één doel hardop, en kijkt er op vrijdag op terug.',
+  s:['Maandag: iedereen noemt één klein doel voor deze week. Schrijf ze op een flap of in Teams.','Vrijdag: rondje. Gelukt, half, niet? Wat heb je geleerd?','Geen oordeel: ook "niet gelukt, want…" is waardevol.','Laat leerlingen elkaar complimenteren voor een poging.'],
+  z:'Wat is één ding dat je deze week wilt afmaken?',
+  w:'Doelen bijhouden werkt beter als je het opschrijft of deelt. Een vast ritme maakt het ook voor de groep zichtbaar.'},
+ {n:'Gezien-briefjes',v:'groep',t:'10 min',f:'af',k:'Iedereen schrijft een compliment aan iemand anders in de groep.',
+  s:['Elke leerling trekt een naam.','Schrijf op een briefje iets wat je diegene goed zag doen, zo concreet mogelijk.','Lever in bij de coach; die checkt en deelt uit.','Herhaal elke paar weken, met andere namen.'],
+  z:'Schrijf op wat je deze persoon zag doen, niet hoe hij of zij is.',
+  w:'Concrete, gedragsgerichte complimenten werken beter dan algemene. En iedereen krijgt er één, ook de stille leerlingen.'},
+ {n:'Intervisie voor leerlingen',v:'groep',t:'20 min',f:'verken',k:'Eén leerling brengt een vraag in, de groep stelt eerst alleen vragen en geeft dan tips.',
+  s:['Een vrijwilliger vertelt een vraag of probleem rond een challenge (2 min).','De groep stelt alleen vragen om het te begrijpen, nog geen tips (5 min).','Dan geeft iedereen één tip; de inbrenger luistert en zegt niets (5 min).','De inbrenger kiest welke tip hij gaat proberen.'],
+  z:'Eerst alleen vragen. Tips komen straks.',
+  w:'Leerlingen leren dat je eerst moet begrijpen voordat je helpt. De inbrenger houdt zelf de regie over wat hij met de tips doet.'},
+ {n:'Stil schrijven, dan delen',v:'groep',t:'10 min',f:'verken',k:'Eerst twee minuten voor jezelf schrijven, dan in tweetallen, dan pas in de groep.',
+  s:['Stel één vraag, bijvoorbeeld "Waar ben je deze periode trots op?"','Twee minuten stil schrijven, voor jezelf.','Deel in tweetallen.','Wie wil, deelt in de groep. Passen mag.'],
+  z:'Schrijf eerst voor jezelf. Je hoeft het straks niet voor te lezen.',
+  w:'Schrijven helpt om je gedachten te ordenen, en leerlingen die niet meteen iets zeggen, krijgen ook de kans om na te denken voor ze praten.'},
+ {n:'Wat neem je mee?',v:'groep',t:'5 min',f:'af',k:'Een korte afsluiter: iedereen noemt één ding dat hij meeneemt.',
+  s:['Rondje of popcorn: wie wil, zegt het.','Eén zin, één ding.','Sluit zelf af met wat jíj meeneemt van de groep.'],
+  z:'Wat neem je mee uit vandaag, in één zin?',
+  w:'Samenvatten helpt onthouden, en het geeft een duidelijk einde aan het groepsmoment.'}
+];
+const FM=Object.fromEntries(FASEN.map(f=>[f.id,f]));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let vF=null,wV='alle',wF=null;
+
+function vragen(){
+  document.getElementById('vFilter').innerHTML='<button data-v="" aria-pressed="'+(vF===null)+'">Alle fasen</button>'+FASEN.map(f=>`<button data-v="${f.id}" aria-pressed="${vF===f.id}" style="--c:${f.c}"><i></i>${f.naam}</button>`).join('');
+  document.getElementById('fases').innerHTML=FASEN.filter(f=>!vF||vF===f.id).map((f,i)=>`<div class="fase" style="--c:${f.c}"><h3>${FASEN.indexOf(f)+1}. ${f.naam}</h3><p class="doel">${f.doel}</p><ul>${f.vragen.map(([q,n])=>`<li>${esc(q)}${n?`<small>${esc(n)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+}
+function vormen(){
+  document.getElementById('wFilter').innerHTML=
+    [['alle','Alles'],['een','Een-op-een'],['groep','Coachgroep']].map(([v,t])=>`<button data-w="${v}" aria-pressed="${wV===v}">${t}</button>`).join('')+
+    '<span style="width:10px"></span>'+FASEN.map(f=>`<button data-wf="${f.id}" aria-pressed="${wF===f.id}" style="--c:${f.c}"><i></i>${f.naam}</button>`).join('');
+  const lijst=VORMEN.filter(x=>(wV==='alle'||x.v===wV)&&(!wF||x.f===wF));
+  document.getElementById('wv').innerHTML=lijst.map(x=>{const f=FM[x.f];
+    return `<details class="vorm"><summary><div class="kop"><h3>${esc(x.n)}</h3><span>${x.t}</span></div><p class="kort">${esc(x.k)}</p>
+      <div class="labels"><span class="lab">${x.v==='een'?'Een-op-een':'Coachgroep'}</span><span class="lab" style="--c:${f.c}"><i></i>${f.naam}</span></div><span class="meer">Hoe doe je het</span></summary>
+      <div class="body"><h4>Stappen</h4><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h4>Om mee te beginnen</h4><p class="zin">${esc(x.z)}</p><h4>Waarom het werkt</h4><p>${esc(x.w)}</p></div></details>`}).join('')||'<p style="color:var(--mute)">Geen werkvorm voor deze combinatie.</p>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v!==undefined){vF=b.dataset.v||null;vragen();return}
+  if(b.dataset.w){wV=b.dataset.w;vormen();return}
+  if(b.dataset.wf){wF=wF===b.dataset.wf?null:b.dataset.wf;vormen();return}
+  if(b.id==='trek'){const pool=FASEN.filter(f=>!vF||vF===f.id).flatMap(f=>f.vragen.map(q=>[q[0],f]));const [q,f]=pool[Math.floor(Math.random()*pool.length)];
+    const el=document.getElementById('getrokken');el.style.setProperty('--c',f.c);el.textContent=q;return}
+});
+/* printbare gesprekskaart */
+document.getElementById('kaart').innerHTML=`<h1>Gesprekskaart</h1><p class="sub">Openen, verkennen, richting kiezen, afsluiten. Eén vraag tegelijk, en laat de stilte even staan.</p>
+  <div class="kol">${FASEN.map((f,i)=>`<div class="blok" style="--c:${f.c}"><h2>${i+1}. ${f.naam}</h2><p>${f.doel}</p><ul>${f.vragen.map(q=>`<li>${esc(q[0])}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="onder"><div class="blok" style="--c:#1d2025"><h2>Werkvormen een-op-een</h2><p style="color:#1d2025;font-size:9pt">${VORMEN.filter(x=>x.v==='een').map(x=>esc(x.n)).join(' · ')}</p></div>
+  <div class="blok" style="--c:#1d2025"><h2>Werkvormen coachgroep</h2><p style="color:#1d2025;font-size:9pt">${VORMEN.filter(x=>x.v==='groep').map(x=>esc(x.n)).join(' · ')}</p></div></div>
+  <p class="voetje">kamieljacobs.github.io/coaching/gesprekken · CC BY-NC-SA 4.0</p>`;
+if(new URLSearchParams(location.search).has('print'))document.fonts.ready.then(()=>document.body.dataset.ready='1');
+vragen();vormen();
+</script>
+</body>
+</html>

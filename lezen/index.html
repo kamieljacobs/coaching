@@ -343,7 +343,7 @@ function artikel(t,print){
     <div class="einde"><div class="vraag"><b>Om over na te denken</b>${esc(t.nadenker)}</div>
     ${print?'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
       `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>
-       <p class="tip">${tipHTML(t)}</p>`}</div>`;
+       <p class="tip">${tipHTML(t)}</p><p class="tip" style="font-size:14px">Voor je coach: <a href="pdf/stempels-${t.id}.pdf" download>stempelvel van deze tekst</a> · <a href="stempels.html">alle stempels en de spaarkaart</a></p>`}</div>`;
 }
 function tipHTML(t){
   const m=t.tip.match(/"([^"]+)"/), doel=m&&T.find(x=>x.titel===m[1]);

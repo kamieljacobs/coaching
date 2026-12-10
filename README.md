@@ -14,10 +14,13 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Leeshalfuur** (`lezen/`): korte, rijke teksten voor het leeshalfuur, in acht laadjes en drie niveaus, met een leeskaart (leeslijst, stempels, uitdagingen; alles alleen in de browser). Nieuwe teksten gaan in `lezen/teksten.js`; het leesboekje staat in `lezen/pdf/`.
 
+- **Gesprekswerkvormen** (`gesprekken/`): vragenbank per fase van het gesprek, werkvormen voor een-op-een en voor de coachgroep, uitgangspunten en een printbare gesprekskaart.
+
+- **Leesstempels** (`lezen/stempels.html`): per tekst een A4 met 12 stempels op ware grootte, een vel met alle stempels en een spaarkaart.
+
 ## Komt nog
 
 - Leeslijst bij de kaders
-- Gesprekswerkvormen
 
 ## Licentie
 
