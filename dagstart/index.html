@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagstart · Coachen</title>
+<meta name="description" content="Zes manieren om je schooldag te beginnen: plannen, tot rust komen, contact maken, bewegen, opladen of meteen beginnen. Met een kaart om te printen.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rechtstreeks tegen de leerling, rustig en zonder moeten
+   IDEA: er is geen goede manier om te beginnen, wel een die vandaag bij jou past
+   LAYOUT: titel, snelle check (energie x hoofd), zes starts als kaarten, kaart om te printen, voor coaches */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding-block:28px 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:52ch;margin:12px 0 0}
+.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.check{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.check h2{font-size:20px;grid-column:1/-1}
+.vraag b{display:block;font-size:15px;margin-bottom:6px}
+.keuzes{display:flex;flex-wrap:wrap;gap:6px}
+.keuzes button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:14px}
+.keuzes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.advies{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;min-height:84px}
+.advies b{display:block;font-size:17px;margin-bottom:2px}
+.advies a{font-weight:600}
+@media(max-width:860px){.check{grid-template-columns:minmax(0,1fr)}}
+
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:980px){.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.starts{grid-template-columns:minmax(0,1fr)}}
+.start{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px 16px 16px;scroll-margin-top:16px}
+.start.uit{outline:3px solid var(--c);outline-offset:2px}
+.start .kop{display:flex;gap:10px;align-items:center}
+.start .ico{width:38px;height:38px;border-radius:10px;background:var(--c);display:grid;place-items:center;flex:none}
+.start .ico svg{width:24px;height:24px}
+.start h3{font-size:19px}
+.start .voor{margin:8px 0 6px;font-size:14px;color:var(--mute)}
+.start ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.start li{font-size:15px;line-height:1.4;padding-left:16px;position:relative}
+.start li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--c)}
+.start li span{color:var(--mute);font-size:13px;margin-left:4px;white-space:nowrap}
+.start .zin{margin-top:10px;font-size:14.5px;font-style:italic;background:var(--soft);border-radius:8px;padding:7px 10px}
+
+.sec h2{font-size:24px;margin:40px 0 8px}
+.print{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-size:15px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.coach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coach div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.coach h3{font-size:16px;margin-bottom:4px}
+.coach p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.coach{grid-template-columns:minmax(0,1fr)}}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+
+#kaart{display:none}
+@page{size:A4;margin:11mm 13mm 8mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:9.6pt}
+  body>*:not(#kaart){display:none!important}
+  #kaart{display:block!important}
+  #kaart h1{font-size:20pt;margin:0}
+  #kaart .sub{color:#555;margin:1mm 0 4mm;font-size:10pt}
+  #kaart .raster{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #kaart .blok{border:.3mm solid #ccc;border-left:2mm solid var(--c);border-radius:2mm;padding:3mm 4.5mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #kaart .blok h2{font-size:13pt;margin:0 0 1mm}
+  #kaart .blok p{margin:0 0 1.5mm;color:#555;font-size:9pt}
+  #kaart .blok ul{margin:0;padding-left:4mm}
+  #kaart .blok li{margin-bottom:.9mm}
+  #kaart .blok .z{font-style:italic;margin-top:1.5mm;font-size:9pt}
+  #kaart .wijzer{margin-top:4mm;border:.3mm solid #ccc;border-radius:2mm;padding:4mm 5mm;break-inside:avoid}
+  #kaart .wijzer h2{font-size:13pt;margin:0 0 2mm}
+  #kaart .wijzer .vk{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2mm 5mm;font-size:10pt}
+  #kaart .wijzer .vk div{background:#f4f4f1;border-radius:1.5mm;padding:2mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #kaart .voetje{margin:2mm 0 0;font-size:7.5pt;color:#888}
+}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Dagstart</h1>
+    <p>Hoe begin jij je dag het liefst? De een wil eerst een plan, de ander eerst even landen of bijpraten. Er is geen goede manier, wel een die vandaag bij jou past. Kies er een, en neem er vijf minuten voor.</p>
+    <p style="font-size:15px"><a href="dagstartkaart.pdf" download style="color:var(--ink);font-weight:600">↓ Dagstartkaart om te printen (A4, pdf)</a></p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 440 240">
+      <rect x="0" y="0" width="440" height="240" rx="18" style="fill:light-dark(#fdf3dc,#2a2416)"/>
+      <circle cx="350" cy="78" r="34" fill="#f2b134"/>
+      <g stroke="#f2b134" stroke-width="6" stroke-linecap="round">
+        <path d="M350 26v-14M350 144v-14M298 78h-14M416 78h-14M313 41l-10-10M397 125l-10-10M387 41l10-10M303 125l10-10"/>
+      </g>
+      <path d="M0 190 Q110 160 220 182 T440 172 V240 H0Z" style="fill:light-dark(#e9dcbf,#3a3220)"/>
+      <!-- mok -->
+      <rect x="52" y="128" width="40" height="46" rx="7" fill="#2f6db5"/>
+      <path d="M92 140c16 0 16 22 0 22" stroke="#2f6db5" stroke-width="6" fill="none"/>
+      <path d="M62 120c-5-8 5-12 0-20M76 120c-5-8 5-12 0-20" style="stroke:light-dark(#9aa0a8,#6b717a)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- planner -->
+      <g transform="rotate(-6 170 160)"><rect x="124" y="122" width="92" height="64" rx="6" fill="#fff" style="stroke:light-dark(#c9ccd1,#555)" stroke-width="2"/>
+      <g fill="none" stroke-width="3" stroke-linecap="round"><path d="M136 140l4 4 8-8" stroke="#17a398"/><path d="M136 156l4 4 8-8" stroke="#17a398"/><rect x="134" y="168" width="10" height="10" rx="2" stroke="#9aa0a8"/></g>
+      <g fill="#c9ccd1"><rect x="154" y="137" width="50" height="5" rx="2.5"/><rect x="154" y="153" width="40" height="5" rx="2.5"/><rect x="154" y="169" width="46" height="5" rx="2.5"/></g></g>
+      <!-- twee tekstwolkjes -->
+      <path d="M244 112h58a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-36l-12 12v-12h-10a10 10 0 0 1-10-10v-20a10 10 0 0 1 10-10z" fill="#d6457e"/>
+      <g fill="#fff"><circle cx="258" cy="132" r="3.5"/><circle cx="273" cy="132" r="3.5"/><circle cx="288" cy="132" r="3.5"/></g>
+      <!-- blad/plant -->
+      <path d="M380 196c-2-26 6-46 26-60M384 196c8-20 2-38-10-50" stroke="#5a9a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="402" cy="140" rx="14" ry="7" transform="rotate(-40 402 140)" fill="#5a9a3a"/>
+      <ellipse cx="372" cy="148" rx="12" ry="6" transform="rotate(30 372 148)" fill="#6fae4d"/>
+    </svg>
+  </div>
+</header>
+
+<main class="w">
+  <section class="check" aria-labelledby="ch">
+    <h2 id="ch">Welke start past vandaag?</h2>
+    <div class="vraag"><b>Hoeveel energie heb je?</b><div class="keuzes" data-k="e"><button data-v="laag">Weinig</button><button data-v="hoog">Genoeg</button></div></div>
+    <div class="vraag"><b>Hoe vol is je hoofd?</b><div class="keuzes" data-k="h"><button data-v="vol">Vol of onrustig</button><button data-v="rustig">Rustig</button></div></div>
+    <div class="advies" id="advies" aria-live="polite">Kies bij allebei iets, dan krijg je een voorstel. Je mag natuurlijk ook gewoon zelf kiezen hieronder.</div>
+  </section>
+
+  <div class="starts" id="starts"></div>
+
+  <section class="sec">
+    <h2>Om te printen</h2>
+    <div class="print">
+      <a class="btn hoofd" href="dagstartkaart.pdf" download>↓ Dagstartkaart (A4, pdf)</a>
+      <span style="color:var(--mute);font-size:15px">Alle zes de starts en de keuzewijzer op één A4, om op tafel te leggen of in je planner te stoppen.</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Voor coaches</h2>
+    <div class="coach">
+      <div><h3>Kiezen is de helft</h3><p>Leerlingen zelf laten kiezen hoe ze beginnen geeft regie over de dag. Dat sluit aan bij autonomie uit de zelfdeterminatietheorie, zie <a href="../kaders/">Kaders</a>.</p></div>
+      <div><h3>Eén vaste start</h3><p>Moedig aan om een paar weken dezelfde start te proberen. Een gewoonte kost minder moeite dan elke dag opnieuw beslissen. Daarna kun je samen kijken of het past.</p></div>
+      <div><h3>Als … dan …</h3><p>Help de start koppelen aan een vast moment: "Als ik mijn laptop openklap, dan schrijf ik eerst mijn drie taken op." Zo'n als-dan-plan maakt het vaker waar.</p></div>
+      <div><h3>Rust voor wie het wil</h3><p>Een ademoefening helpt sommige leerlingen echt. Schoolbrede verplichte mindfulnessprogramma's laten gemiddeld weinig effect zien, dus bied het aan als keuze, niet als moeten.</p></div>
+      <div><h3>Contact telt mee</h3><p>Voor sommige leerlingen is even bijpraten geen afleiding, maar juist wat ze nodig hebben om te kunnen werken. Een goede band met school hangt samen met betrokkenheid.</p></div>
+      <div><h3>In de coachgroep</h3><p>Leg de kaart op tafel en laat iedereen kort zeggen welke start hij of zij vandaag kiest. Dat is meteen een check-in, zie ook de <a href="../gesprekken/">Gesprekswerkvormen</a>.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0.</footer>
+
+<div id="kaart"></div>
+
+<script>
+const IC={
+ plan:'<path d="M5 4h14v16H5z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 9l2 2 4-4M8 15h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ rust:'<path d="M3 12c3-4 6-4 9 0s6 4 9 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/>',
+ contact:'<path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#fff"/>',
+ bewegen:'<circle cx="14" cy="4.5" r="2.2" fill="#fff"/><path d="M13 8l-3 5 4 2-2 6M10 13l-4 1M13 8l4 3 3-1" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ opladen:'<rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="#fff" stroke-width="2"/><rect x="5" y="9" width="8" height="6" fill="#fff"/><path d="M20 10v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ meteen:'<path d="M7 4l12 8-12 8z" fill="#fff"/>'
+};
+const S=[
+ {id:'plan',naam:'Plannen',c:'#2f6db5',voor:'Voor als je rust krijgt van overzicht, of als je hoofd vol zit met dingen die je niet wilt vergeten.',
+  ideeen:[['Schrijf je drie belangrijkste taken voor vandaag op, in volgorde.','3 min'],['Kijk naar je week: wat moet er vandaag in elk geval gebeuren?','3 min'],['Kies je eerste taak en schat hoe lang hij duurt. Zet een timer.','2 min']],
+  zin:'Wat moet er vandaag in elk geval af?'},
+ {id:'rust',naam:'Landen',c:'#17a398',voor:'Voor als je onrustig binnenkomt, gestrest bent of nog niet echt aanwezig bent.',
+  ideeen:[['Adem vijf keer langzaam in en nog langzamer uit.','1 min'],['Noem voor jezelf vijf dingen die je ziet, vier die je hoort, drie die je voelt.','2 min'],['Zet een kop thee of drink een glas water, zonder telefoon.','5 min']],
+  zin:'Ik ben er nu. De rest komt straks.'},
+ {id:'contact',naam:'Contact maken',c:'#d6457e',voor:'Voor als je energie krijgt van mensen, of als je eerst even moet bijpraten voordat je kunt werken.',
+  ideeen:[['Vraag iemand hoe het met hem of haar gaat, en luister echt.','3 min'],['Vertel aan een maatje wat je vandaag gaat doen.','2 min'],['Zeg even goedemorgen tegen je coach of iemand die je nog niet kent.','1 min']],
+  zin:'Met wie wil ik vandaag even contact hebben?'},
+ {id:'bewegen',naam:'Bewegen',c:'#e4572e',voor:'Voor als je moe of suf bent, of als je lijf nog moet wakker worden.',
+  ideeen:[['Loop een rondje door de school of over het plein.','5 min'],['Rek je uit: armen omhoog, schouders los, nek rustig draaien.','2 min'],['Pak de trap in plaats van de lift, twee keer op en neer.','3 min']],
+  zin:'Eerst mijn lijf, dan mijn hoofd.'},
+ {id:'opladen',naam:'Opladen',c:'#8c5fb8',voor:'Voor als je weinig zin hebt en eerst iets nodig hebt dat je leuk vindt om op gang te komen.',
+  ideeen:[['Lees een korte tekst uit het Leeshalfuur.','5 min'],['Teken, doodle of schrijf iets voor jezelf.','5 min'],['Luister één nummer dat je goed laat voelen, met je ogen dicht.','4 min']],
+  zin:'Wat geeft mij nu een beetje energie?',link:['../lezen/','Naar het Leeshalfuur']},
+ {id:'meteen',naam:'Meteen beginnen',c:'#f2a516',voor:'Voor als je energie hebt en een helder hoofd, of als je vooral bang bent om te gaan uitstellen.',
+  ideeen:[['Begin met de kleinste stap van je moeilijkste taak.','5 min'],['Zet je telefoon weg en werk tien minuten zonder te stoppen.','10 min'],['Pak op waar je gisteren bent gebleven, zonder eerst te plannen.','5 min']],
+  zin:'Ik begin gewoon, de rest volgt.'}
+];
+const ADV={'laag-vol':['rust','Landen','Weinig energie en een vol hoofd: kom eerst even tot rust. Daarna kun je altijd nog plannen.'],
+ 'laag-rustig':['bewegen','Bewegen','Weinig energie maar een rustig hoofd: zet je lijf even aan. Of kies Opladen met iets wat je leuk vindt.'],
+ 'hoog-vol':['plan','Plannen','Genoeg energie maar een vol hoofd: zet alles even op papier, dan hoef je het niet meer vast te houden.'],
+ 'hoog-rustig':['meteen','Meteen beginnen','Genoeg energie en een rustig hoofd: gebruik dat moment en begin. Of maak eerst even contact als je daar zin in hebt.']};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ico=id=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg>`;
+document.getElementById('starts').innerHTML=S.map(s=>`<article class="start" id="s-${s.id}" style="--c:${s.c}"><div class="kop"><div class="ico">${ico(s.id)}</div><h3>${s.naam}</h3></div>
+  <p class="voor">${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)}<span>${m}</span></li>`).join('')}</ul><p class="zin">${esc(s.zin)}</p>${s.link?`<p style="margin:8px 0 0;font-size:14px"><a href="${s.link[0]}">${s.link[1]} →</a></p>`:''}</article>`).join('');
+const K={};
+document.addEventListener('click',e=>{const b=e.target.closest('.keuzes button');if(!b)return;const k=b.parentElement.dataset.k;K[k]=b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.start').forEach(x=>x.classList.remove('uit'));
+  if(K.e&&K.h){const [id,naam,tekst]=ADV[K.e+'-'+K.h];document.getElementById('advies').innerHTML=`<b>Probeer: ${naam}</b>${tekst} <a href="#s-${id}">Bekijk ${naam.toLowerCase()} ↓</a>`;document.getElementById('s-'+id).classList.add('uit')}
+});
+document.querySelectorAll('.keuzes button').forEach(b=>b.setAttribute('aria-pressed','false'));
+/* printkaart */
+document.getElementById('kaart').innerHTML=`<h1>Mijn dagstart</h1><p class="sub">Kies een start die vandaag bij je past, en neem er vijf minuten voor.</p>
+ <div class="raster">${S.map(s=>`<div class="blok" style="--c:${s.c}"><h2>${s.naam}</h2><p>${esc(s.voor)}</p><ul>${s.ideeen.map(([t,m])=>`<li>${esc(t)} (${m})</li>`).join('')}</ul><div class="z">${esc(s.zin)}</div></div>`).join('')}</div>
+ <div class="wijzer"><h2>Welke start past vandaag?</h2><div class="vk"><div>Weinig energie, vol hoofd<br><b>Landen</b></div><div>Weinig energie, rustig hoofd<br><b>Bewegen</b> of <b>Opladen</b></div><div>Genoeg energie, vol hoofd<br><b>Plannen</b></div><div>Genoeg energie, rustig hoofd<br><b>Meteen beginnen</b> of <b>Contact maken</b></div></div></div>
+ <p class="voetje">kamieljacobs.github.io/coaching/dagstart · CC BY-NC-SA 4.0</p>`;
+if(new URLSearchParams(location.search).has('print'))document.fonts.ready.then(()=>document.body.dataset.ready='1');
+</script>
+</body>
+</html>
