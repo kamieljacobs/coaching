@@ -35,8 +35,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .route svg{width:100%;height:auto;display:block}
 .route .halte{cursor:pointer}
 .route .halte:focus-visible circle.ring{stroke:var(--ink);stroke-width:3}
+.kaartkeuze{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.kaartkeuze button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.kaartkeuze button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kaartkeuze .tel{font-size:12.5px;opacity:.75}
 .route-cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-top:6px}
 .route-cap b{color:var(--ink);font-weight:600}
+.route-cap>span:last-child{white-space:nowrap}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 
 /* tabs */
@@ -181,11 +186,12 @@ article.tekst{position:relative}
     <ul class="regels">
       <li>Kies zelf</li><li>Lees hem helemaal uit</li><li>Haal je stempel</li>
     </ul>
-    <p style="margin-top:14px;font-size:15px"><a href="pdf/leeshalfuur-set-1.pdf" download style="color:var(--ink);font-weight:600">↓ Download alle teksten als leesboekje (pdf)</a> · <a href="stempels.html" style="color:var(--ink);font-weight:600">Stempels en spaarkaart om te printen</a></p>
+    <p style="margin-top:14px;font-size:15px"><a href="pdf/leeshalfuur-set-1.pdf" download style="color:var(--ink);font-weight:600">↓ Download alle teksten als leesboekje (pdf)</a> · <a href="stempels.html" style="color:var(--ink);font-weight:600">Leeskaarten en stempels om te printen</a></p>
   </div>
   <div class="route">
-    <svg id="routeSvg" viewBox="-10 0 560 300" role="group" aria-label="Leesroute met acht haltes, één per laadje"></svg>
-    <div class="route-cap"><span>Jouw leesroute: elke halte is een laadje.</span><span><b id="telStempels">0</b> stempels</span></div>
+    <div class="kaartkeuze" id="kaartkeuze" role="group" aria-label="Kies je leeskaart"></div>
+    <svg id="routeSvg" viewBox="-10 0 560 300" role="group" aria-label="Leeskaart met acht haltes, één per laadje"></svg>
+    <div class="route-cap"><span id="routeUitleg">Elke halte is een laadje.</span><span><b id="telStempels">0</b> / 8</span></div>
   </div>
 </header>
 
@@ -225,7 +231,8 @@ article.tekst{position:relative}
     <p>Woordenschat: in elke tekst zijn zes woorden aan te tikken voor een korte uitleg, zonder dat de leesflow stopt. Na de tekst staan ze nog een keer, met de zin waarin ze voorkwamen. Het gaat vooral om woorden die in veel teksten en vakken terugkomen, niet om vaktermen die je maar één keer tegenkomt. Er wordt niets getoetst.</p>
     <p>De leestijd is berekend op ongeveer 120 woorden per minuut, zodat ook een rustige lezer binnen een kort leeshalfuur een tekst kan uitlezen. Het niveau (instap, gemiddeld, pittig) gaat over de zinnen en het soort denkwerk, niet over leeftijd: ook sterke lezers vinden hier iets.</p>
     <p>Kiezen en zichtbaar afmaken sluiten aan bij autonomie en competentie uit de zelfdeterminatietheorie, zie <a href="../kaders/">Kaders</a>. Waarom rijke teksten en brede kennis tellen voor leesbegrip, staat bij <a href="../taal/">Taalbewust lesgeven</a>.</p>
-    <p>Liever op papier? Bij elke tekst staat een downloadknop voor een losse pdf, en er is <a href="pdf/leeshalfuur-set-1.pdf">het hele leesboekje van set 1 (pdf)</a>, waarin elke tekst op een nieuwe bladzijde begint. Voor wie wil sparen op papier zijn er <a href="stempels.html">leesstempels en een spaarkaart</a> om te printen.</p>
+    <p>Liever op papier? Bij elke tekst staat een downloadknop voor een losse pdf, en er is <a href="pdf/leeshalfuur-set-1.pdf">het hele leesboekje van set 1 (pdf)</a>, waarin elke tekst op een nieuwe bladzijde begint. Voor wie wil sparen op papier zijn er <a href="stempels.html">leeskaarten en stempels</a> om te printen.</p>
+    <p>Er zijn drie leeskaarten: instap, gemiddeld en pittig. Elke kaart heeft acht vakjes, één per laadje. Elke tekst van dat laadje en dat niveau telt, ook teksten die er later bijkomen. Een beginnende lezer kan zo een volle kaart halen met alleen instapteksten. De stempels horen bij een laadje en een niveau, niet bij één tekst: je print ze één keer.</p>
   </details>
   <button class="reset" id="reset">Mijn leeslijst en stempels wissen op dit apparaat</button>
 </section>
@@ -257,8 +264,8 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* opslag: alleen in deze browser */
 const KEY='leeshalfuur-v1';
-let S={gelezen:{},plan:[]};
-try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.gelezen&&Array.isArray(r.plan))S=r}catch(e){}
+let S={gelezen:{},plan:[],kaart:'instap'};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.gelezen&&Array.isArray(r.plan))S=Object.assign({kaart:'instap'},r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* filters */
@@ -289,24 +296,33 @@ function renderKaarten(){
   document.getElementById('kaarten').innerHTML=lijst.length?lijst.map(kaart).join(''):'<div class="leeg">Hier is nog niets voor deze keuze. Er komen steeds nieuwe teksten bij. Probeer een ander filter.</div>';
 }
 
-/* leesroute */
+/* leeskaarten: één per niveau, elke halte is een laadje; elke tekst van dat laadje en niveau telt */
+const KAARTEN=[['instap','Instap'],['gemiddeld','Gemiddeld'],['pittig','Pittig']];
+const opKaart=(niv,lad)=>T.filter(t=>t.niveau===niv&&t.laadje===lad);
+const volVak=(niv,lad)=>opKaart(niv,lad).filter(t=>S.gelezen[t.id]).length;
+const telKaart=niv=>L.filter(l=>volVak(niv,l.id)>0).length;
 function renderRoute(){
+  const niv=S.kaart||'instap';
+  document.getElementById('kaartkeuze').innerHTML=KAARTEN.map(([v,n])=>`<button data-kaart="${v}" aria-pressed="${niv===v}">${dots(NIV[v])} ${n}<span class="tel">${telKaart(v)}/8</span></button>`).join('');
   const svg=document.getElementById('routeSvg');
   const P=[[50,240],[150,250],[230,190],[150,120],[220,50],[330,70],[400,150],[470,70]];
   let d='M'+P[0];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];const mx=(a[0]+b[0])/2;d+=` C${mx},${a[1]} ${mx},${b[1]} ${b}`}
-  const klaar=new Set(Object.keys(S.gelezen).map(id=>(T.find(t=>t.id===id)||{}).laadje));
   let h=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
          <path d="${d}" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>`;
   L.forEach((l,i)=>{
-    const [x,y]=P[i],on=klaar.has(l.id),n=T.filter(t=>t.laadje===l.id&&S.gelezen[t.id]).length;
+    const [x,y]=P[i],n=volVak(niv,l.id),on=n>0,er=opKaart(niv,l.id).length>0;
     const ly=y>200?y+38:y-30, short=l.naam.split(/,| en /)[0];
-    h+=`<g class="halte" tabindex="0" role="button" data-laadje="${l.id}" aria-label="${l.naam}${on?', '+n+' uitgelezen':''}">
-      <circle class="ring" cx="${x}" cy="${y}" r="20" fill="${on?l.kleur:'var(--card)'}" stroke="${l.kleur}" stroke-width="4"/>
-      ${on?`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n>1?n:'✓'}</text>`:`<rect x="${x-6}" y="${y-6}" width="12" height="12" rx="3" fill="${l.kleur}"/>`}
+    h+=`<g class="halte" tabindex="0" role="button" data-laadje="${l.id}" data-niveau="${niv}" aria-label="${l.naam}, ${niv}${on?', '+n+' uitgelezen':er?'':', nog geen tekst'}" opacity="${er||on?1:.45}">
+      <circle class="ring" cx="${x}" cy="${y}" r="20" fill="${on?l.kleur:'var(--card)'}" stroke="${l.kleur}" stroke-width="4" ${er||on?'':'stroke-dasharray="4 4"'}/>
+      ${on?`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n>1?n:'✓'}</text>`:er?`<rect x="${x-6}" y="${y-6}" width="12" height="12" rx="3" fill="${l.kleur}"/>`:''}
       <text x="${x}" y="${ly}" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Lexend,sans-serif">${short}</text></g>`;
   });
   svg.innerHTML=h;
-  document.getElementById('telStempels').textContent=Object.keys(S.gelezen).length;
+  const tel=telKaart(niv);
+  document.getElementById('telStempels').textContent=tel;
+  const leeg=L.filter(l=>!opKaart(niv,l.id).length).length;
+  document.getElementById('routeUitleg').textContent=tel===8?'Je kaart is vol! Kies een volgende kaart, of lees gewoon verder.':
+    'Elke halte is een laadje. Lees uit elk laadje een tekst van dit niveau, dan is je kaart vol.'+(leeg?` Bij ${leeg===1?'één halte':leeg+' haltes'} komt de tekst nog.`:'');
 }
 
 /* leeslijst */
@@ -338,7 +354,9 @@ function uitdagingen(){
     ['Pittig','Lees twee teksten met niveau pittig. Ook als je eerst denkt: dat is niks voor mij.',g.filter(t=>t.niveau==='pittig').length,2],
     ['Andere vorm','Lees drie verschillende soorten tekst, bijvoorbeeld een brief, een debat en een reportage.',vormen,3],
     ['Buiten je bubbel','Lees uit elk laadje minstens één tekst. Juist ook uit het laadje dat je nooit zou kiezen.',lad,L.length],
-    ['Lezer','Haal acht stempels.',g.length,8]
+    ['Lezer','Haal acht stempels.',g.length,8],
+    ['Volle kaart','Maak één leeskaart helemaal vol: uit elk laadje een tekst van hetzelfde niveau.',Math.max(...KAARTEN.map(([v])=>telKaart(v))),8],
+    ['Een niveau hoger','Haal een stempel op een hogere kaart dan die van je eerste stempel.',(()=>{const ns=Object.entries(S.gelezen).sort((a,b)=>a[1]<b[1]?-1:1).map(([id])=>T.find(t=>t.id===id)).filter(Boolean).map(t=>NIV[t.niveau]);return ns.length&&Math.max(...ns)>ns[0]?1:0})(),1]
   ];
 }
 function renderUit(){
@@ -372,9 +390,9 @@ function artikel(t,print){
   return `<div class="lade"><span class="kl"><i></i>${l.naam}</span><span>${esc(t.vorm)}</span><span>± ${t.min} min · ${t.niveau}</span></div>
     <figure class="beeld"><img src="img/${t.id}.svg" alt="" width="600" height="260"></figure><h1>${esc(t.titel)}</h1><p class="teaser">${esc(t.teaser)}</p>${bodyHTML(t)}
     <div class="einde"><div class="vraag"><b>Om over na te denken</b>${esc(t.nadenker)}</div>
-    ${print?woordjesHTML(t)+'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
+    ${print?woordjesHTML(t)+`<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op je leeskaart ${t.niveau}, in het vakje ${LM[t.laadje].naam}. Of vink hem af op de site.</div>`:
       `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>${woordjesHTML(t)}
-       <p class="tip">${tipHTML(t)}</p><p class="tip" style="font-size:14px">Voor je coach: <a href="pdf/stempels-${t.id}.pdf" download>stempelvel van deze tekst</a> · <a href="stempels.html">alle stempels en de spaarkaart</a></p>`}</div>`;
+       <p class="tip">${tipHTML(t)}</p><p class="tip" style="font-size:14px">Telt voor je leeskaart <b>${t.niveau}</b>, vakje ${esc(LM[t.laadje].naam)}. Voor je coach: <a href="pdf/stempels-${t.niveau}.pdf" download>stempels ${t.niveau}</a> · <a href="stempels.html">alle leeskaarten en stempels</a></p>`}</div>`;
 }
 function tipHTML(t){
   const m=t.tip.match(/"([^"]+)"/), doel=m&&T.find(x=>x.titel===m[1]);
@@ -426,7 +444,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.plan){const id=b.dataset.plan;S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();alles();return}
   if(b.dataset.weg){S.plan=S.plan.filter(x=>x!==b.dataset.weg);save();alles();return}
   if(b.dataset.op){const i=+b.dataset.op;if(i>0){[S.plan[i-1],S.plan[i]]=[S.plan[i],S.plan[i-1]];save();alles()}return}
-  if(b.dataset.laadje){F.laadje=b.dataset.laadje;tab('laadjes');alles();document.getElementById('p-laadjes').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.kaart){S.kaart=b.dataset.kaart;save();renderRoute();return}
+  if(b.dataset.laadje){F.laadje=b.dataset.laadje;if(b.dataset.niveau)F.niveau=b.dataset.niveau;tab('laadjes');alles();document.getElementById('p-laadjes').scrollIntoView({behavior:'smooth',block:'start'});return}
   const p=b.parentElement&&b.parentElement.id;
   if(p==='fLaadje'){F.laadje=b.dataset.v||null;alles();return}
   if(p==='fLengte'){F.lengte=F.lengte===b.dataset.v?null:b.dataset.v;alles();return}
@@ -435,7 +454,7 @@ document.addEventListener('click',e=>{
   if(b.id==='terug'){sluit();return}
   if(b.id==='lPlan'){const id=huidig.id;S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();planKnop();alles();return}
   if(b.id==='lPrint'){window.print();return}
-  if(b.id==='reset'){if(confirm('Weet je het zeker? Je leeslijst en stempels op dit apparaat worden gewist.')){S={gelezen:{},plan:[]};save();alles()}return}
+  if(b.id==='reset'){if(confirm('Weet je het zeker? Je leeslijst en stempels op dit apparaat worden gewist.')){S={gelezen:{},plan:[],kaart:'instap'};save();alles()}return}
   if(b.role==='tab'){tab(b.id.slice(2));return}
 });
 document.addEventListener('keydown',e=>{

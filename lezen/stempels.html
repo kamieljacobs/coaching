@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leesstempels om te printen · Leeshalfuur</title>
+<title>Leeskaarten en stempels om te printen · Leeshalfuur</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,10 @@ h1{font-size:clamp(30px,4.5vw,44px);margin:8px 0 6px;line-height:1.1}
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .zegelwrap{filter:drop-shadow(0 0 .3mm #0006)}
 .zegel .in{border:.7mm solid var(--k);height:100%;display:flex;flex-direction:column;padding:1.6mm;gap:1.2mm;background:#fff}
-.zegel img{width:100%;aspect-ratio:600/300;object-fit:cover;display:block;border-radius:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zegel .ico{width:100%;aspect-ratio:600/300;display:grid;place-items:center;background:var(--k);border-radius:.6mm;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zegel .ico svg{height:62%;width:auto}
+.zegel .ico .nd{position:absolute;right:1.6mm;bottom:1.2mm;display:flex;gap:.8mm}
+.zegel .ico .nd i{width:1.6mm;height:1.6mm;border-radius:50%;background:#fff;opacity:.35}.zegel .ico .nd i.on{opacity:1}
 .zegel .t{font-size:8.6pt;font-weight:700;line-height:1.15;flex:1;display:flex;align-items:center}
 .zegel .v{display:flex;justify-content:space-between;align-items:center;font-size:6.4pt;letter-spacing:.06em;text-transform:uppercase;color:#555}
 .zegel .v b{background:var(--k);color:#fff;border-radius:1mm;padding:.3mm 1.4mm;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -68,10 +71,10 @@ h1{font-size:clamp(30px,4.5vw,44px);margin:8px 0 6px;line-height:1.1}
 <body>
 <div class="w scherm">
   <a class="home" href="./">← Leeshalfuur</a>
-  <h1>Leesstempels om te printen</h1>
-  <p class="lead">Elke tekst heeft een eigen zegel. Wie een tekst helemaal uitleest, krijgt de zegel en plakt hem op de spaarkaart. Acht laadjes, acht vakjes, plus een bonusvakje.</p>
+  <h1>Leeskaarten en stempels om te printen</h1>
+  <p class="lead">Er zijn drie leeskaarten: instap, gemiddeld en pittig. Elke kaart heeft acht vakjes, één per laadje. Wie een tekst helemaal uitleest, krijgt de stempel van dat laadje en dat niveau en plakt hem in het goede vakje. Elke tekst van dat laadje en niveau telt, ook teksten die er later bijkomen. Je hoeft de stempels dus maar één keer te printen.</p>
   <div class="knoppen" id="knoppen"></div>
-  <p class="tip">Tip: print de stempelvellen op een A4-stickervel (geen voorgestanst vel nodig, je knipt ze los), of op gewoon papier en plak ze met een plakstift. Zet bij het printen "Werkelijke grootte" of 100% aan.</p>
+  <p class="tip">Een stempelvel per niveau heeft van elk laadje drie stempels (twee A4'tjes). Tip: print de stempelvellen op een A4-stickervel (geen voorgestanst vel nodig, je knipt ze los), of op gewoon papier en plak ze met een plakstift. Zet bij het printen "Werkelijke grootte" of 100% aan.</p>
   <h2 style="font-size:20px;margin:28px 0 10px">Zo zien ze eruit</h2>
   <div id="voorbeeld"></div>
 </div>
@@ -80,33 +83,51 @@ h1{font-size:clamp(30px,4.5vw,44px);margin:8px 0 6px;line-height:1.1}
 <script>
 const L=window.LAADJES,T=window.TEKSTEN,LM=Object.fromEntries(L.map(l=>[l.id,l]));
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const nr=t=>L.findIndex(l=>l.id===t.laadje)+1;
-function zegel(t,link){const l=LM[t.laadje];
-  return (link?`<a href="pdf/stempels-${t.id}.pdf" title="Open het stempelvel van deze tekst" style="text-decoration:none;color:inherit">`:'')+`<div class="zegelwrap"><div class="zegel" style="--k:${l.kleur}"><div class="in"><img src="img/${t.id}.svg" alt=""><div class="t">${esc(t.titel)}</div><div class="v"><span>Leeshalfuur</span><b>${nr(t)}/8</b></div></div></div></div>`+(link?'</a>':'')}
+const NIVS=[['instap','Instap',1],['gemiddeld','Gemiddeld',2],['pittig','Pittig',3]];
+/* eenvoudige icoontjes per laadje, wit op de laadjeskleur */
+const ICO={
+ mensen:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+ vroeger:'<path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/>',
+ techniek:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+ sport:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>',
+ kunst:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ wereld:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+ natuur:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+ raar:'<path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.3-1.5 2.4V15"/><circle cx="12" cy="19" r=".6"/>'
+};
+const ico=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[id]||''}</svg>`;
+const nivNaam=n=>NIVS.find(x=>x[0]===n)[1], nivNr=n=>NIVS.find(x=>x[0]===n)[2];
+function zegel(lad,niv){const l=LM[lad],k=nivNr(niv);
+  return `<div class="zegelwrap"><div class="zegel" style="--k:${l.kleur}"><div class="in"><div class="ico">${ico(lad)}<span class="nd">${[1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</span></div><div class="t">${esc(l.naam)}</div><div class="v"><span>Leeshalfuur</span><b>${nivNaam(niv)}</b></div></div></div></div>`}
 function vel(titel,sub,inhoud){return `<section class="vel"><h2>${titel}</h2><p class="sub">${sub}</p>${inhoud}</section>`}
-const velEen=t=>vel(`Stempels: ${esc(t.titel)}`,`${LM[t.laadje].naam} · knip langs de kartelrand · 12 stuks`,`<div class="zegels">${Array(12).fill(zegel(t)).join('')}</div>`);
-const velAlle=link=>{const d=[];for(let i=0;i<T.length;i+=12)d.push(T.slice(i,i+12));
-  return d.map((g,i)=>vel('Alle leesstempels'+(d.length>1?` (${i+1}/${d.length})`:''),link?'Klik op een stempel om het vel met 12 stuks van die tekst te openen':'Eén van elk, om te laten zien of als voorbeeld',`<div class="zegels">${g.map(t=>zegel(t,link)).join('')}</div>`)).join('')};
-function spaarkaart(){
-  const vakken=L.map((l,i)=>{const ts=T.filter(t=>t.laadje===l.id).map(t=>esc(t.titel)).join(' / ');
-    return `<div class="cel" style="--k:${l.kleur}"><div class="vak" data-n="${i+1}"></div><div class="lab"><i></i><span><b>${l.naam}</b> · ${ts}</span></div></div>`}).join('')+
-    `<div class="cel" style="--k:#1d2025"><div class="vak" data-n="★"></div><div class="lab"><i></i><span><b>Bonus</b> · een tweede tekst uit een laadje, of een tekst uit een nieuwe set</span></div></div>`;
-  return vel('Mijn leeskaart','Plak hier je stempels. Elk vakje is een laadje: lees je uit elk laadje een tekst, dan is je kaart vol.',
+/* stempelvel per niveau: van elk laadje drie stempels, 12 per A4 */
+function velNiveau(niv){const z=[];L.forEach(l=>{for(let i=0;i<3;i++)z.push(zegel(l.id,niv))});
+  const d=[];for(let i=0;i<z.length;i+=12)d.push(z.slice(i,i+12));
+  return d.map((g,i)=>vel(`Stempels ${nivNaam(niv).toLowerCase()} (${i+1}/${d.length})`,'Van elk laadje drie stempels · knip langs de kartelrand',`<div class="zegels">${g.join('')}</div>`)).join('')}
+const velAlle=()=>NIVS.map(([n])=>vel(`Alle stempels ${n}`,'Eén van elk laadje, om te laten zien of als voorbeeld',`<div class="zegels">${L.map(l=>zegel(l.id,n)).join('')}</div>`)).join('');
+function spaarkaart(niv){
+  const vakken=L.map((l,i)=>{const ts=T.filter(t=>t.laadje===l.id&&t.niveau===niv).map(t=>esc(t.titel)).join(' / ');
+    return `<div class="cel" style="--k:${l.kleur}"><div class="vak" data-n="${i+1}"></div><div class="lab"><i></i><span><b>${l.naam}</b>${ts?' · bijvoorbeeld: '+ts:' · tekst volgt'}</span></div></div>`}).join('')+
+    `<div class="cel" style="--k:#1d2025"><div class="vak" data-n="★"></div><div class="lab"><i></i><span><b>Extra</b> · nog een tekst van dit niveau, uit een laadje naar keuze</span></div></div>`;
+  return vel(`Mijn leeskaart · ${nivNaam(niv).toLowerCase()}`,'Plak hier je stempels. Elk vakje is een laadje: lees je uit elk laadje een tekst van dit niveau, dan is je kaart vol. Elke tekst van dat laadje en niveau telt.',
    `<div class="naam"><span>Naam:</span><span>Groep:</span></div><div class="kaart">${vakken}</div>
-    <ul class="uitd"><li>Eerste stempel: één tekst helemaal uitgelezen</li><li>Proeverij: stempels uit drie laadjes</li><li>Lange adem: een lange tekst uitgelezen</li><li>Pittig: twee pittige teksten gelezen</li><li>Andere vorm: drie soorten tekst gelezen</li><li>Buiten je bubbel: de hele kaart vol</li></ul>
+    <ul class="uitd"><li>Eerste stempel op deze kaart</li><li>Vier vakjes vol</li><li>Een lange tekst uitgelezen</li><li>Drie soorten tekst gelezen</li><li>De hele kaart vol</li><li>Daarna: door naar de volgende kaart</li></ul>
     <p class="voet">Leeshalfuur · kamieljacobs.github.io/coaching/lezen · CC BY-NC-SA 4.0</p>`);
 }
 /* scherm */
 const q=new URLSearchParams(location.search).get('print');
-document.getElementById('knoppen').innerHTML=
-  `<a href="pdf/spaarkaart.pdf" download><b>↓ Spaarkaart</b> (1 A4)</a><a href="pdf/stempels-alle.pdf" download><b>↓ Alle stempels</b> (1 van elk)</a>`+
-  T.map(t=>`<a href="pdf/stempels-${t.id}.pdf" download style="--k:${LM[t.laadje].kleur}"><span>↓ <b>${esc(t.titel)}</b> (12 stuks)</span></a>`).join('');
-document.getElementById('voorbeeld').innerHTML=velAlle(true)+spaarkaart();
-/* printmodus voor de pdf's */
-if(q){const p=document.getElementById('print');const t=T.find(x=>x.id===q);
-  p.innerHTML=q==='spaarkaart'?spaarkaart():q==='alle'?velAlle():t?velEen(t):'';
-  document.body.classList.add('pr');document.querySelector('.scherm').style.display='none';
-  Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))]).then(()=>document.body.dataset.ready='1');}
+document.getElementById('knoppen').innerHTML=NIVS.map(([n,N])=>
+  `<a href="pdf/spaarkaart-${n}.pdf" download><b>↓ Leeskaart ${N.toLowerCase()}</b> (1 A4)</a><a href="pdf/stempels-${n}.pdf" download><b>↓ Stempels ${N.toLowerCase()}</b> (2 A4)</a>`).join('')+
+  `<a href="pdf/spaarkaarten-alle.pdf" download><b>↓ Alle drie de leeskaarten</b> (3 A4)</a><a href="pdf/stempels-alle.pdf" download><b>↓ Alle stempels</b> (1 van elk, 3 A4)</a>`;
+document.getElementById('voorbeeld').innerHTML=vel('Zo ziet een stempel eruit','Bij elk laadje en niveau hoort een eigen stempel',`<div class="zegels">${['mensen','vroeger','techniek'].map((l,i)=>zegel(l,NIVS[i][0])).join('')}</div>`)+spaarkaart('instap');
+/* printmodus voor de pdf's: ?print=spaarkaart-instap, spaarkaarten, stempels-instap, alle */
+if(q){const p=document.getElementById('print');let h='';
+  if(q==='alle')h=velAlle();
+  else if(q==='spaarkaarten')h=NIVS.map(([n])=>spaarkaart(n)).join('');
+  else if(q.startsWith('spaarkaart-'))h=spaarkaart(q.slice(11));
+  else if(q.startsWith('stempels-'))h=velNiveau(q.slice(9));
+  p.innerHTML=h;document.body.classList.add('pr');document.querySelector('.scherm').style.display='none';
+  document.fonts.ready.then(()=>document.body.dataset.ready='1');}
 </script>
 </body>
 </html>

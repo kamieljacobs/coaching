@@ -16,7 +16,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Gesprekswerkvormen** (`gesprekken/`): vragenbank per fase van het gesprek, werkvormen voor een-op-een en voor de coachgroep, uitgangspunten en een printbare gesprekskaart.
 
-- **Leesstempels** (`lezen/stempels.html`): per tekst een A4 met 12 stempels op ware grootte, een vel met alle stempels en een spaarkaart.
+- **Leeskaarten en stempels** (`lezen/stempels.html`): drie leeskaarten (instap, gemiddeld, pittig) met acht vakjes, één per laadje, en per niveau een stempelvel. Stempels horen bij een laadje en niveau, niet bij één tekst, zodat nieuwe teksten er vanzelf in passen.
 
 - **Ontdekkaart** (`kaart/`): 67 prikkelende vragen voor challenges, te bekijken vanuit zes perspectieven (dertien gebieden, grote vragen, wat je doet, inzoomen, tijdlijn, duurzaamheid). Leerlingen zetten vlaggetjes; alles blijft in de browser. Vragen staan in `kaart/prikkels.js`.
 
