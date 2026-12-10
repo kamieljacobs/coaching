@@ -12,6 +12,8 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Kaders** (`kaders/`): de theorie onder de coachgesprekken, verdeeld in basis en verdieping, met de sterkte van het onderzoek.
 
+- **Leeshalfuur** (`lezen/`): korte, rijke teksten voor het leeshalfuur, in acht laadjes en drie niveaus, met een leeskaart (leeslijst, stempels, uitdagingen; alles alleen in de browser). Nieuwe teksten gaan in `lezen/teksten.js`; het leesboekje staat in `lezen/pdf/`.
+
 ## Komt nog
 
 - Leeslijst bij de kaders

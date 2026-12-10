@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leeshalfuur · Coachen</title>
+<meta name="description" content="Korte, rijke teksten voor het leeshalfuur: kies wat je leest, lees het helemaal uit, verzamel stempels.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="teksten.js"></script>
+<style>
+/* VOICE: rechtstreeks tegen de leerling, licht en uitnodigend, nooit schools
+   IDEA: lezen als een route die je zelf uitstippelt: acht laadjes, acht haltes
+   LAYOUT: titel + leesroute, dan laadjes met filters, leeslijst, uitdagingen; lezen in een rustige weergave */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);--ac:light-dark(#1d2025,#eceef1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero */
+.hero{padding-block:28px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:46ch;margin:14px 0 0}
+.regels{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.regels li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.route{position:relative}
+.route svg{width:100%;height:auto;display:block}
+.route .halte{cursor:pointer}
+.route .halte:focus-visible circle.ring{stroke:var(--ink);stroke-width:3}
+.route-cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-top:6px}
+.route-cap b{color:var(--ink);font-weight:600}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:28px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tabs button{background:none;border:0;padding:10px 14px;font-size:16px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--soft);font-size:13px;text-align:center}
+.paneel{padding-block:20px 48px}
+.paneel[hidden]{display:none}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flab{font-size:13px;color:var(--mute);margin-right:2px}
+
+/* kaarten */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.kaart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;position:relative;border-top:5px solid var(--k)}
+.kaart .lade{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.kaart h3{font-size:20px;font-weight:600}
+.kaart p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:12.5px;background:var(--soft);border-radius:6px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px}
+.dots{display:inline-flex;gap:2px}.dots b{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.25;display:block}.dots b.on{opacity:1}
+.acties{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:15px}
+.btn.hoofd{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--soft)}
+.stempel{position:absolute;top:10px;right:12px;width:54px;height:54px;border-radius:50%;border:3px solid var(--k);color:var(--k);display:grid;place-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.9;background:var(--card)}
+.leeg{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+
+/* leeslijst */
+.lijst{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.lijst li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center}
+.lijst .nr{font-weight:700;color:var(--mute);text-align:center}
+.lijst .t{font-weight:600}
+.lijst .m{font-size:13px;color:var(--mute)}
+.lijst .k{display:flex;gap:4px}
+.lijst .k button{border:1px solid var(--line);background:none;border-radius:6px;width:32px;height:32px;padding:0}
+.lijst li.klaar .t{text-decoration:line-through;text-decoration-thickness:2px}
+.som{margin:14px 0 0;color:var(--mute);font-size:15px}
+
+/* uitdagingen */
+.uit{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ud{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ud h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ud h3 span{font-size:13px;color:var(--mute);font-weight:400;white-space:nowrap}
+.ud p{margin:0;font-size:14.5px;color:var(--mute)}
+.bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .4s}
+.ud.gehaald{border-color:var(--ink)}
+.ud.gehaald h3::after{content:'✓';font-size:16px}
+
+.idee{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:760px}
+.idee h3{font-size:17px;margin-bottom:4px}
+.idee p{margin:0;color:var(--mute);font-size:15px}
+
+.docent{margin-top:26px;max-width:760px;font-size:15px;color:var(--mute)}
+.docent summary{cursor:pointer;color:var(--ink);font-weight:600}
+.docent p{margin:8px 0}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:0;margin-top:14px}
+.voet{border-top:1px solid var(--line);margin-top:20px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+
+/* lezer */
+.lezer{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;overscroll-behavior:contain}
+.lezer[hidden]{display:none}
+.voortgang{position:sticky;top:0;height:5px;background:var(--soft);z-index:2}
+.voortgang i{display:block;height:100%;width:0;background:var(--k)}
+.lbalk{position:sticky;top:5px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);z-index:2}
+.lbalk .rechts{display:flex;gap:8px}
+article.tekst{max-width:680px;margin:0 auto;padding:28px max(4vw,18px) 64px;font-size:19px;line-height:1.72}
+article .lade{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+article .lade .kl{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
+article .lade .kl i{width:12px;height:12px;border-radius:3px;background:var(--k)}
+article h1{font-size:clamp(30px,5vw,42px);font-weight:700;margin:10px 0 6px}
+article .teaser{color:var(--mute);font-size:19px;margin:0 0 22px}
+article p{margin:0 0 1em}
+article h2{font-size:21px;font-weight:700;margin:1.6em 0 .5em}
+article .kader{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:8px;padding:12px 16px;font-size:17px;margin:0 0 1.2em;white-space:pre-line}
+.einde{border-top:2px solid var(--line);margin-top:34px;padding-top:24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.einde .vraag{font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;width:100%}
+.einde .vraag b{display:block;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.uitgelezen{font-size:18px;padding:12px 22px;border-radius:10px;background:var(--k);color:#fff;border:0;font-weight:600}
+.uitgelezen[disabled]{opacity:.75;cursor:default}
+.einde .tip{font-size:16px;color:var(--mute)}
+.einde .tip button{background:none;border:0;padding:0;text-decoration:underline;color:var(--ink);font-size:16px}
+.groot{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
+.groot div{width:200px;height:200px;border-radius:50%;border:8px solid var(--k);color:var(--k);display:grid;place-items:center;text-align:center;font-weight:700;font-size:26px;line-height:1.1;background:var(--bg);animation:stamp 1.6s ease forwards}
+@keyframes stamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}25%{transform:scale(1) rotate(-12deg);opacity:1}80%{transform:scale(1) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:0}}
+
+/* print: één tekst of het hele boekje */
+#boek{display:none}
+@page{size:A4;margin:18mm 20mm}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  body>*:not(.lezer):not(#boek){display:none!important}
+  .lezer{position:static;overflow:visible;background:#fff}
+  .voortgang,.lbalk,.einde .uitgelezen,.einde .tip,.groot{display:none!important}
+  article.tekst{max-width:none;padding:0;font-size:12pt;line-height:1.6}
+  article h2{break-after:avoid}
+  article .kader,.einde .vraag{background:#fff;break-inside:avoid}
+  body.boek .lezer{display:none!important}
+  body.boek #boek{display:block!important}
+  #boek article{break-after:page}
+  #boek article:last-child{break-after:auto}
+  #boek .voorblad{break-after:page;padding-top:40mm}
+}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Leeshalfuur</h1>
+    <p>Korte, echte verhalen over van alles: mensen, sport, techniek, geschiedenis, raadsels. Jij kiest wat je leest. Geen vragen achteraf, geen toets. Gewoon lezen, en hem uitkrijgen.</p>
+    <ul class="regels">
+      <li>Kies zelf</li><li>Lees hem helemaal uit</li><li>Haal je stempel</li>
+    </ul>
+  </div>
+  <div class="route">
+    <svg id="routeSvg" viewBox="-10 0 560 300" role="group" aria-label="Leesroute met acht haltes, één per laadje"></svg>
+    <div class="route-cap"><span>Jouw leesroute: elke halte is een laadje.</span><span><b id="telStempels">0</b> stempels</span></div>
+  </div>
+</header>
+
+<nav class="w tabs" role="tablist">
+  <button role="tab" id="t-laadjes" aria-selected="true" aria-controls="p-laadjes">Laadjes</button>
+  <button role="tab" id="t-lijst" aria-selected="false" aria-controls="p-lijst">Mijn leeslijst<span class="n" id="nLijst">0</span></button>
+  <button role="tab" id="t-uit" aria-selected="false" aria-controls="p-uit">Uitdagingen<span class="n" id="nUit">0</span></button>
+</nav>
+
+<main>
+<section class="w paneel" id="p-laadjes" role="tabpanel" aria-labelledby="t-laadjes">
+  <div class="filters">
+    <div class="chips" id="fLaadje"></div>
+  </div>
+  <div class="filters">
+    <div class="chips" id="fLengte"><span class="flab">Tijd</span></div>
+    <div class="chips" id="fNiveau"><span class="flab">Niveau</span></div>
+  </div>
+  <div class="grid" id="kaarten"></div>
+</section>
+
+<section class="w paneel" id="p-lijst" role="tabpanel" aria-labelledby="t-lijst" hidden>
+  <p style="margin:0 0 14px;color:var(--mute);max-width:62ch">Zet teksten op je lijst met <b>+ Leeslijst</b>. Zo weet je bij het volgende leeshalfuur meteen wat je pakt. De lijst staat alleen op dit apparaat, er wordt niets doorgestuurd.</p>
+  <ol class="lijst" id="lijst"></ol>
+  <p class="som" id="lijstSom"></p>
+</section>
+
+<section class="w paneel" id="p-uit" role="tabpanel" aria-labelledby="t-uit" hidden>
+  <div class="uit" id="uitdagingen"></div>
+  <div class="idee">
+    <h3>Mis je een onderwerp?</h3>
+    <p>Elke paar weken komen er nieuwe teksten bij. Schrijf op een briefje waar jij graag over zou lezen (een sport, een land, een uitvinding, een tijd, iets raars) en geef het aan je coach. Dan komt er misschien een tekst over.</p>
+  </div>
+  <details class="docent">
+    <summary>Voor collega's: hoe dit werkt</summary>
+    <p>De teksten zijn eigen, rijke teksten voor 13 tot 20 jaar: een echt verhaal met een stem en een spanningsboog, over een breed palet aan onderwerpen. Ze zijn bedoeld om voor het plezier te lezen. Er zitten bewust geen leesstrategieën of begripsvragen bij, hooguit één vraag om over na te denken.</p>
+    <p>De leestijd is berekend op ongeveer 120 woorden per minuut, zodat ook een rustige lezer binnen een kort leeshalfuur een tekst kan uitlezen. Het niveau (instap, gemiddeld, pittig) gaat over de zinnen en het soort denkwerk, niet over leeftijd: ook sterke lezers vinden hier iets.</p>
+    <p>Kiezen en zichtbaar afmaken sluiten aan bij autonomie en competentie uit de zelfdeterminatietheorie, zie <a href="../kaders/">Kaders</a>. Waarom rijke teksten en brede kennis tellen voor leesbegrip, staat bij <a href="../taal/">Taalbewust lesgeven</a>.</p>
+    <p>Liever op papier? <a href="pdf/leeshalfuur-set-1.pdf">Download het leesboekje van set 1 (pdf)</a>. Elke tekst begint op een nieuwe bladzijde.</p>
+  </details>
+  <button class="reset" id="reset">Mijn leeslijst en stempels wissen op dit apparaat</button>
+</section>
+</main>
+
+<footer class="w voet">Teksten en site door Kamiel, coach en docent biologie. CC BY-NC-SA 4.0.</footer>
+
+<div class="lezer" id="lezer" hidden>
+  <div class="voortgang"><i id="vg"></i></div>
+  <div class="lbalk">
+    <button class="btn" id="terug">← Terug</button>
+    <div class="rechts">
+      <button class="btn" id="lPlan" aria-pressed="false">+ Leeslijst</button>
+      <button class="btn" id="lPrint">Print</button>
+    </div>
+  </div>
+  <article class="tekst" id="tekst"></article>
+</div>
+
+<div id="boek"></div>
+
+<script>
+const L=window.LAADJES, T=window.TEKSTEN, LM=Object.fromEntries(L.map(l=>[l.id,l]));
+const WPM=120;
+const NIV={instap:1,gemiddeld:2,pittig:3};
+T.forEach(t=>{t.woorden=t.body.join(' ').split(/\s+/).length;t.min=Math.max(2,Math.round(t.woorden/WPM));t.lengte=t.min<=5?'Kort':t.min<=9?'Middel':'Lang'});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* opslag: alleen in deze browser */
+const KEY='leeshalfuur-v1';
+let S={gelezen:{},plan:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.gelezen&&Array.isArray(r.plan))S=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* filters */
+const F={laadje:null,lengte:null,niveau:null};
+function chips(){
+  const fl=document.getElementById('fLaadje');
+  fl.innerHTML='<button class="chip" data-v="" aria-pressed="'+(F.laadje===null)+'">Alle laadjes</button>'+
+    L.map(l=>`<button class="chip" data-v="${l.id}" aria-pressed="${F.laadje===l.id}"><i style="background:${l.kleur}"></i>${l.naam}</button>`).join('');
+  const len=document.getElementById('fLengte');
+  len.innerHTML='<span class="flab">Tijd</span>'+[['Kort','Kort, tot 5 min'],['Middel','Middel, 6 tot 9 min'],['Lang','Lang, 10 min of meer']].map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${F.lengte===v}">${t}</button>`).join('');
+  const niv=document.getElementById('fNiveau');
+  niv.innerHTML='<span class="flab">Niveau</span>'+['instap','gemiddeld','pittig'].map(v=>`<button class="chip" data-v="${v}" aria-pressed="${F.niveau===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('');
+}
+function dots(n){return '<span class="dots" aria-hidden="true">'+[1,2,3].map(i=>`<b class="${i<=n?'on':''}"></b>`).join('')+'</span>'}
+function kaart(t){
+  const l=LM[t.laadje],op=S.plan.includes(t.id),gel=!!S.gelezen[t.id];
+  return `<div class="kaart" style="--k:${l.kleur}">
+    ${gel?'<div class="stempel" aria-label="Uitgelezen">Uit!</div>':''}
+    <div class="lade"><span>${l.naam}</span></div>
+    <h3 style="padding-right:${gel?'56px':'0'}">${esc(t.titel)}</h3>
+    <p>${esc(t.teaser)}</p>
+    <div class="tags"><span class="tag">± ${t.min} min · ${t.lengte}</span><span class="tag">${dots(NIV[t.niveau])} ${t.niveau}</span><span class="tag">${esc(t.vorm.replace(/ \(.*\)/,''))}</span></div>
+    <div class="acties"><button class="btn hoofd" data-lees="${t.id}">Lezen</button><button class="btn" data-plan="${t.id}" aria-pressed="${op}">${op?'✓ Op je lijst':'+ Leeslijst'}</button></div>
+  </div>`;
+}
+function renderKaarten(){
+  const lijst=T.filter(t=>(!F.laadje||t.laadje===F.laadje)&&(!F.lengte||t.lengte===F.lengte)&&(!F.niveau||t.niveau===F.niveau));
+  document.getElementById('kaarten').innerHTML=lijst.length?lijst.map(kaart).join(''):'<div class="leeg">Hier is nog niets voor deze keuze. Er komen steeds nieuwe teksten bij. Probeer een ander filter.</div>';
+}
+
+/* leesroute */
+function renderRoute(){
+  const svg=document.getElementById('routeSvg');
+  const P=[[50,240],[150,250],[230,190],[150,120],[220,50],[330,70],[400,150],[470,70]];
+  let d='M'+P[0];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];const mx=(a[0]+b[0])/2;d+=` C${mx},${a[1]} ${mx},${b[1]} ${b}`}
+  const klaar=new Set(Object.keys(S.gelezen).map(id=>(T.find(t=>t.id===id)||{}).laadje));
+  let h=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+         <path d="${d}" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>`;
+  L.forEach((l,i)=>{
+    const [x,y]=P[i],on=klaar.has(l.id),n=T.filter(t=>t.laadje===l.id&&S.gelezen[t.id]).length;
+    const ly=y>200?y+38:y-30, short=l.naam.split(/,| en /)[0];
+    h+=`<g class="halte" tabindex="0" role="button" data-laadje="${l.id}" aria-label="${l.naam}${on?', '+n+' uitgelezen':''}">
+      <circle class="ring" cx="${x}" cy="${y}" r="20" fill="${on?l.kleur:'var(--card)'}" stroke="${l.kleur}" stroke-width="4"/>
+      ${on?`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n>1?n:'✓'}</text>`:`<rect x="${x-6}" y="${y-6}" width="12" height="12" rx="3" fill="${l.kleur}"/>`}
+      <text x="${x}" y="${ly}" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Lexend,sans-serif">${short}</text></g>`;
+  });
+  svg.innerHTML=h;
+  document.getElementById('telStempels').textContent=Object.keys(S.gelezen).length;
+}
+
+/* leeslijst */
+function renderLijst(){
+  const ol=document.getElementById('lijst');
+  S.plan=S.plan.filter(id=>T.some(t=>t.id===id));
+  if(!S.plan.length){ol.innerHTML='<li style="display:block;border-left-color:var(--line)" class="leeg">Je leeslijst is nog leeg. Kies in de laadjes een paar teksten die je wilt lezen.</li>';document.getElementById('lijstSom').textContent='';}
+  else{
+    ol.innerHTML=S.plan.map((id,i)=>{const t=T.find(x=>x.id===id),l=LM[t.laadje],g=!!S.gelezen[id];
+      return `<li style="--k:${l.kleur}" class="${g?'klaar':''}"><span class="nr">${g?'✓':i+1}</span>
+      <div><div class="t">${esc(t.titel)}</div><div class="m">${l.naam} · ± ${t.min} min · ${t.niveau}</div></div>
+      <div class="k"><button data-lees="${id}" title="Lezen" aria-label="Lees ${esc(t.titel)}">▶</button><button data-op="${i}" title="Hoger" aria-label="Hoger op de lijst">↑</button><button data-weg="${id}" title="Van de lijst" aria-label="Haal van de lijst">✕</button></div></li>`}).join('');
+    const open=S.plan.filter(id=>!S.gelezen[id]),min=open.reduce((s,id)=>s+T.find(t=>t.id===id).min,0);
+    document.getElementById('lijstSom').textContent=open.length?`Nog ${open.length} te lezen, samen ongeveer ${min} minuten. Dat is ${Math.max(1,Math.round(min/15))} keer leeshalfuur.`:'Alles op je lijst is uit. Tijd voor nieuwe keuzes.';
+  }
+  document.getElementById('nLijst').textContent=S.plan.filter(id=>!S.gelezen[id]).length;
+}
+
+/* uitdagingen */
+function uitdagingen(){
+  const g=Object.keys(S.gelezen).map(id=>T.find(t=>t.id===id)).filter(Boolean);
+  const lad=new Set(g.map(t=>t.laadje)).size, vormen=new Set(g.map(t=>t.vorm.split(' ')[0])).size;
+  const planUit=S.plan.filter(id=>S.gelezen[id]).length;
+  return [
+    ['Eerste stempel','Lees één tekst helemaal uit, tot de laatste zin.',g.length,1],
+    ['Proeverij','Lees uit drie verschillende laadjes.',lad,3],
+    ['Planner','Zet drie teksten op je leeslijst en lees ze ook echt.',planUit,3],
+    ['Lange adem','Lees een lange tekst helemaal uit, in één keer of verdeeld over twee keer.',g.filter(t=>t.lengte==='Lang').length,1],
+    ['Pittig','Lees twee teksten met niveau pittig. Ook als je eerst denkt: dat is niks voor mij.',g.filter(t=>t.niveau==='pittig').length,2],
+    ['Andere vorm','Lees drie verschillende soorten tekst, bijvoorbeeld een brief, een debat en een reportage.',vormen,3],
+    ['Buiten je bubbel','Lees uit elk laadje minstens één tekst. Juist ook uit het laadje dat je nooit zou kiezen.',lad,L.length],
+    ['Lezer','Haal acht stempels.',g.length,8]
+  ];
+}
+function renderUit(){
+  const u=uitdagingen();
+  document.getElementById('uitdagingen').innerHTML=u.map(([n,b,v,m])=>{const p=Math.min(v,m);
+    return `<div class="ud ${p>=m?'gehaald':''}"><h3>${n}<span>${p} / ${m}</span></h3><p>${b}</p><div class="bar"><i style="width:${p/m*100}%"></i></div></div>`}).join('');
+  document.getElementById('nUit').textContent=u.filter(([,,v,m])=>v>=m).length;
+}
+function alles(){chips();renderKaarten();renderRoute();renderLijst();renderUit()}
+
+/* lezer */
+function bodyHTML(t){
+  return t.body.map(p=>p.startsWith('## ')?`<h2>${esc(p.slice(3))}</h2>`:p.startsWith('> ')?`<div class="kader">${esc(p.slice(2))}</div>`:`<p>${esc(p)}</p>`).join('');
+}
+function artikel(t,print){
+  const l=LM[t.laadje];
+  return `<div class="lade"><span class="kl"><i></i>${l.naam}</span><span>${esc(t.vorm)}</span><span>± ${t.min} min · ${t.niveau}</span></div>
+    <h1>${esc(t.titel)}</h1><p class="teaser">${esc(t.teaser)}</p>${bodyHTML(t)}
+    <div class="einde"><div class="vraag"><b>Om over na te denken</b>${esc(t.nadenker)}</div>
+    ${print?'<div class="vraag"><b>Uitgelezen?</b>Zet een stempel op de leeskaart, of vink hem af op de site.</div>':
+      `<button class="uitgelezen" id="uitBtn">${S.gelezen[t.id]?'Uitgelezen ✓':'Uitgelezen! Geef mij mijn stempel'}</button>
+       <p class="tip">${tipHTML(t)}</p>`}</div>`;
+}
+function tipHTML(t){
+  const m=t.tip.match(/"([^"]+)"/), doel=m&&T.find(x=>x.titel===m[1]);
+  return doel?esc(t.tip).replace('&quot;','"').replace(esc(m[0]),`<button data-lees="${doel.id}">${esc(m[1])}</button>`):esc(t.tip);
+}
+let huidig=null, scrollVoor=0;
+const lez=document.getElementById('lezer'), art=document.getElementById('tekst');
+function open(id){
+  const t=T.find(x=>x.id===id);if(!t)return;
+  if(!huidig)scrollVoor=scrollY;
+  huidig=t;lez.style.setProperty('--k',LM[t.laadje].kleur);art.style.setProperty('--k',LM[t.laadje].kleur);
+  art.innerHTML=artikel(t,false);lez.hidden=false;lez.scrollTop=0;document.body.style.overflow='hidden';
+  planKnop();vg();
+  if(location.hash!=='#lees/'+id)history.pushState(null,'','#lees/'+id);
+  document.getElementById('terug').focus({preventScroll:true});
+}
+function sluit(push){
+  if(!huidig)return;huidig=null;lez.hidden=true;document.body.style.overflow='';scrollTo(0,scrollVoor);
+  if(push!==false&&location.hash.startsWith('#lees/'))history.pushState(null,'',location.pathname+location.search);
+}
+function planKnop(){const b=document.getElementById('lPlan'),op=S.plan.includes(huidig.id);b.setAttribute('aria-pressed',op);b.textContent=op?'✓ Op je lijst':'+ Leeslijst'}
+function vg(){const m=lez.scrollHeight-lez.clientHeight;document.getElementById('vg').style.width=(m>0?Math.min(1,lez.scrollTop/m)*100:100)+'%'}
+lez.addEventListener('scroll',vg,{passive:true});
+function stempel(){
+  const t=huidig;if(S.gelezen[t.id])return;
+  S.gelezen[t.id]=new Date().toISOString().slice(0,10);save();
+  const g=document.createElement('div');g.className='groot';g.style.setProperty('--k',LM[t.laadje].kleur);g.innerHTML='<div>Uit-<br>gelezen!</div>';document.body.appendChild(g);setTimeout(()=>g.remove(),1700);
+  const b=document.getElementById('uitBtn');if(b){b.textContent='Uitgelezen ✓';b.disabled=true}
+  alles();
+}
+
+/* klikken */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-laadje]');if(!b)return;
+  if(b.dataset.lees){open(b.dataset.lees);return}
+  if(b.dataset.plan){const id=b.dataset.plan;S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();alles();return}
+  if(b.dataset.weg){S.plan=S.plan.filter(x=>x!==b.dataset.weg);save();alles();return}
+  if(b.dataset.op){const i=+b.dataset.op;if(i>0){[S.plan[i-1],S.plan[i]]=[S.plan[i],S.plan[i-1]];save();alles()}return}
+  if(b.dataset.laadje){F.laadje=b.dataset.laadje;tab('laadjes');alles();document.getElementById('p-laadjes').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const p=b.parentElement&&b.parentElement.id;
+  if(p==='fLaadje'){F.laadje=b.dataset.v||null;alles();return}
+  if(p==='fLengte'){F.lengte=F.lengte===b.dataset.v?null:b.dataset.v;alles();return}
+  if(p==='fNiveau'){F.niveau=F.niveau===b.dataset.v?null:b.dataset.v;alles();return}
+  if(b.id==='uitBtn'){stempel();return}
+  if(b.id==='terug'){sluit();return}
+  if(b.id==='lPlan'){const id=huidig.id;S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();planKnop();alles();return}
+  if(b.id==='lPrint'){window.print();return}
+  if(b.id==='reset'){if(confirm('Weet je het zeker? Je leeslijst en stempels op dit apparaat worden gewist.')){S={gelezen:{},plan:[]};save();alles()}return}
+  if(b.role==='tab'){tab(b.id.slice(2));return}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&huidig)sluit();
+  const h=e.target.closest&&e.target.closest('.halte');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+});
+function tab(n){
+  document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.id==='t-'+n));
+  document.querySelectorAll('.paneel').forEach(p=>p.hidden=p.id!=='p-'+n);
+}
+function route(){const m=location.hash.match(/^#lees\/(.+)$/);m?open(m[1]):sluit(false)}
+addEventListener('popstate',route);
+
+/* printboekje: ?print=alles */
+const q=new URLSearchParams(location.search).get('print');
+if(q){
+  document.body.classList.add('boek');
+  const bk=document.getElementById('boek');
+  bk.innerHTML=`<section class="voorblad"><h1 style="font-size:40pt">Leeshalfuur</h1><p style="font-size:15pt;margin-top:8mm">Set 1 · acht teksten om voor je plezier te lezen</p>
+    <ol style="font-size:13pt;line-height:2;margin-top:10mm">${T.map(t=>`<li>${esc(t.titel)} <span style="color:#666">· ${LM[t.laadje].naam} · ± ${t.min} min · ${t.niveau}</span></li>`).join('')}</ol>
+    <p style="margin-top:14mm;color:#555">Kies zelf wat je leest. Lees hem helemaal uit. Geen vragen, geen toets.</p></section>`+
+    T.map(t=>`<article class="tekst" style="--k:${LM[t.laadje].kleur}">${artikel(t,true)}</article>`).join('');
+  document.fonts.ready.then(()=>document.body.dataset.ready='1');
+}
+alles();route();
+</script>
+</body>
+</html>
