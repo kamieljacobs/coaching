@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taalbewust lesgeven · Coachen</title>
+<meta name="description" content="Taalbewust lesgeven in biologie en in coachgesprekken: de theorie, wat onderzoek zegt over woordenschat, lezen, praten en schrijven, en hoe het samenhangt met reflectie.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: helder en nuchter, een collega die laat zien wat werkt en wat niet
+   IDEA: de taaltrap: van alledaagse taal via schooltaal naar vaktaal
+   PICTURE: drie treden met één biologievoorbeeld dat steeds preciezer wordt
+   COLOUR and TYPE: zelfde basis als de site; accent blauw (taal), Lexend
+   LAYOUT: titel en trap, dan kaders als kaarten, koppeling reflectie, tools, bronnen */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--ac:light-dark(#2f6db5,#7aa8e6);--t1:light-dark(#e8eef7,#1d2633);--t2:light-dark(#d3e0f2,#22324a);--t3:light-dark(#2f6db5,#3f78c2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--ac)}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 48px;align-items:center}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:48ch;margin:14px 0 0}
+.hero .bron{font-size:14px;margin-top:12px}
+.trap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px}
+.trede{border-radius:8px 8px 0 0;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.trede b{font-size:13px;font-weight:600;letter-spacing:.01em}
+.trede q{quotes:none;font-size:15px;line-height:1.4}
+.trede:nth-child(1){background:var(--t1);min-height:150px}
+.trede:nth-child(2){background:var(--t2);min-height:210px}
+.trede:nth-child(3){background:var(--t3);color:#fff;min-height:270px}
+.trap-cap{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.trede q{font-size:13.5px}.trede{padding:10px}}
+</style>
+<header class="w hero">
+  <div>
+    <a class="home" href="../">← Coachen</a>
+    <h1>Taalbewust lesgeven</h1>
+    <p>Leerlingen leren een vak via taal: ze lezen erover, praten erover en schrijven erover. Wie die taal bewust opbouwt, helpt leerlingen het vak echt te begrijpen. Hier verzamel ik wat ik daarover leer en hoe ik het inzet in biologie en in coachgesprekken.</p>
+    <p class="bron">Ik volg de cursus taalbewust lesgeven van iTTA (UvA). Wat hier staat is in mijn eigen woorden, met de oorspronkelijke bronnen onderaan.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="trap" aria-label="Taaltrap: hetzelfde idee in drie soorten taal">
+      <div class="trede"><b>Alledaagse taal</b><q>Je eten wordt in je buik fijngemaakt.</q></div>
+      <div class="trede"><b>Schooltaal</b><q>Het voedsel wordt in het darmkanaal afgebroken tot kleinere stoffen.</q></div>
+      <div class="trede"><b>Vaktaal</b><q>Enzymen breken zetmeel af tot glucose, dat via de darmwand in het bloed wordt opgenomen.</q></div>
+    </div>
+    <figcaption class="trap-cap">De taaltrap: hetzelfde idee steeds preciezer. Leerlingen moeten elke trede leren, ook de middelste.</figcaption>
+  </figure>
+</header>
+
+<style>
+.sec{padding:40px 0 8px}
+.sec>h2{font-size:26px;font-weight:700;margin-bottom:6px}
+.sec>.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.pijlers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pijler{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:10px;padding:16px 18px}
+.pijler h3{font-size:18px;margin-bottom:4px}
+.pijler p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:700px){.pijlers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w sec">
+  <h2>De basis: context, interactie en taalsteun</h2>
+  <p class="lead">In Nederland is dit het bekendste kader voor taal in het vak, uitgewerkt door Maaike Hajer en Theun Meestringa in het Handboek taalgericht vakonderwijs. SLO heeft er openbare kijkwijzers voor gemaakt.</p>
+  <div class="pijlers">
+    <div class="pijler"><h3>Context</h3><p>Begin bij iets wat leerlingen kennen of willen weten, zodat nieuwe woorden ergens aan kunnen haken.</p></div>
+    <div class="pijler"><h3>Interactie</h3><p>Laat leerlingen de taal van het vak zelf gebruiken, in gesprek met elkaar en met jou. Taal leer je door haar te gebruiken.</p></div>
+    <div class="pijler"><h3>Taalsteun</h3><p>Geef hulp waar de taal te moeilijk is, zoals woordenlijsten, zinsstarters en schema's, en bouw die hulp weer af.</p></div>
+  </div>
+</section>
+
+<style>
+.kaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kader{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.kader h3{font-size:19px;font-weight:600}
+.kader p{margin:0;font-size:15px}
+.kader .lbl{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.badge{font-size:12px;font-weight:600;padding:1px 9px;border-radius:10px;border:1px solid var(--line)}
+.b-sterk{background:light-dark(#e3f3ea,#183324);border-color:transparent;color:light-dark(#1d6b3e,#8fd3ab)}
+.b-gemengd{background:light-dark(#fbf0d9,#3a2f14);border-color:transparent;color:light-dark(#7a5410,#e6c37a)}
+.b-jong{background:light-dark(#ece7f6,#2a2340);border-color:transparent;color:light-dark(#5a3f94,#c2b0ec)}
+.kader ul{margin:0;padding-left:18px;font-size:15px}
+.kader li{margin-bottom:4px}
+.kader li b{font-weight:600}
+@media(max-width:820px){.kaders{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w sec">
+  <h2>Wat onderzoek zegt</h2>
+  <p class="lead">Per onderwerp: het idee, hoe sterk het bewijs is, en wat ik ermee doe. Het label zegt iets over de stevigheid van het onderzoek, niet over hoe belangrijk het onderwerp is.</p>
+  <div class="kaders">
+
+    <article class="kader">
+      <h3>Dagelijkse taal is geen schooltaal</h3>
+      <p>Jim Cummins maakte onderscheid tussen de taal van het schoolplein en de abstracte taal waarmee je op school denkt en leert. Een leerling die vlot praat, kan dus nog moeite hebben met de taal van een toets of een tekst.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">breed gedragen</span></div>
+      <p>Bij leerlingen die Nederlands als tweede taal leren, kost alledaagse vaardigheid volgens zijn onderzoek zo'n één tot drie jaar, en schooltaal eerder vijf tot zeven jaar.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> ik let ook op schooltaalwoorden als <i>bepalen, verklaren, afleiden</i>, niet alleen op vaktermen.</li>
+      <li><b>Coaching:</b> "ik snap het niet" kan over het vak gaan, maar ook over de taal. Ik vraag door welk woord of welke zin het probleem is.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Woordenschat bepaalt begrip</h3>
+      <p>Wie te veel woorden in een tekst niet kent, raakt de draad kwijt. Woorden leer je vooral door ze te verbinden met andere woorden en met wat je al weet.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>In onderzoek bij tweedetaallezers hadden de meeste lezers ongeveer 98% bekende woorden nodig om een tekst zonder hulp te begrijpen: grofweg één onbekend woord op de vijftig. Een overzichtsstudie van 36 studies laat zien dat woorden uitleggen vrijwel altijd helpt bij teksten waarin die woorden staan, en dat actief verwerken beter werkt dan alleen een definitie geven. Voor beter lezen in het algemeen is dat bewijs veel beperkter.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> per thema een kleine set doelwoorden, die leerlingen in een eigen zin of een woordweb verwerken.</li>
+      <li><b>Coaching:</b> ik check of een leerling de woorden in de opdracht van een challenge echt begrijpt voordat we over planning praten.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Voorkennis maakt lezen makkelijker</h3>
+      <p>Een tekst over een onderwerp waar je al veel van weet, begrijp je beter. Niet iedere leerling heeft dezelfde voorkennis, dus soms moet je die eerst geven in plaats van alleen ophalen.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Een kritische review van 23 studies vond dat meer achtergrondkennis het begrip op verschillende manieren helpt. Het effect hangt af van de tekst, en is anders voor sterke en zwakke lezers. Lezers met weinig voorkennis hebben vooral baat bij teksten met een duidelijke samenhang.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> eerst een korte film of een voorbeeld uit het dagelijks leven, dan pas de tekst. Werken in langere thema's in plaats van losse onderwerpen.</li>
+      <li><b>Coaching:</b> bij een challenge vraag ik wat een leerling al weet, en help ik bronnen kiezen die daarop aansluiten.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Leesstrategieën: nuttig, maar geen wondermiddel</h3>
+      <p>Strategieën als voorspellen, vragen stellen en samenvatten zijn lang het hart van leesonderwijs geweest. De nieuwere inzichten zijn voorzichtiger.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-gemengd">gemengd</span></div>
+      <p>Een Nederlandse meta-analyse van 52 studies in hele klassen vond op gestandaardiseerde toetsen maar een heel klein effect (d = 0,19). Het effect hing sterk af van de kwaliteit van de instructie van de docent, en leerlingen met een kleine woordenschat hadden er minder aan.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> ik gebruik strategieën als hulpmiddel bij een echte biologietekst, nooit als losse oefening. Ik doe ze hardop voor.</li>
+      <li><b>Coaching:</b> bij een leerling die vastloopt op lezen kijk ik eerst naar woorden en voorkennis, en pas daarna naar strategieën.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Praten over de stof</h3>
+      <p>Wie iets in eigen woorden uitlegt, ontdekt wat hij nog niet snapt. Gesprekken in de klas zijn dus een manier van leren, niet alleen van controleren.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Volgens de EEF levert aandacht voor praten en luisteren gemiddeld zes maanden extra leerwinst op, in het voortgezet onderwijs vijf. Wat het precies doet voor kennis van een vak als biologie, is minder goed onderzocht.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> eerst denktijd, dan in tweetallen uitleggen, dan pas klassikaal. Ik herhaal een antwoord in vaktaal en laat de leerling het nog eens zeggen.</li>
+      <li><b>Coaching:</b> ik laat de leerling zelf onder woorden brengen wat hij gaat doen. Wat je hardop zegt, onthoud je beter dan wat je hoort.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Schrijven om te leren</h3>
+      <p>Schrijven is niet alleen iets voor het vak Nederlands. Wie over de stof schrijft, moet ordenen, verbanden leggen en kiezen.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-sterk">sterk</span></div>
+      <p>Een meta-analyse van 56 experimenten liet zien dat schrijven over de stof het leren bij natuurwetenschappen, wiskunde en maatschappijvakken bevordert (g = 0,30). Met vragen die leerlingen laten nadenken over hun eigen begrip was het effect ongeveer twee keer zo groot (0,40) als zonder (0,15).</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> drie minuten schrijven aan het eind van een les: wat snap ik nu, en wat nog niet?</li>
+      <li><b>Coaching:</b> dit is precies wat de reflectiewerkbladen doen: schrijven met vragen over je eigen leren.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Woorden voor gevoelens</h3>
+      <p>Wie precies kan benoemen wat hij voelt, bijvoorbeeld teleurgesteld in plaats van gewoon "slecht", kan er ook beter mee omgaan. Dat vraagt woordenschat, net als biologie.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-jong">jong, veelbelovend</span></div>
+      <p>Onderzoekers vonden dat het onderscheiden van emoties daalt van de kindertijd naar de adolescentie en daarna weer stijgt. In een jaar lang onderzoek bij jongeren beschermde een goed onderscheidingsvermogen tegen angst- en depressieklachten na stress. De groepen zijn nog klein.</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Coaching:</b> ik bied gevoelswoorden aan als een leerling vastloopt op "weet ik niet", en vraag welk woord het best past.</li>
+      <li><b>Biologie:</b> dit sluit aan bij gedrag en het zenuwstelsel: emoties zijn ook een onderwerp van het vak.</li></ul></div>
+    </article>
+
+    <article class="kader">
+      <h3>Rijke teksten in plaats van versimpelde</h3>
+      <p>Een tekst die zo eenvoudig is gemaakt dat de verbindingswoorden eruit zijn, wordt soms juist moeilijker: de samenhang verdwijnt. Een goede tekst is levensecht, goed opgebouwd en net iets boven het niveau van de lezer.</p>
+      <div><div class="lbl">Onderzoek <span class="badge b-gemengd">vooral consensus van experts</span></div>
+      <p>De Kennistafel Effectief Leesonderwijs vatte het onderzoek naar begrijpend lezen samen in vier bouwstenen. De Taalunie maakte een openbare kijkwijzer om rijke teksten te herkennen (zie bronnen).</p></div>
+      <div><div class="lbl">Wat ik ermee doe</div>
+      <ul><li><b>Biologie:</b> naast het boek ook echte teksten: een nieuwsbericht, een stuk uit een populairwetenschappelijk tijdschrift.</li>
+      <li><b>Coaching:</b> bij een challenge help ik een leerling bronnen te vinden die rijk zijn, maar nog wel te volgen.</li></ul></div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+.koppel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px}
+.koppel h2{font-size:24px;margin-bottom:8px}
+.koppel p{margin:0 0 10px}
+.koppel ol{margin:0;padding-left:20px}
+.koppel li{margin-bottom:10px}
+.koppel li b{font-weight:600}
+.knop{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;margin-top:6px}
+.knop:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){.koppel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w sec">
+  <div class="koppel">
+    <div>
+      <h2>De koppeling met reflectie</h2>
+      <p>Reflecteren is ook een taalvaardigheid. Een leerling die niet weet welke woorden hij kan gebruiken, blijft steken in "ging goed" of "ging slecht". Daarom is de Reflectiekast ook een vorm van taalsteun.</p>
+      <a class="knop" href="../reflectiekast/">Naar de Reflectiekast →</a>
+    </div>
+    <ol>
+      <li><b>De niveaus zijn een taaltrap.</b> Start geeft zinsstarters en kiesopties, Verdieping open vragen met voorbeelden, Expert vraagt om eigen formuleringen en modellen. Zo bouw je taalsteun stap voor stap af.</li>
+      <li><b>Schrijven met vragen over je eigen leren</b> is wat de bladen doen, en dat is precies de vorm van schrijven om te leren met het grootste effect.</li>
+      <li><b>Gevoelswoorden</b> komen terug in onder meer de stemmingscheck en "Afstand nemen". Een woordenlijst met gevoelens en kwaliteiten maakt die bladen bruikbaar voor leerlingen met een kleinere woordenschat.</li>
+      <li><b>Praten na het schrijven.</b> Een blad werkt het best als je het daarna samen bespreekt. Dan oefent de leerling de woorden ook mondeling.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tool{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card)}
+.tool h3{font-size:17px;margin-bottom:6px}
+.tool p{margin:0;font-size:15px;color:var(--mute)}
+.tool .ex{margin-top:8px;font-size:14px;color:var(--ink);border-left:3px solid var(--ac);padding-left:10px}
+</style>
+<section class="w sec">
+  <h2>Eigen werkvormen</h2>
+  <p class="lead">Kleine dingen die ik gebruik of ga uitproberen. Vrij te gebruiken.</p>
+  <div class="tools">
+    <div class="tool"><h3>De taaltrap</h3><p>Leerlingen schrijven één begrip in drie treden: alledaags, schooltaal, vaktaal.</p><p class="ex">Fotosynthese: "planten maken eten van licht" → "planten zetten lichtenergie om in suiker" → "in de bladgroenkorrels wordt met lichtenergie glucose gevormd uit CO₂ en water".</p></div>
+    <div class="tool"><h3>Zinsstarters voor verklaren</h3><p>Biologie draait om oorzaak en gevolg. Geef de verbindingswoorden die daarbij horen.</p><p class="ex">"Dit komt doordat …", "Als … dan …, omdat …", "Hierdoor neemt … toe/af."</p></div>
+    <div class="tool"><h3>Drie minuten denkschrijven</h3><p>Aan het eind van de les een korte schrijfopdracht met een vraag over je eigen begrip.</p><p class="ex">"Leg in drie zinnen uit wat een enzym doet. Welk woord vond je nog lastig?"</p></div>
+    <div class="tool"><h3>Woordcheck bij een challenge</h3><p>Voordat een leerling start: onderstreep in de onderzoeksvraag en de opdracht alle woorden die je niet zeker weet.</p><p class="ex">Vaak zitten de problemen in schooltaalwoorden als <i>analyseren</i> of <i>onderbouwen</i>.</p></div>
+  </div>
+</section>
+
+<style>
+.bronnen{padding:40px 0 48px}
+.bronnen h2{font-size:22px;margin-bottom:12px}
+.bronnen ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute);columns:2 340px;column-gap:40px}
+.bronnen li{margin-bottom:8px;break-inside:avoid}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 36px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="w bronnen">
+  <h2>Bronnen</h2>
+  <ul>
+    <li>Cummins, J. Onderscheid tussen dagelijkse taalvaardigheid (BICS) en schoolse taalvaardigheid (CALP). <a href="https://en.wikipedia.org/wiki/Cognitive_academic_language_proficiency">Overzicht</a></li>
+    <li>Hajer, M. &amp; Meestringa, T. (2020). <i>Handboek taalgericht vakonderwijs.</i> Coutinho.</li>
+    <li>SLO (2022). <a href="https://www.slo.nl/publish/pages/19619/handreiking-kijkwijzers-taalgericht-vakonderwijs_1.pdf">Handreiking kijkwijzers taalgericht vakonderwijs</a>.</li>
+    <li>Hu, M. &amp; Nation, P. (2000). Unknown vocabulary density and reading comprehension. <i>Reading in a Foreign Language</i>, 13(1).</li>
+    <li>Wright, T. &amp; Cervetti, G. (2017). <a href="https://deepblue.lib.umich.edu/handle/2027.42/136457">A systematic review of the research on vocabulary instruction that impacts text comprehension</a>. <i>Reading Research Quarterly</i>.</li>
+    <li>Smith, R. e.a. (2021). <a href="https://doi.org/10.1080/02702711.2021.1888348">The role of background knowledge in reading comprehension: a critical review</a>. <i>Reading Psychology</i>.</li>
+    <li>Okkinga, M. e.a. (2018). <a href="https://research.vu.nl/en/publications/effectiveness-of-reading-strategy-interventions-in-whole-classroo/">Effectiveness of reading-strategy interventions in whole classrooms: a meta-analysis</a>. <i>Educational Psychology Review</i>.</li>
+    <li>Education Endowment Foundation. <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/oral-language-interventions">Oral language interventions</a> (Teaching and Learning Toolkit).</li>
+    <li>Graham, S., Kiuhara, S. &amp; MacKay, M. (2020). The effects of writing on learning in science, social studies, and mathematics: a meta-analysis. <i>Review of Educational Research</i>, 90(2).</li>
+    <li>Nook, E. e.a. (2018). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6088506">Charting the development of emotion comprehension and abstraction from childhood to adulthood</a>. <i>Psychological Science</i>.</li>
+    <li>Starr, L. e.a. (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8315101">High emotion differentiation buffers against internalizing symptoms following exposure to stressful life events in adolescence</a>.</li>
+    <li>Kennistafel Effectief Leesonderwijs. <a href="https://www.vo-raad.nl/nieuws/kwaliteitswaaier-biedt-handvatten-voor-versterken-begrijpend-leesonderwijs">Kwaliteitswaaier Effectief Onderwijs in Begrijpend Lezen</a>.</li>
+    <li>Taalunie. <a href="https://www.rijketeksten.org">Rijke teksten</a>, met de kijkwijzer "Wat is een rijke tekst?".</li>
+  </ul>
+</section>
+<footer class="w foot">
+  <span>Gemaakt door Kamiel, coach en docent biologie</span>
+  <span>Vrij te gebruiken onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></span>
+</footer>
+</body>
+</html>
