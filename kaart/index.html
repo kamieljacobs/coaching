@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ontdekkaart · Coachen</title>
-<meta name="description" content="Een kaart vol prikkelende vragen om een challenge te vinden, te bekijken door verschillende lenzen: de werelden, acht eilanden, grote vragen en meer.">
+<meta name="description" content="Een kaart vol prikkelende vragen om een challenge te vinden, vanuit verschillende perspectieven: gebieden, grote vragen, wat je doet en meer.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -13,8 +13,8 @@
 <script src="prikkels.js"></script>
 <style>
 /* VOICE: uitnodigend naar leerlingen, open naar coaches; nooit "dit moet je doen"
-   IDEA: één set vragen, door verschillende lenzen bekeken: de kaart herschikt zich per lens
-   LAYOUT: titel, lenskiezer + uitleg, kaart met eilanden, vragen per eiland, mijn route, voor coaches */
+   IDEA: één set ideeën, vanuit verschillende perspectieven: het overzicht herschikt zich per perspectief
+   LAYOUT: titel, perspectiefkiezer + uitleg, overzicht van gebieden, ideeën per gebied, mijn route, voor coaches */
 :root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);--zee:light-dark(#e3eef4,#16232c);--golf:light-dark(#cfe0ea,#1e313d)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
 .hero p{color:var(--mute);font-size:17px;max-width:64ch;margin:12px 0 0}
 
-.lenzen{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+.lenzen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .lens{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;text-align:left;line-height:1.25}
 .lens b{display:block;font-size:15px;font-weight:600}
 .lens span{font-size:12.5px;color:var(--mute)}
@@ -38,16 +38,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .uitleg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--mute);font-size:15px;max-width:900px}
 .uitleg b{color:var(--ink)}
 
-.kaartwrap{margin-top:16px;background:var(--zee);border-radius:16px;overflow:hidden;position:relative}
-.kaartwrap svg{width:100%;height:auto;display:block}
-.eiland{cursor:pointer}
-.eiland:focus-visible .land{stroke:var(--ink);stroke-width:4}
-.eiland .land{transition:transform .25s;transform-box:fill-box;transform-origin:center}
-.eiland:hover .land{transform:scale(1.03)}
-.eiland.dim{opacity:.35}
-.legenda{position:absolute;right:12px;bottom:10px;font-size:12.5px;color:var(--mute);background:var(--card);border-radius:8px;padding:4px 10px;display:flex;gap:12px}
-.legenda i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
-
+.kies{margin:22px 0 0;font-size:14px;color:var(--mute)}
+.overzicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.vak{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.vak:hover{border-color:var(--c)}
+.vak[aria-pressed=true]{outline:3px solid var(--c);outline-offset:1px}
+.vak h3{font-size:17px}
+.vak p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.vak .subs{display:flex;flex-wrap:wrap;gap:4px}
+.vak .subs span{font-size:12px;background:var(--soft);border-radius:5px;padding:0 7px}
+.vak .tel{margin-top:auto;padding-top:4px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.vak .tel span{color:var(--mute);font-weight:400}
 .route{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0 0;font-size:15px}
 .route b{font-weight:600}
 .route .wit{color:var(--mute)}
@@ -58,6 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .groep{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px 16px 10px}
 .groep h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .groep h3 span{font-size:13px;color:var(--mute);font-weight:400}
+.groep .gu{margin:4px 0 0;font-size:14px;color:var(--mute)}
 .groep.focus{outline:3px solid var(--c);outline-offset:2px}
 .pk{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
 .pk li{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
@@ -82,10 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 @page{size:A4 landscape;margin:10mm}
 @media print{
   body{background:#fff;color:#1d2025;font-size:9pt}
-  .home,.lenzen,.route,.coach,.sec,.voet,.legenda,.pk .vl,.hero p{display:none!important}
+  .home,.lenzen,.route,.coach,.sec,.voet,.pk .vl,.hero p{display:none!important}
   .hero{padding:0}.hero h1{font-size:18pt}
   .uitleg{border:0;padding:0;margin:2mm 0;font-size:9pt}
-  .kaartwrap{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .overzicht{break-after:page;grid-template-columns:repeat(4,1fr);gap:3mm}.vak{padding:2mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kies{display:none}
   .groepen{grid-template-columns:repeat(4,1fr);gap:3mm}
   .groep{break-inside:avoid;padding:2mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .groep h3{font-size:10pt}.pk .q{font-size:8.5pt}.pk .i,.pk .tags{display:none}.pk li{padding:1.2mm 0}
@@ -97,29 +99,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="w hero">
   <a class="home" href="../">← Coachen</a>
   <h1>Ontdekkaart</h1>
-  <p>Een kaart vol vragen om een challenge te vinden. Geen opdrachten, maar prikkels: kies er een die je nieuwsgierig maakt en maak hem van jezelf. Bekijk de kaart door verschillende lenzen, want elke lens laat andere verbanden zien.</p>
+  <p>Ideeën om een challenge te vinden, geordend in gebieden. Geen opdrachten, maar prikkels: kies er een die je nieuwsgierig maakt en maak hem van jezelf. Bekijk ze vanuit verschillende perspectieven, want elk perspectief laat andere verbanden zien.</p>
 </header>
 
 <main class="w">
-  <div class="lenzen" id="lenzen" role="group" aria-label="Kies een lens"></div>
+  <p class="kies">Bekijk de ideeën vanuit een perspectief:</p>
+  <div class="lenzen" id="lenzen" role="group" aria-label="Kies een perspectief"></div>
   <div class="uitleg" id="uitleg"></div>
-  <div class="kaartwrap"><svg id="kaart" viewBox="0 0 1000 540" role="group" aria-label="Kaart met eilanden"></svg>
-    <div class="legenda"><span><i style="background:#fff;border:2px solid var(--mute)"></i>vraag</span><span><i style="background:#fff;border:3px solid #1d2025"></i>wil ik doen</span><span><i style="background:#1d2025"></i>gedaan, met vlag</span></div></div>
+  <div class="overzicht" id="overzicht"></div>
   <div class="route" id="route"></div>
   <div class="groepen" id="groepen"></div>
 
   <section class="sec">
     <h2>Voor coaches</h2>
     <div class="coach">
-      <div class="pr"><h3>Kies je lens</h3><p>Elke lens is een andere bril op dezelfde ruim vijftig vragen. De eilanden liggen dicht bij vakken en interesses; de grote vragen werken goed voor leerlingen die nog niet weten wat ze willen. Wissel gerust.</p></div>
+      <div class="pr"><h3>Kies je perspectief</h3><p>Elk perspectief is een andere bril op dezelfde bijna zeventig ideeën. De gebieden liggen dicht bij vakken en interesses; de grote vragen werken goed voor leerlingen die nog niet weten wat ze willen. Wissel gerust.</p></div>
       <div class="pr"><h3>Samen kijken</h3><p>Open de kaart samen met een leerling. Vraag: welke vraag trekt je, en waarom? Laat de leerling er daarna een eigen vraag van maken. De prikkel is een begin, geen opdracht.</p></div>
-      <div class="pr"><h3>Witte plekken</h3><p>Leerlingen kunnen vlaggetjes zetten. Dan zie je welke eilanden ze nog niet bezocht hebben. Gebruik dat als gespreksstof, niet als verplichting: soms is diep in één gebied ook prima.</p></div>
-      <div class="pr"><h3>Wissel van lens als je vastzit</h3><p>Komt een leerling steeds bij hetzelfde uit? Kijk dan door "Wat je doet" (eens iets maken in plaats van onderzoeken) of door "Inzoomen" (maak het kleiner of juist groter).</p></div>
-      <div class="pr"><h3>Printen</h3><p>Met de printknop maak je van de huidige lens een A4 liggend: de kaart en alle vragen per eiland. Later volgt een grote poster voor in het lokaal.</p></div>
-      <div class="pr"><h3>Privacy</h3><p>Vlaggetjes worden alleen in de browser van de leerling bewaard. Er gaat niets naar de school of naar mij.</p></div>
+      <div class="pr"><h3>Witte plekken</h3><p>Leerlingen kunnen een ★ of ✓ zetten. Dan zie je in welke gebieden ze nog niets gedaan hebben. Gebruik dat als gespreksstof, niet als verplichting: soms is diep in één gebied ook prima.</p></div>
+      <div class="pr"><h3>Wissel van perspectief als je vastzit</h3><p>Komt een leerling steeds bij hetzelfde uit? Kijk dan door "Wat je doet" (eens iets maken in plaats van onderzoeken) of door "Inzoomen" (maak het kleiner of juist groter).</p></div>
+      <div class="pr"><h3>Printen</h3><p>Met de printknop maak je van het huidige perspectief een A4 liggend: het overzicht en alle ideeën per gebied. Later volgt een grote poster voor in het lokaal.</p></div>
+      <div class="pr"><h3>Privacy</h3><p>Sterren en vinkjes worden alleen in de browser van de leerling bewaard. Er gaat niets naar de school of naar mij.</p></div>
     </div>
   </section>
-  <p style="margin-top:20px"><button class="reset" id="reset">Mijn vlaggetjes wissen op dit apparaat</button></p>
+  <p style="margin-top:20px"><button class="reset" id="reset">Mijn sterren en vinkjes wissen op dit apparaat</button></p>
 </main>
 <footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0.</footer>
 
@@ -131,46 +133,19 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 let lens=L[0].id,focus=null;
 try{const h=location.hash.slice(1);if(L.some(l=>l.id===h))lens=h}catch(e){}
 
-/* eenvoudige, vaste random voor de eilandvormen */
-function rng(seed){let s=seed*9301+49297;return()=>((s=(s*9301+49297)%233280)/233280)}
-function blob(cx,cy,r,seed){const R=rng(seed),n=10,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(0.82+R()*0.3);pts.push([cx+Math.cos(a)*rr*1.25,cy+Math.sin(a)*rr*0.95])}
-  let d=`M${((pts[0][0]+pts[n-1][0])/2).toFixed(1)},${((pts[0][1]+pts[n-1][1])/2).toFixed(1)}`;
-  for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];d+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)},${((p[1]+q[1])/2).toFixed(1)}`}return d+'Z'}
-
-function raster(n){const cols=n<=3?n:n<=6?3:n<=8?4:5,rows=Math.ceil(n/cols),cw=1000/cols,H=rows*255+30,pos=[];
-  for(let i=0;i<n;i++){const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),c=i%cols,off=(1000-inRow*cw)/2;pos.push([off+cw*(c+.5),30+r*255+150])}
-  return {pos,cw,H}}
-function regels(naam,max){if(naam.length<=max)return [naam];const i=naam.lastIndexOf(' en ');const j=naam.indexOf(', ');
-  const k=j>0&&j<naam.length-4?j+1:i>0?i:naam.lastIndexOf(' ');return [naam.slice(0,k).trim(),naam.slice(k).trim()]}
 function lensKnoppen(){
   document.getElementById('lenzen').innerHTML=L.map(l=>`<button class="lens" data-lens="${l.id}" aria-pressed="${l.id===lens}"><b>${l.naam}</b><span>${l.kort}</span></button>`).join('');
   const l=L.find(x=>x.id===lens);document.getElementById('uitleg').innerHTML=`<b>${l.naam}.</b> ${esc(l.uitleg)}`;
 }
-function kaart(){
-  const l=L.find(x=>x.id===lens),{pos,cw,H}=raster(l.g.length),max=Math.max(...l.g.map(g=>P.filter(p=>p.t[lens]===g[0]).length));
-  const svg=document.getElementById('kaart');svg.setAttribute('viewBox',`0 0 1000 ${H}`);
-  let h='';
-  for(let i=0;i<Math.round(H/40);i++){const y=20+i*40,x=(i*137)%1000;h+=`<path d="M${x} ${y} q10 -6 20 0 t20 0" stroke="var(--golf)" stroke-width="2" fill="none"/>`}
-  const fs=cw<230?16:19,maxc=Math.floor(cw/(fs*0.62));
-  l.g.forEach(([id,naam,kleur],i)=>{
-    const ps=P.filter(p=>p.t[lens]===id),[cx,cy]=pos[i],r=Math.min(cw*0.33,40+44*Math.sqrt(ps.length/max)*(l.g.length<=4?1.3:1));
-    const R=rng(i*31+lens.charCodeAt(0));
-    let dots='';ps.forEach((p,k)=>{const a=k*2.4+R()*0.5,rr=r*0.55*Math.sqrt((k+0.6)/ps.length);const x=cx+Math.cos(a)*rr*1.2,y=cy+6+Math.sin(a)*rr*0.8;
-      const v=V[p.id];dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v?7:5}" fill="${v==='gedaan'?'#1d2025':'#fff'}" stroke="${v==='wil'?'#1d2025':v?'#fff':'rgba(0,0,0,.25)'}" stroke-width="${v==='wil'?3:1.5}"><title>${esc(p.q)}</title></circle>`;
-      if(v==='gedaan')dots+=`<path d="M${x.toFixed(1)} ${(y-7).toFixed(1)} v-16 l12 5 l-12 5" stroke="#1d2025" stroke-width="1.6" fill="#fff"/>`});
-    const bezocht=ps.some(p=>V[p.id]==='gedaan');
-    h+=`<g class="eiland${focus&&focus!==id?' dim':''}" data-g="${id}" tabindex="0" role="button" aria-label="${esc(naam)}, ${ps.length} vragen">
-      <path class="land" d="${blob(cx,cy,r+6,i*7+3)}" fill="${kleur}" opacity=".22"/>
-      <path class="land" d="${blob(cx,cy,r,i*7+3)}" fill="${kleur}" opacity="${bezocht?1:.82}"/>
-      ${dots}
-      ${regels(naam,maxc).map((t,k,a)=>`<text x="${cx}" y="${cy-r*0.98-10-(a.length-1-k)*(fs+2)}" text-anchor="middle" font-family="Lexend,sans-serif" font-size="${fs}" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--zee)" stroke-width="5">${esc(t)}</text>`).join('')}</g>`;
-  });
-  document.getElementById('kaart').innerHTML=h;
+function overzicht(){
+  const l=L.find(x=>x.id===lens);
+  document.getElementById('overzicht').innerHTML=l.g.map(([id,naam,kleur,uitleg,subs])=>{const ps=P.filter(p=>p.t[lens]===id),ged=ps.filter(p=>V[p.id]==='gedaan').length,wil=ps.filter(p=>V[p.id]==='wil').length;
+    return `<button class="vak" data-g="${id}" aria-pressed="${focus===id}" style="--c:${kleur}"><h3>${esc(naam)}</h3><p>${esc(uitleg)}</p>${subs?`<div class="subs">${subs.split(', ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="tel">${ps.length} ideeën <span>${ged?'✓ '+ged:''}${ged&&wil?' · ':''}${wil?'★ '+wil:''}</span></div></button>`}).join('');
 }
 function groepen(){
   const l=L.find(x=>x.id===lens);
-  document.getElementById('groepen').innerHTML=l.g.map(([id,naam,kleur])=>{const ps=P.filter(p=>p.t[lens]===id);
-    return `<section class="groep${focus===id?' focus':''}" id="g-${id}" style="--c:${kleur}"><h3>${esc(naam)}<span>${ps.length} vragen</span></h3><ul class="pk">${ps.map(p=>{
+  document.getElementById('groepen').innerHTML=l.g.filter(([id])=>!focus||focus===id).map(([id,naam,kleur,uitleg])=>{const ps=P.filter(p=>p.t[lens]===id);
+    return `<section class="groep${focus===id?' focus':''}" id="g-${id}" style="--c:${kleur}"><h3>${esc(naam)}<span>${ps.length} ideeën</span></h3><p class="gu">${esc(uitleg)}</p><ul class="pk">${ps.map(p=>{
       const tags=L.filter(x=>x.id!==lens&&['w','e','d','s'].includes(x.id)).map(x=>{const g=x.g.find(g=>g[0]===p.t[x.id]);return g?`<span class="tag">${esc(g[1])}</span>`:''}).join('');
       return `<li class="${V[p.id]==='gedaan'?'gedaan':''}"><span class="q">${esc(p.q)}</span><span class="vl"><button data-p="${p.id}" data-v="wil" aria-pressed="${V[p.id]==='wil'}" title="Wil ik doen" aria-label="Wil ik doen">★</button><button data-p="${p.id}" data-v="gedaan" aria-pressed="${V[p.id]==='gedaan'}" title="Gedaan" aria-label="Gedaan">✓</button></span><span class="i">${esc(p.idee)}</span><span class="tags">${tags}</span></li>`}).join('')}</ul></section>`}).join('');
 }
@@ -178,20 +153,19 @@ function route(){
   const l=L.find(x=>x.id===lens),g=Object.values(V),wil=g.filter(v=>v==='wil').length,ged=g.filter(v=>v==='gedaan').length;
   const wit=l.g.filter(([id])=>!P.some(p=>p.t[lens]===id&&V[p.id]==='gedaan')).map(g=>g[1]);
   document.getElementById('route').innerHTML=`<span>Mijn route: <b>${ged}</b> gedaan, <b>${wil}</b> op mijn verlanglijst.</span>`+
-    (ged?`<span class="wit">Nog niet bezocht in deze lens: ${wit.length?wit.join(', '):'niets, je bent overal geweest!'}</span>`:`<span class="wit">Zet een ★ bij vragen die je trekken en een ✓ als je er een challenge over hebt gedaan.</span>`)+
-    `<button class="btn" id="print">Print deze lens</button>${focus?'<button class="btn" id="alles">Toon alle eilanden</button>':''}`;
+    (ged?`<span class="wit">Hier ben je nog niet geweest: ${wit.length?wit.join(', '):'niets, je hebt overal iets gedaan!'}</span>`:`<span class="wit">Zet een ★ bij ideeën die je trekken en een ✓ als je er een challenge over hebt gedaan.</span>`)+
+    `<button class="btn" id="print">Print dit perspectief</button>${focus?'<button class="btn" id="alles">Toon alle gebieden</button>':''}`;
 }
-function alles(){lensKnoppen();kaart();groepen();route()}
+function alles(){lensKnoppen();overzicht();groepen();route()}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,.eiland');if(!b)return;
+  const b=e.target.closest('button');if(!b)return;
   if(b.dataset.lens){lens=b.dataset.lens;focus=null;history.replaceState(null,'','#'+lens);alles();return}
-  if(b.classList.contains('eiland')){focus=focus===b.dataset.g?null:b.dataset.g;alles();if(focus)document.getElementById('g-'+focus).scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(b.classList.contains('vak')){focus=focus===b.dataset.g?null:b.dataset.g;alles();document.getElementById('groepen').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.p){const id=+b.dataset.p,v=b.dataset.v;V[id]===v?delete V[id]:V[id]=v;save();alles();return}
   if(b.id==='print'){window.print();return}
   if(b.id==='alles'){focus=null;alles();return}
-  if(b.id==='reset'){if(confirm('Alle vlaggetjes op dit apparaat wissen?')){V={};save();alles()}}
+  if(b.id==='reset'){if(confirm('Alle sterren en vinkjes op dit apparaat wissen?')){V={};save();alles()}}
 });
-document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.eiland');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 alles();
 </script>
 </body>

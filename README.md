@@ -18,7 +18,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Leesstempels** (`lezen/stempels.html`): per tekst een A4 met 12 stempels op ware grootte, een vel met alle stempels en een spaarkaart.
 
-- **Ontdekkaart** (`kaart/`): 51 prikkelende vragen voor challenges, te bekijken door zes lenzen (tien eilanden, grote vragen, wat je doet, inzoomen, tijdlijn, duurzaamheid). Leerlingen zetten vlaggetjes; alles blijft in de browser. Vragen staan in `kaart/prikkels.js`.
+- **Ontdekkaart** (`kaart/`): 67 prikkelende vragen voor challenges, te bekijken vanuit zes perspectieven (dertien gebieden, grote vragen, wat je doet, inzoomen, tijdlijn, duurzaamheid). Leerlingen zetten vlaggetjes; alles blijft in de browser. Vragen staan in `kaart/prikkels.js`.
 
 ## Komt nog
 
