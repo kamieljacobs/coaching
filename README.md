@@ -6,7 +6,7 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 ## Wat er staat
 
-- **Reflectiekast** (`reflectiekast/`): bovenaan de *reflectiemomenten*: formulieren die leerlingen drie of vier keer per jaar invullen, met een vaste kern (steeds dezelfde meters en het doel van de vorige keer), een keuzekaart, een jaaroverzicht en zeven blends naar keuze. Daaronder 27 soorten reflectiewerkbladen voor tussendoor in zeven laadjes. Alles in drie niveaus (Start, Verdieping, Expert), met een coachkaart per onderdeel. Te printen vanaf de site of te downloaden als PDF (`reflectiekast/pdf/`).
+- **Reflectiekast** (`reflectiekast/`): bovenaan de *reflectiemomenten*: formulieren die leerlingen drie of vier keer per jaar invullen, met een vaste kern *Mijn kompas* (de periode in één zin, de challenges, een kompas met zes armen en de eigen koers), een keuzekaart, een jaaroverzicht en zeven blends naar keuze (leerlingen vullen die ook digitaal in op https://kamieljacobs.github.io/reflecteren-agora/, repo `kamieljacobs/reflecteren-agora`, met dezelfde vragen). Daaronder 27 soorten reflectiewerkbladen voor tussendoor in zeven laadjes. Alles in drie niveaus (Start, Verdieping, Expert), met een coachkaart per onderdeel. Te printen vanaf de site of te downloaden als PDF (`reflectiekast/pdf/`).
 
 - **Taalbewust lesgeven** (`taal/`): theorie en onderzoek over taal in het vak, de koppeling met reflectie en eigen werkvormen.
 
