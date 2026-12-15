@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reflectiekast · Coachen</title>
-<meta name="claude:search" content="Een ladekast met reflectiewerkbladen voor leerlingen in het voortgezet onderwijs, verdeeld over zeven laadjes zoals challenges, voortgang, kwaliteiten, motivatie, samenwerken en vooruitkijken. Elk werkblad bestaat in drie niveaus, van veel steun tot zelfstandig reflecteren. Je kiest een laadje en een niveau en bekijkt de A4-bladen met een coachkaart erbij. Bovenaan staan reflectieformulieren voor drie of vier reflectiemomenten per jaar: een vaste kern met steeds dezelfde meters en een blend naar keuze, ook in drie niveaus.">
+<meta name="claude:search" content="Een ladekast met reflectiewerkbladen voor leerlingen in het voortgezet onderwijs, verdeeld over zeven laadjes zoals challenges, voortgang, kwaliteiten, motivatie, samenwerken en vooruitkijken. Elk werkblad bestaat in drie niveaus, van veel steun tot zelfstandig reflecteren. Je kiest een laadje en een niveau en bekijkt de A4-bladen met een coachkaart erbij. Bovenaan staan reflectieformulieren voor drie of vier reflectiemomenten per jaar: een vaste kern met steeds dezelfde meters en een thema naar keuze, ook in drie niveaus.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.kast{position:static;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}.kast .kh{display:none}.lade{flex:0 0 auto;width:auto;grid-template-columns:12px auto}.lade .ct{display:none}}
 </style>
 <header class="top">
-  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Reflectie voor leerlingen op twee manieren. <b>Reflectiemomenten</b>: drie of vier keer per jaar een vaste kern plus een blend naar keuze, zodat je de groei over het jaar ziet. <b>Laadjes</b>: losse werkbladen voor tussendoor. Alles in drie niveaus: Start, Verdieping en Expert. Leerlingen kunnen de reflectiemomenten ook invullen op <a href="https://kamieljacobs.github.io/reflecteren-agora/">Reflecteren</a>.</p></div>
+  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Reflectie voor leerlingen op twee manieren. <b>Reflectiemomenten</b>: drie of vier keer per jaar een vaste kern plus een thema naar keuze, zodat je de groei over het jaar ziet. <b>Laadjes</b>: losse werkbladen voor tussendoor. Alles in drie niveaus: Start, Verdieping en Expert. Leerlingen kunnen de reflectiemomenten ook invullen op <a href="https://kamieljacobs.github.io/reflecteren-agora/">Reflecteren</a>.</p></div>
 </header>
 <div class="wrap">
 <nav class="kast" id="kast" aria-label="Laadjes"></nav>
@@ -226,16 +226,16 @@ const L=[
 const NIV=['','Start','Verdieping','Expert'];
 const NIVUIT=['','Veel steun: kiezen, kleuren, een cijfer geven en zinnen afmaken. Weinig schrijven.','Een cijfer met uitleg en een voorbeeld. Oorzaak en gevolg, en een volgende stap.','Cijfers als anker, daarnaast patronen zien, een model gebruiken en een eigen leervraag. Altijd met een volgende stap.'];
 L.forEach((l,i)=>l.nr=i);
-/* ---------- reflectiemomenten: vaste kern + blends ---------- */
+/* ---------- reflectiemomenten: vaste kern + thema’s ---------- */
 const FL=[
  {id:'f-kern',n:'Mijn kompas',k:'#6b7280',kort:'de vaste kern',
-  sub:'De vaste kern die elke leerling bij elk reflectiemoment invult: de periode in één zin, de challenges, het kompas met zes armen en de eigen koers. Omdat het kompas elke keer gelijk is, zie je de vorm door het jaar veranderen. Met de keuzekaart en het jaaroverzicht.',
+  sub:'De vaste kern die elke leerling bij elk reflectiemoment invult: in het kort terugblik, challenges, trots, motivatie, leren en samen, daarna het kompas met zes armen en de eigen koers. Omdat het kompas elke keer gelijk is, zie je de vorm door het jaar veranderen. Met de keuzekaart en het jaaroverzicht.',
   wanneer:'Bij elk reflectiemoment, 3 of 4 keer per jaar, kort voor een coachgesprek. De eerste keer is het een nulmeting.',
-  hoe:'Eerst de kern (ongeveer 5 minuten), daarna een blend naar keuze (10 tot 15 minuten). De leerling neemt beide mee naar het coachgesprek.',
+  hoe:'Eerst de kern (ongeveer 5 minuten), daarna een thema naar keuze (10 tot 15 minuten). De leerling neemt beide mee naar het coachgesprek.',
   tip:'Laat de leerling na elk moment de vorm in het jaaroverzicht tekenen, elke keer in een andere kleur. Vraag dan: welke arm groeit, welke krimpt, en wat zegt dat?'},
  {id:'f-trots',n:'Terugblik en trots',k:'#e4572e',kort:'wat ging er goed?',kiesals:'wat je deze periode bereikt hebt en waar je trots op kunt zijn.',
   sub:'Terugkijken op de challenges van de afgelopen periode: wat leverden ze op, waar ben je trots op en wat deed je toen het lastig was?',
-  wanneer:'Na een periode met afgeronde challenges of een presentatie. Ook een goede eerste blend voor leerlingen die nog weinig reflecteren.',
+  wanneer:'Na een periode met afgeronde challenges of een presentatie. Ook een goede eerste thema voor leerlingen die nog weinig reflecteren.',
   hoe:'Begin het gesprek bij de trots. Vraag daarna naar het lastige moment: wat deed de leerling, en wat zegt dat over hem of haar?',
   tip:'Vraag bij trots altijd: wat deed jij zelf waardoor dit lukte? Dan wordt het iets wat de leerling opnieuw kan doen.'},
  {id:'f-doelen',n:'Doelen en groei',k:'#5a9a3a',kort:'kleine stappen',kiesals:'hoe je een doel haalbaar maakt en stap voor stap bereikt.',
@@ -733,28 +733,30 @@ const ARMEN=[['Nieuwsgierigheid','Ik werk aan dingen die ik echt wil weten.'],['
 const SCH='1 = helemaal niet · 5 = helemaal wel';
 const KHINT='Zet op elke arm een stip: 1 = bijna niet, 5 = helemaal. Verbind de stippen.';
 const WOOPK=['*Wens:* waar wil ik heen?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'];
-addF('kern','keuze','Keuzekaart','Voor de leerling: welke blend en welk niveau kies ik dit keer? Met een rij om de keuzes van het jaar bij te houden.',{
-1:{f:['Naam'],b:[{t:'intro',x:'Elke keer vul je eerst *Mijn kompas* in. Daarna kies je *één blend* en *één niveau*. Probeer dit jaar verschillende blends.'},
- {t:'table',q:'Kies een blend',h:['Blend','Kies deze als je inzicht wilt krijgen in…'],w:[46,null],rows:FL.slice(1).map((l,i)=>`*${i+1}. ${l.n}*|${l.kiesals}`),rh:10.5},
+addF('kern','keuze','Keuzekaart','Voor de leerling: welk thema en welk niveau kies ik dit keer? Met een rij om de keuzes van het jaar bij te houden.',{
+1:{f:['Naam'],b:[{t:'intro',x:'Elke keer vul je eerst *Mijn kompas* in. Daarna kies je *één thema* en *één niveau*. Probeer dit jaar verschillende thema’s.'},
+ {t:'table',q:'Kies een thema',h:['Thema','Kies deze als je inzicht wilt krijgen in…'],w:[46,null],rows:FL.slice(1).map((l,i)=>`*${i+1}. ${l.n}*|${l.kiesals}`),rh:10.5},
  {t:'table',q:'Kies een niveau',h:['Niveau','Kies dit als…'],w:[46,null],rows:[1,2,3].map(n=>`*${NIV[n]}*|${NIVKIES[n]}`),rh:10},
- {t:'table',q:'Mijn keuzes dit jaar',h:['Moment','Blend','Niveau','Waarom deze keuze?'],w:[22,44,26,null],rows:['1','2','3','4'],rh:11},
- {t:'tip',x:'*Tip:* is een niveau te makkelijk? Probeer de volgende keer een hoger niveau. Je coach kan ook een blend voorstellen.'}]}},1);
-addF('kern','kern','Mijn kompas','De vaste kern: de periode in één zin, de challenges, het kompas met zes armen en de eigen koers. Het kompas is op alle niveaus gelijk, zodat je het hele jaar kunt vergelijken.',{
-1:{f:FM,b:[{t:'start',s:['Als deze periode een titel had, dan was het…','Deze periode werkte ik aan deze challenges:','De challenge die er het meest toe deed:'],n:1},
+ {t:'table',q:'Mijn keuzes dit jaar',h:['Moment','Thema','Niveau','Waarom deze keuze?'],w:[22,44,26,null],rows:['1','2','3','4'],rh:11},
+ {t:'tip',x:'*Tip:* is een niveau te makkelijk? Probeer de volgende keer een hoger niveau. Je coach kan ook een thema voorstellen.'}]}},1);
+addF('kern','kern','Mijn kompas','De vaste kern: terugblik, challenges, trots, motivatie, leren en samen in het kort, dan het kompas met zes armen en de eigen koers. Het kompas is op alle niveaus gelijk, zodat je het hele jaar kunt vergelijken.',{
+1:{f:FM,b:[{t:'start',s:['*Terugblik:* als deze periode een titel had, dan was het…','*Challenges:* hier werkte ik aan…','*Trots:* hier ben ik trots op…','*Motivatie:* dit gaf me energie…','*Leren:* dit heb ik geleerd…','*Samen:* iemand die mij hielp, of die ik hielp…'],n:1},
  {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'start',s:['Waar ik vorige keer heen wilde, en waar ik nu ben:','Een moment waarop ik trots was:','Hier wil ik nu heen:','Mijn eerste stap, en wie of wat ik nodig heb:'],n:1},
+ {t:'start',s:['*Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…','Hier wil ik nu heen, en mijn eerste stap is…'],n:1},
  {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]},
-2:{f:FM,b:[{t:'two',c:[{t:'open',q:'Mijn periode in één zin',hint:'Als het een titel had…',n:1},{t:'open',q:'De challenge die er het meest toe deed, en waarom',n:1}]},
+2:{f:FM,b:[{t:'two',c:[{t:'open',q:'*Terugblik:* mijn periode in één zin',n:1},{t:'open',q:'*Challenges:* welke deed er het meest toe?',n:1}]},
+ {t:'two',c:[{t:'open',q:'*Trots:* waar ben ik trots op, en wat deed ik zelf?',n:1},{t:'open',q:'*Motivatie:* wat gaf en kostte energie?',n:1}]},
+ {t:'two',c:[{t:'open',q:'*Leren:* wat leerde ik, en wat werkte?',n:1},{t:'open',q:'*Samen:* voor wie deed ik ertoe, en wie voor mij?',n:1}]},
  {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'two',c:[{t:'open',q:'Mijn sterkste arm: waar zie ik dat aan?',n:2},{t:'open',q:'Mijn zwakste arm: wat zou helpen?',n:2}]},
- {t:'open',q:'Mijn koers van vorige keer: waar ben ik uitgekomen, en hoe kwam dat?',n:1},
- {t:'two',c:[{t:'open',q:'Hier wil ik nu heen',hint:'En hoe weet ik dat ik er ben?',n:2},{t:'open',q:'Wat of wie heb ik nodig?',n:2}]},
+ {t:'open',q:'*Koers:* waar wilde ik vorige keer heen, waar ben ik uitgekomen, en hoe kwam dat?',n:1},
+ {t:'two',c:[{t:'open',q:'Hier wil ik nu heen',hint:'En hoe weet ik dat ik er ben?',n:1},{t:'open',q:'Wat of wie heb ik nodig?',n:1}]},
  {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]},
-3:{f:FM,b:[{t:'two',c:[{t:'open',q:'Mijn periode in één zin',n:1},{t:'open',q:'De challenge die er het meest toe deed, en waarom',n:1}]},
- {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'open',q:'Vergelijk je vorm met de vorige keer. Wat is veranderd, en wat zegt dat over jou?',n:2},
- {t:'open',q:'Mijn koers van vorige keer: waar ben ik uitgekomen? Wat leerde ik over hoe ik werk?',n:1},
- {t:'table',q:'Mijn koers voor de komende periode (WOOP)',h:['','Ingevuld'],w:[46,null],rows:WOOPK,rh:9},
+3:{f:FM,b:[{t:'two',c:[{t:'open',q:'*Terugblik:* mijn periode in één zin',n:1},{t:'open',q:'*Challenges:* welke deed er het meest toe, en wat zegt dat?',n:1}]},
+ {t:'two',c:[{t:'open',q:'*Trots:* wat maakte dat mogelijk?',n:1},{t:'open',q:'*Motivatie:* wanneer wilde ik het, wanneer moest het?',n:1}]},
+ {t:'two',c:[{t:'open',q:'*Leren:* welke aanpak werkte, en hoe weet ik dat?',n:1},{t:'open',q:'*Samen:* waar schuurde het, en wat was mijn aandeel?',n:1}]},
+ {t:'kompas',q:'Mijn kompas',hint:'Zet op elke arm een stip en verbind ze. Vergelijk je vorm daarna met de vorige keer.'},
+ {t:'open',q:'*Koers:* wat is er veranderd sinds vorige keer, en wat leerde ik over hoe ik werk?',n:1},
+ {t:'two',c:[{t:'open',q:'Hier wil ik nu heen, en mijn eerste stap',n:2},{t:'open',q:'Wat kan me tegenhouden, en wat doe ik dan?',hint:'Als … dan …',n:2}]},
  {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]}});
 addF('kern','jaar','Mijn jaaroverzicht','Eén blad voor het hele jaar: de leerling tekent na elk moment de vorm van het kompas, elke keer in een andere kleur, en schrijft de titel en de koers erbij.',{
 1:{f:['Naam','Schooljaar'],b:[{t:'intro',x:'Teken na elk reflectiemoment je kompas hier over, *elke keer in een andere kleur*. Zo zie je je jaar in één oogopslag.'},
@@ -762,7 +764,7 @@ addF('kern','jaar','Mijn jaaroverzicht','Eén blad voor het hele jaar: de leerli
  {t:'table',q:'Mijn titels en koersen',h:['Moment','Titel van de periode','Mijn koers'],w:[22,null,null],rows:['1','2','3','4'],rh:13},
  {t:'open',q:'Welke arm groeide, welke kromp? Wat ben je nu meer of anders dan aan het begin van het jaar?',grow:1}]}},1);
 
-/* === Blend 1: terugblik en trots === */
+/* === Thema 1: terugblik en trots === */
 addF('trots','trots','Terugblik en trots','Terugkijken op de challenges van deze periode, op een hoogtepunt en op een lastig moment.',{
 1:{f:FM,b:[{t:'start',s:['Deze periode werkte ik aan deze challenges:'],n:2},
  {t:'check',q:'Waar ben ik trots op?',hint:'Kruis aan wat past.',o:['iets wat af is','iets wat ik voor het eerst durfde','dat ik doorzette','iets wat ik voor een ander deed','iets nieuws wat ik kan','iets wat ik gemaakt heb'],cols:2,other:1},
@@ -779,7 +781,7 @@ addF('trots','trots','Terugblik en trots','Terugkijken op de challenges van deze
  {t:'open',q:'Welk patroon zie ik terug in hoe ik werk, ook bij eerdere challenges?',n:2},
  {t:'next',x:'Dit neem ik mee naar de volgende periode'}]}});
 
-/* === Blend 2: doelen en groei === */
+/* === Thema 2: doelen en groei === */
 addF('doelen','doelen','Doelen en groei','Het doel uit de kern uitwerken in stappen, met een plan voor wat het kan tegenhouden.',{
 1:{f:FM,b:[{t:'start',s:['Ik wil beter worden in…'],n:1},
  {t:'svg',q:'Mijn trap naar het doel',hint:'Schrijf op elke trede een kleine stap.',f:'stairs',n:4,h:78},
@@ -797,7 +799,7 @@ addF('doelen','doelen','Doelen en groei','Het doel uit de kern uitwerken in stap
  {t:'open',q:'Wanneer kijk ik tussendoor of ik op koers lig, en met wie?',n:1},
  {t:'next',x:'Mijn eerste stap, en wanneer en waar ik die zet'}]}});
 
-/* === Blend 3: motivatie en energie === */
+/* === Thema 3: motivatie en energie === */
 const WAAROM=['Het moet van een ander','Anders voel ik me schuldig','Ik vind het belangrijk','Het past bij wie ik ben','Ik vind het gewoon leuk'];
 addF('motivatie','motivatie','Motivatie en energie','Wat energie geeft en kost, waarom de leerling doet wat hij of zij doet, en wanneer er flow was.',{
 1:{f:FM,b:[{t:'two',c:[{t:'open',q:'Dit geeft mij energie',hint:'Mensen, plekken, vakken, dingen die ik doe.',n:4},{t:'open',q:'Dit kost mij energie',n:4}]},
@@ -814,7 +816,7 @@ addF('motivatie','motivatie','Motivatie en energie','Wat energie geeft en kost, 
  {t:'open',q:'Welke van de drie (achter staan, beter worden, ertoe doen) staat nu het laagst? Wat zou helpen?',n:3},
  {t:'next',x:'Wat ik ga veranderen, en hoe ik merk of het werkt'}]}});
 
-/* === Blend 4: hoe ik leer === */
+/* === Thema 4: hoe ik leer === */
 const LEER=['Ik maak een planning en houd me eraan.','Ik begin op tijd.','Ik weet welke manier van leren bij een taak past.','Ik vraag hulp als ik vastloop.','Ik controleer mijn werk voordat ik het inlever.'];
 addF('leerder','leerder','Hoe ik leer','Plannen, leerstrategieën, uitstellen en hulp vragen: wat werkte en wat probeer je bewust anders?',{
 1:{f:FM,b:[{t:'check',q:'Zo plande ik mijn werk',hint:'Kruis aan.',o:['in LEO','in een agenda of app','op papier','in mijn hoofd','samen met mijn coach','niet echt'],cols:3},
@@ -831,7 +833,7 @@ addF('leerder','leerder','Hoe ik leer','Plannen, leerstrategieën, uitstellen en
  {t:'open',q:'Waar stelde ik uit, en wat zat daarachter? Zie ik een patroon?',n:2},
  {t:'next',x:'Welke aanpak probeer ik bewust uit, en hoe meet ik of het werkt?',n:2}]}});
 
-/* === Blend 5: samen === */
+/* === Thema 5: samen === */
 const SAMEN=['Ik luister naar de ideeën van anderen.','Ik doe mijn deel van het werk.','Ik geef eerlijke en vriendelijke feedback.','Ik kan feedback aannemen.','Anderen kunnen op mij rekenen.'];
 addF('samen','samen','Samen','Samenwerken, feedback geven en krijgen, en voor wie je ertoe deed.',{
 1:{f:FM,b:[{t:'start',s:['Ik werkte samen met … aan …'],n:1},
@@ -849,7 +851,7 @@ addF('samen','samen','Samen','Samenwerken, feedback geven en krijgen, en voor wi
  {t:'open',q:'Voor wie deed ik ertoe deze periode? En wie deed ertoe voor mij?',n:2},
  {t:'next',x:'Dit wil ik in samenwerken beter doen'}]}});
 
-/* === Blend 6: richting === */
+/* === Thema 6: richting === */
 addF('richting','richting','Richting','Nieuwsgierigheid, vakken en onderwerpen die trekken, en wat de leerling volgend jaar of later wil.',{
 1:{f:FM,b:[{t:'words',q:'Waar word ik nieuwsgierig van?',hint:'Omcirkel er een paar, of schrijf er zelf bij.',w:['dieren en natuur','het lichaam','techniek','computers en AI','bouwen en maken','geschiedenis','talen','kunst en ontwerp','muziek','sport en bewegen','mensen helpen','geld en ondernemen','het heelal','wat mensen denken','eten en koken','de wereld en reizen','recht en eerlijkheid','verhalen en schrijven']},
  {t:'start',s:['Een vak of onderwerp dat mij trekt:','Volgend jaar wil ik…'],n:1},
@@ -863,7 +865,7 @@ addF('richting','richting','Richting','Nieuwsgierigheid, vakken en onderwerpen d
  {t:'open',q:'Wat zeggen mijn challenges van dit jaar over wat ik belangrijk vind?',n:3},
  {t:'next',x:'Welke stap zet ik deze periode?'}]}});
 
-/* === Blend 7: vrije vorm === */
+/* === Thema 7: vrije vorm === */
 addF('vrij','vrij','Vrije vorm','Terugkijken in een eigen vorm: weerbericht, tijdlijn of metafoor, of een brief aan jezelf.',{
 1:{f:FM,b:[{t:'intro',x:'Maak een *weerbericht* van je afgelopen periode. Teken het weer: zon, wolken, regen, storm of een regenboog. Je mag ook meerdere soorten weer tekenen.'},
  {t:'open',box:1,grow:1},
@@ -878,7 +880,7 @@ addF('vrij','vrij','Vrije vorm','Terugkijken in een eigen vorm: weerbericht, tij
 
 /* ---------- blad renderen ---------- */
 const lad=id=>L.find(l=>l.id===id);
-const lbl=l=>l.f?(l.nr?`Blend ${l.nr} · ${l.n}`:l.n):`Laadje ${l.nr} · ${l.n}`;
+const lbl=l=>l.f?(l.nr?`Thema ${l.nr} · ${l.n}`:l.n):`Laadje ${l.nr} · ${l.n}`;
 const nivs=t=>t.een?[1]:[1,2,3];
 const foot=l=>l.f?'Reflectieformulier':'Reflectiekast';
 function sheet(t,n){const l=lad(t.lad),v=t.niv[n];const li=L.indexOf(l);
@@ -892,7 +894,7 @@ function coachSheet(l){const li=L.indexOf(l);const ts=T.filter(t=>t.lad===l.id);
  <p class="intro">${esc(l.sub)}</p>
  <div class="two"><div><h2>Wanneer</h2><p>${esc(l.wanneer)}</p></div><div><h2>Hoe</h2><p>${esc(l.hoe)}</p></div></div>
  <div class="tip">${esc(l.tip)}</div>
- <div><h2>${l.f?(l.nr?'Deze blend':'Bij de kern'):'In dit laadje'}</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
+ <div><h2>${l.f?(l.nr?'Dit thema':'Bij de kern'):'In dit laadje'}</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
  <div><h2>De drie niveaus</h2><table class="tb"><tbody>${[1,2,3].map(n=>`<tr><td class="lbl" style="width:44mm">${dots(n)} <b>${NIV[n]}</b></td><td>${(l.f?FNIVUIT:NIVUIT)[n]}</td></tr>`).join('')}</tbody></table>
  <p style="margin-top:2mm;font-size:9.5pt">${l.f?`Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. De leerling kiest zelf; die keuze zegt ook iets en is gespreksstof. Op de drie niveaus staan dezelfde kernvragen, met meer of minder steun, dus in één groep kunnen verschillende niveaus tegelijk. Het kompas in de vaste kern is op alle niveaus precies gelijk, zodat de vormen van het hele jaar te vergelijken zijn. Het verschil zit in wat er na het cijfer komt.`:`Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. Laat leerlingen een niveau hoger proberen zodra het huidige te makkelijk gaat. Bij elk werkblad staan dezelfde vragen in de drie niveaus, met meer of minder steun. Daardoor kun je in één groep verschillende niveaus tegelijk gebruiken. Op alle niveaus staat waar het kan een cijfer of schaal: voortgang bijhouden en vastleggen helpt aantoonbaar. Het verschil tussen de niveaus zit in wat er na het cijfer komt.`}</p></div>
  <div class="grow st"><h2>Aantekeningen</h2><div class="letter grow"><div class="lines" style="height:100%"></div></div></div>
@@ -945,8 +947,8 @@ function show(){const l=lad(cur);document.documentElement.style.setProperty('--a
  const ns=niv?[niv]:[1,2,3];
  box.innerHTML=`<div class="kop"><h2>${esc(l.n)}</h2><p class="sub">${esc(l.sub)}</p></div>
  <div class="bar"><div class="niv" role="group" aria-label="Niveau">${[0,1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===niv}">${n?dots(n)+' '+NIV[n]:'Alle'}</button>`).join('')}</div>
- <div class="acties"><button id="printlade">Print ${niv&&cur!=='f-kern'?'niveau '+niv:(l.f?'alles hier':'laadje')}</button><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van ${l.f?(l.nr?'deze blend':'de kern'):'dit laadje'}</a></div></div>
- <details class="coach"><summary>Coachkaart: wanneer en hoe je ${l.f?(l.nr?'deze blend':'de kern'):'dit laadje'} inzet</summary><div class="cg"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div></details>
+ <div class="acties"><button id="printlade">Print ${niv&&cur!=='f-kern'?'niveau '+niv:(l.f?'alles hier':'laadje')}</button><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van ${l.f?(l.nr?'dit thema':'de kern'):'dit laadje'}</a></div></div>
+ <details class="coach"><summary>Coachkaart: wanneer en hoe je ${l.f?(l.nr?'dit thema':'de kern'):'dit laadje'} inzet</summary><div class="cg"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div></details>
  ${ts.map(t=>`<div class="groep"><div><h3>${esc(t.titel)}</h3><p>${esc(t.doel)}</p></div><div class="rij">${(t.een?[1]:ns).map(n=>{list.push([t,n]);return `<button class="blad" data-k="${list.length-1}" aria-label="${esc(t.titel)}${t.een?'':', niveau '+n}"><div class="thumb">${sheet(t,n)}</div><div class="cap">${t.een?'Voor iedereen':dots(n)+' '+NIV[n]}</div></button>`}).join('')}</div></div>`).join('')}
  <p class="note">Klik op een blad om het groot te bekijken en los te printen. Alles in één PDF kan ook: <a href="pdf/reflectiekast-formulieren-compleet.pdf" download>alle reflectiemomenten</a> of <a href="pdf/reflectiekast-compleet.pdf" download>alle laadjes</a>.</p>`;
  fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{box.querySelectorAll('.sheet').forEach(fill)});}
