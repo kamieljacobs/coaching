@@ -248,7 +248,7 @@ const FL=[
   wanneer:'Als de meters voor energie of "ik sta achter wat ik doe" laag zijn, of als de leerling uitstelt.',
   hoe:'Kijk samen welke van de drie basisbehoeften (achter staan, beter worden, ertoe doen) het minst gevoed wordt. Daar zit de ingang.',
   tip:'"Geen zin" is zelden luiheid. Vraag naar wat er wel energie geeft: daar zit vaak een aanknopingspunt voor schoolwerk.'},
- {id:'f-leerder',n:'Ik als leerder',k:'#17a398',kort:'plannen en leren leren',kiesals:'je wilt weten hoe je slimmer kunt plannen en leren.',
+ {id:'f-leerder',n:'Hoe ik leer',k:'#17a398',kort:'plannen en leren leren',kiesals:'je wilt weten hoe je slimmer kunt plannen en leren.',
   sub:'Hoe plande de leerling, welke leerstrategieën werkten, wanneer stelde hij of zij uit en wanneer werd er hulp gevraagd?',
   wanneer:'Rond toetsweken, bij achterstand in de planning of als een leerling veel tijd kwijt is zonder dat het iets oplevert.',
   hoe:'Laat de leerling één aanpak kiezen om bewust uit te proberen tot het volgende moment. Bespreek dan of het werkte.',
@@ -804,9 +804,9 @@ addF('motivatie','motivatie','Motivatie en energie','Wat energie geeft en kost, 
  {t:'open',q:'Welke van de drie (achter staan, beter worden, ertoe doen) staat nu het laagst? Wat zou helpen?',n:3},
  {t:'next',x:'Wat ik ga veranderen, en hoe ik merk of het werkt'}]}});
 
-/* === Blend 4: ik als leerder === */
+/* === Blend 4: hoe ik leer === */
 const LEER=['Ik maak een planning en houd me eraan.','Ik begin op tijd.','Ik weet welke manier van leren bij een taak past.','Ik vraag hulp als ik vastloop.','Ik controleer mijn werk voordat ik het inlever.'];
-addF('leerder','leerder','Ik als leerder','Plannen, leerstrategieën, uitstellen en hulp vragen: wat werkte en wat probeer je bewust anders?',{
+addF('leerder','leerder','Hoe ik leer','Plannen, leerstrategieën, uitstellen en hulp vragen: wat werkte en wat probeer je bewust anders?',{
 1:{f:FM,b:[{t:'check',q:'Zo plande ik mijn werk',hint:'Kruis aan.',o:['in LEO','in een agenda of app','op papier','in mijn hoofd','samen met mijn coach','niet echt'],cols:3},
  {t:'check',q:'Dit hielp mij om te leren',o:['samenvatten','het aan iemand uitleggen','oefenen en vragen maken','een schema of tekening','filmpjes','mezelf overhoren'],cols:3,other:1},
  {t:'scale',hint:SCH,head:'',i:LEER,rh:8.6},
