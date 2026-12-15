@@ -8,6 +8,8 @@ Hoe ik leerlingen coach, en het materiaal dat ik daarvoor maak. Een werkplaats v
 
 - **Reflectiekast** (`reflectiekast/`): 27 soorten reflectiewerkbladen in zeven laadjes, elk in drie niveaus (Start, Verdieping, Expert), met een coachkaart per laadje. Te printen vanaf de site of te downloaden als PDF (`reflectiekast/pdf/`).
 
+- **Reflectieformulieren** (`reflectieformulieren/`): voor de reflectiemomenten die leerlingen drie of vier keer per jaar invullen. Een vaste kern (dezelfde meters en het doel van de vorige keer, zodat de ontwikkeling over het jaar te volgen is), een keuzekaart en een jaaroverzicht, plus zeven blends naar keuze (terugblik en trots, doelen en groei, motivatie en energie, ik als leerder, samen, richting, vrije vorm), elk in drie niveaus. PDF's in `reflectieformulieren/pdf/`.
+
 - **Taalbewust lesgeven** (`taal/`): theorie en onderzoek over taal in het vak, de koppeling met reflectie en eigen werkvormen.
 
 - **Kaders** (`kaders/`): de theorie onder de coachgesprekken, verdeeld in basis en verdieping, met de sterkte van het onderzoek.
