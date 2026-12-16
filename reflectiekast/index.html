@@ -364,7 +364,7 @@ const B={
    ARMEN.forEach((a,i)=>{const [x,y]=pt(i,6.05);const anc=Math.abs(x-cx)<2?'middle':x>cx?'start':'end';g+=`<text x="${x}" y="${y+(i===0?-.5:i===3?3:1.3)}" font-size="3.6" font-weight="600" fill="#333" text-anchor="${anc}">${esc(a[0])}</text>`});
    g+='</svg>';
    const leg=b.jaar?`<div class="aside"><b>Mijn kleuren</b><ul style="list-style:none;padding:0">${KL.map((c,i)=>`<li style="display:flex;gap:2mm;align-items:center"><span style="width:4mm;height:4mm;border-radius:50%;border:.5mm solid ${c};flex:none"></span>Moment ${i+1}: kleur ……………</li>`).join('')}</ul><p style="margin:2mm 0 0;font-size:8.5pt">Tip: zet bij elke arm een stip op het cijfer dat past en verbind de stippen.</p></div>`
-     :`<div class="aside"><b>De zes armen</b><ul>${ARMEN.map(a=>`<li>${iconSVG(ARMICON[ARMEN.indexOf(a)])}<b>${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul></div>`;
+     :`<div class="aside"><b>De zes armen</b><ul>${ARMEN.map(a=>`<li>${iconSVG(ARMICON[ARMEN.indexOf(a)])}<b>${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul><p style="margin:1.5mm 0 0;font-size:8.5pt"><b>1</b> = bijna niet, <b>5</b> = helemaal. Hoe verder naar buiten, hoe sterker.</p></div>`;
    return `<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="side" style="grid-template-columns:${b.jaar?'1fr 58mm':'1fr 64mm'};align-items:center"><div style="max-width:${b.jaar?118:96}mm;margin:0 auto;width:100%">${g}</div>${leg}</div></div>`},
  svg:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="svgw">${SV[b.f](b)}</div></div>`,
  cards:b=>`<p class="cut">✂ Knip langs de stippellijnen: vier kaartjes per blad</p><div class="cards">${Array.from({length:4},()=>`<div class="card"><div class="ct"><span>${md(b.title)}</span><small>${dots(b.niv)}</small></div><div class="sh-fields" style="font-size:8pt"><span>Naam</span><span>Datum</span></div>${b.c.map(r).join('')}</div>`).join('')}</div>`,
@@ -790,7 +790,7 @@ const addF=(lad,id,titel,doel,niv,een)=>T.push({lad:'f-'+lad,id,titel,doel,niv,e
 const FM=['Naam','Datum','Moment:  1  ·  2  ·  3  ·  4'];
 const ARMEN=[['Nieuwsgierigheid','Ik werk aan dingen die ik echt wil weten.'],['Eigen koers','Ik kies zelf en sta achter wat ik doe.'],['Groei','Ik merk dat ik beter word.'],['Verbinding','Ik hoor erbij en doe ertoe in de groep.'],['Energie','Ik heb zin in school.'],['Lef','Ik durf iets nieuws te proberen.']];
 const SCH='1 = helemaal niet · 5 = helemaal wel';
-const KHINT='Zet op elke arm een stip: 1 = bijna niet, 5 = helemaal. Verbind de stippen.';
+const KHINT='Zo gaat het nu met mij. Zet op elke arm een stip en verbind de stippen tot jouw vorm.';
 const WOOPK=['*Wens:* waar wil ik heen?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'];
 addF('kern','keuze','Keuzekaart','Voor de leerling: welk thema en welk niveau kies ik dit keer? Met een rij om de keuzes van het jaar bij te houden.',{
 1:{f:['Naam'],b:[{t:'intro',x:'Elke keer vul je eerst *Mijn kompas* in. Daarna kies je *één thema* en *één niveau*. Probeer dit jaar verschillende thema’s.'},
