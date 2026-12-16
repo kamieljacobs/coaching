@@ -805,7 +805,7 @@ function fill(s){if(s.dataset.filled)return;s.dataset.filled=1;if(s.classList.co
 const qs=new URLSearchParams(location.search);
 if(qs.has('print')){const p=qs.get('print');const pr=document.getElementById('printroot');
  const ls=p==='alles'?L.filter(l=>!l.f):p==='formulieren'?FL:[lad(p)];
- pr.innerHTML=ls.map(l=>coachSheet(l)+T.filter(t=>t.lad===l.id).map(t=>nivs(t).map(n=>sheet(t,n)).join('')).join('')).join('');
+ pr.innerHTML=ls.map(l=>(qs.get('coach')==='0'?'':coachSheet(l))+T.filter(t=>t.lad===l.id).map(t=>nivs(t).map(n=>sheet(t,n)).join('')).join('')).join('');
  pr.style.display='block';
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{pr.querySelectorAll('.sheet').forEach(fill);pr.style.display='';document.body.dataset.ready=1});
 }
@@ -813,6 +813,7 @@ if(qs.has('print')){const p=qs.get('print');const pr=document.getElementById('pr
 /* ---------- printen (werkt op de site) ---------- */
 const PDF={snel:'0-snelle-kaartjes',challenges:'1-challenges',voortgang:'2-voortgang',kwaliteiten:'3-kwaliteiten',motivatie:'4-motivatie-en-leren-leren',samenwerken:'5-samenwerken-en-feedback',vooruit:'6-vooruitkijken'};
 FL.forEach(l=>PDF[l.id]=`formulieren-${l.id.slice(2)}`);
+window.RK_LADEN=L.map(l=>[l.id,PDF[l.id],!!l.f]); /* voor tools/maak-pdfs.py */
 function printSheets(html){const pr=document.getElementById('printroot');pr.innerHTML=html;pr.style.cssText='display:block;position:absolute;left:-10000px;top:0';
  pr.querySelectorAll('.sheet').forEach(fill);pr.style.cssText='';setTimeout(()=>window.print(),50)}
 

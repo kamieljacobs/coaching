@@ -1,7 +1,10 @@
 /* Reflecteren · alle reflectieformulieren op één plek.
-   Dit bestand staat in twee repositories en moet in beide precies gelijk zijn:
-   - kamieljacobs/reflecteren-agora  (reflecties.js)        de leerlingsite: invullen en downloaden
-   - kamieljacobs/coaching           (reflectiekast/reflecties.js)  de Reflectiekast: papier en coachkaarten
+   Dit is de enige plek waar de vragen staan. Twee sites gebruiken dit bestand:
+   - de Reflectiekast op de coachsite (papier en coachkaarten);
+   - de leerlingsite kamieljacobs/reflecteren-agora laadt het rechtstreeks van
+     https://kamieljacobs.github.io/coaching/reflectiekast/reflecties.js (invullen en downloaden).
+   Na een wijziging maakt GitHub de PDF's vanzelf opnieuw (.github/workflows/pdfs.yml, tools/maak-pdfs.py).
+   Let op: de leerlingsite gebruikt ook de vorm van de gegevens. Hernoem of verwijder geen velden zonder daar te kijken.
    Een blok met alleen:'web' staat alleen op de site, alleen:'papier' alleen op papier.
    goal:1 markeert de koers (bij een start-blok: goal:2 = de tweede zin).
    rh, w, h en cols zijn opmaak voor papier; de site negeert ze. n is het aantal regels. */

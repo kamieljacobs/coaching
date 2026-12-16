@@ -1,0 +1,38 @@
+# Maakt de PDF's van de Reflectiekast opnieuw zodra de vragen of de opmaak veranderen.
+# Zo zijn de papieren formulieren (voor coaches én voor de leerlingsite) altijd gelijk aan de site.
+name: PDF's bijwerken
+on:
+  push:
+    branches: [main]
+    paths:
+      - reflectiekast/reflecties.js
+      - reflectiekast/index.html
+      - tools/maak-pdfs.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: pdfs
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-color-emoji
+      - run: python tools/maak-pdfs.py
+      - name: Opslaan als er iets veranderd is
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reflectiekast/pdf reflectiekast/papier
+          if git diff --cached --quiet; then echo "Geen veranderingen"; exit 0; fi
+          git commit -m "PDF's bijgewerkt na wijziging in de vragen"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
