@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.kast{position:static;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}.kast .kh{display:none}.lade{flex:0 0 auto;width:auto;grid-template-columns:12px auto}.lade .ct{display:none}}
 </style>
 <header class="top">
-  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Reflectie voor leerlingen op twee manieren. <b>Reflectiemomenten</b>: drie of vier keer per jaar een vaste kern plus een thema naar keuze, zodat je de groei over het jaar ziet. <b>Laadjes</b>: losse werkbladen voor tussendoor. Alles in drie niveaus: Start, Verdieping en Expert. Leerlingen kunnen de reflectiemomenten ook invullen op <a href="https://kamieljacobs.github.io/reflecteren-agora/">Reflecteren</a>.</p></div>
+  <div><a class="home" href="../">← Coachen</a><h1>Reflectiekast</h1><p>Reflectie voor leerlingen op twee manieren. <b>Reflectiemomenten</b>: drie of vier keer per jaar een vaste kern plus een thema naar keuze, zodat je de groei over het jaar ziet. <b>Laadjes</b>: losse werkbladen voor tussendoor. Alles in drie niveaus: Start, Verdieping en Expert. Leerlingen kunnen de reflectiemomenten, de halfjaarreflectie en het oudergesprek ook invullen op <a href="https://kamieljacobs.github.io/reflecteren-agora/">Reflecteren</a>.</p></div>
 </header>
 <div class="wrap">
 <nav class="kast" id="kast" aria-label="Laadjes"></nav>
@@ -112,6 +112,7 @@ button{font:inherit;color:inherit}
 .sh-fields{display:flex;gap:6mm;font-size:9pt;color:#444}
 .sh-fields span{flex:1;border-bottom:.3mm solid #999;padding-bottom:4.5mm}
 .sh-fields span.w2{flex:2}
+.kop2{font-size:11.5pt;font-weight:700;margin:1mm 0 -1mm;padding-bottom:1mm;border-bottom:.35mm solid var(--c)}
 .intro{font-size:10pt;background:var(--t);border-radius:2mm;padding:2.4mm 3.5mm;margin:0}
 .q{font-weight:600;font-size:10.5pt;margin:0 0 1.6mm}
 .hint{font-size:8.5pt;color:#5d636c;font-weight:400}
@@ -233,6 +234,16 @@ const FL=[
   wanneer:'Bij elk reflectiemoment, 3 of 4 keer per jaar, kort voor een coachgesprek. De eerste keer is het een nulmeting.',
   hoe:'Eerst de kern (ongeveer 5 minuten), daarna een thema naar keuze (10 tot 15 minuten). De leerling neemt beide mee naar het coachgesprek.',
   tip:'Laat de leerling na elk moment de vorm in het jaaroverzicht tekenen, elke keer in een andere kleur. Vraag dan: welke arm groeit, welke krimpt, en wat zegt dat?'},
+ {id:'f-half',n:'Halfjaarreflectie',k:'#0e7490',kort:'na de tussenpresentatie',
+  sub:'Twee keer per jaar, na de tussenpresentatie met de marktkraam: alle feedback verzamelen, terugkijken op het halfjaar, begrijpen wat de leerling heeft geleerd en vooruitkijken naar het coachgesprek.',
+  wanneer:'Na de tussenpresentatie, met de feedbackformulieren van de marktkraam erbij, en voor het coachgesprek.',
+  hoe:'Geef er echt tijd voor, bijvoorbeeld een heel blok. De leerling neemt de reflectie én alle feedback mee naar het coachgesprek.',
+  tip:'Begin het gesprek bij vraag 1: wat valt op in alle feedback samen? Een patroon dat meerdere bezoekers zagen, raakt meer dan één losse tip.'},
+ {id:'f-ouder',n:'Oudergesprek',k:'#a0522d',kort:'voorbereiden met leerling en ouders',
+  sub:'Voorbereiding op het gesprek met leerling, ouders en coach: een formulier waarmee de leerling laat zien waar hij trots op is en waar hij heen wil, en een kort formulier voor ouders.',
+  wanneer:'Een week voor het oudergesprek. Geef het ouderformulier tegelijk mee naar huis of stuur het digitaal.',
+  hoe:'Laat de leerling het gesprek openen met de drie dingen waar hij trots op is. Vul de afspraken samen in aan het eind van het gesprek.',
+  tip:'Leg het kompas van de leerling op tafel. Ouders zien zo in één oogopslag hoe hun kind zelf naar het halfjaar kijkt.'},
  {id:'f-trots',n:'Terugblik en trots',k:'#e4572e',kort:'wat ging er goed?',kiesals:'wat je deze periode bereikt hebt en waar je trots op kunt zijn.',
   sub:'Terugkijken op de challenges van de afgelopen periode: wat leverden ze op, waar ben je trots op en wat deed je toen het lastig was?',
   wanneer:'Na een periode met afgeronde challenges of een presentatie. Ook een goede eerste thema voor leerlingen die nog weinig reflecteren.',
@@ -271,7 +282,7 @@ const FL=[
 ];
 const FNIVUIT=['','Veel steun: kiezen, cijfers geven en zinnen afmaken. Weinig schrijven.','Cijfers met een voorbeeld, open vragen met hulpvragen, oorzaak en gevolg.','Cijfers als anker, patronen zien, verbanden leggen en een eigen plan maken.'];
 const NIVKIES=['','je kort en overzichtelijk wilt werken: kiezen, cijfers geven en zinnen afmaken.','je graag wat schrijft en je antwoorden met voorbeelden uitlegt.','je graag dieper nadenkt en zelf verbanden zoekt.'];
-FL.forEach((l,i)=>{l.f=1;l.nr=i});
+FL.forEach((l,i)=>{l.f=1;l.nr=i});FL.filter(l=>l.kiesals).forEach((l,i)=>l.th=i+1);
 L.unshift(...FL);
 
 /* ---------- bouwstenen ---------- */
@@ -283,7 +294,9 @@ const lines=mm=>`<div class="lines" style="height:${mm}mm"></div>`;
 const B={
  intro:b=>`<p class="intro">${md(b.x)}</p>`,
  tip:b=>`<div class="tip">${md(b.x)}</div>`,
- start:b=>`<div class="st">${b.s.map(s=>`<div class="s">${md(s)}</div>${lines((b.n||2)*8.2)}`).join('')}</div>`,
+ kop:b=>`<p class="kop2">${md(b.x)}</p>`,
+ laatstekompas:b=>B.kompas(b),
+ start:b=>`<div class="st">${b.q?`<p class="q">${md(b.q)}</p>`:''}${b.s.map(s=>`<div class="s">${md(s)}</div>${lines((b.n||2)*8.2)}`).join('')}</div>`,
  open:b=>`<div class="${b.grow?'grow st':''}">${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}${b.box?`<div class="box ${b.grow?'grow':''}" style="${b.grow?'':'height:'+b.h+'mm'}"></div>`:`<div class="lines ${b.grow?'grow':''}" style="${b.grow?'':'height:'+(b.n||3)*8.2+'mm'}"></div>`}</div>`,
  check:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="chk" style="grid-template-columns:repeat(${b.cols||2},1fr)">${b.o.map(o=>`<div>${md(o)}</div>`).join('')}${b.other?`<div class="anders">Iets anders:</div>`:''}</div></div>`,
  scale:b=>{const sm=b.kind==='smiley';const nums=b.max||5;const h=sm?'<th class="c" style="width:38mm">kleur er één</th>':Array.from({length:nums},(_,i)=>`<th class="c" style="width:8mm">${i+1}</th>`).join('');
@@ -735,7 +748,7 @@ const KHINT='Zet op elke arm een stip: 1 = bijna niet, 5 = helemaal. Verbind de 
 const WOOPK=['*Wens:* waar wil ik heen?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'];
 addF('kern','keuze','Keuzekaart','Voor de leerling: welk thema en welk niveau kies ik dit keer? Met een rij om de keuzes van het jaar bij te houden.',{
 1:{f:['Naam'],b:[{t:'intro',x:'Elke keer vul je eerst *Mijn kompas* in. Daarna kies je *één thema* en *één niveau*. Probeer dit jaar verschillende thema’s.'},
- {t:'table',q:'Kies een thema',h:['Thema','Kies deze als je inzicht wilt krijgen in…'],w:[46,null],rows:FL.slice(1).map((l,i)=>`*${i+1}. ${l.n}*|${l.kiesals}`),rh:10.5},
+ {t:'table',q:'Kies een thema',h:['Thema','Kies deze als je inzicht wilt krijgen in…'],w:[46,null],rows:FL.filter(l=>l.th).map(l=>`*${l.th}. ${l.n}*|${l.kiesals}`),rh:10.5},
  {t:'table',q:'Kies een niveau',h:['Niveau','Kies dit als…'],w:[46,null],rows:[1,2,3].map(n=>`*${NIV[n]}*|${NIVKIES[n]}`),rh:10},
  {t:'table',q:'Mijn keuzes dit jaar',h:['Moment','Thema','Niveau','Waarom deze keuze?'],w:[22,44,26,null],rows:['1','2','3','4'],rh:11},
  {t:'tip',x:'*Tip:* is een niveau te makkelijk? Probeer de volgende keer een hoger niveau. Je coach kan ook een thema voorstellen.'}]}},1);
@@ -763,6 +776,57 @@ addF('kern','jaar','Mijn jaaroverzicht','Eén blad voor het hele jaar: de leerli
  {t:'kompas',jaar:1},
  {t:'table',q:'Mijn titels en koersen',h:['Moment','Titel van de periode','Mijn koers'],w:[22,null,null],rows:['1','2','3','4'],rh:13},
  {t:'open',q:'Welke arm groeide, welke kromp? Wat ben je nu meer of anders dan aan het begin van het jaar?',grow:1}]}},1);
+
+/* ---------- halfjaarreflectie en oudergesprek ---------- */
+const HALF1=[
+ {t:'intro',x:'Neem hier echt de tijd voor. Je hebt een halfjaar vol ervaringen achter de rug. Het gaat niet om snelle of perfecte antwoorden, maar om eerlijk terugkijken. Denk aan concrete momenten en leg uit waarom iets voor jou belangrijk is.'},
+ {t:'kop',x:'1 · Eerst: alle feedback verzamelen'},
+ {t:'table',q:'Pak alle feedbackformulieren van je marktkraam erbij.',hint:'Schrijf *alle* tops, tips en kwaliteiten over. Noteer bij elke kwaliteit wanneer de bezoeker die zag. Meer feedback? Ga verder op een apart blad.',h:['Tops: wat ging goed?','Tips: probeer dit eens','Kwaliteit, en wanneer gezien?'],r:5,rh:11,add:1},
+ {t:'open',q:'1. Wat valt je op als je alle feedback naast elkaar ziet?',hint:'Zie je iets dat vaker terugkomt, je verrast of dat je niet herkent?',n:2},
+ {t:'kop',x:'2 · Terugkijken op mijn afgelopen halfjaar'},
+ {t:'open',q:'2. Waar heb je aan gewerkt en wat was voor jou het belangrijkst?',hint:'Noem een challenge of ervaring en vertel waarom die belangrijk was.',n:2},
+ {t:'open',q:'3. Waar ben je trots op en wat heb je daardoor geleerd?',hint:'Beschrijf iets concreets dat je nu beter kunt, weet of durft.',n:2},
+ {t:'open',q:'4. Wat was moeilijk? Hoe heb je dat aangepakt en wat zou je nu anders doen?',n:2}];
+const HALF2=[
+ {t:'kop',x:'3 · Mijn tussenpresentatie en de feedback'},
+ {t:'open',q:'5. Welk gesprek of welke vraag bij je marktkraam is je bijgebleven? Waarom?',n:2},
+ {t:'open',q:'6. Welke top of tip raakt jou het meest?',hint:'Schrijf op waarom en wat je ermee wilt doen.',n:2},
+ {t:'open',q:'7. Welke kwaliteit zag iemand bij jou? Herken je die bij jezelf?',hint:'Noem ook een ander moment waarop je die kwaliteit liet zien.',n:2},
+ {t:'kop',x:'4 · Wat zegt dit over mijn ontwikkeling?'},
+ {t:'start',q:'8. Wat heb je het afgelopen halfjaar over jezelf ontdekt?',s:['Hoe ik leer:','Hoe ik samenwerk:','Hoe ik met tegenslagen omga:'],n:1},
+ {t:'open',q:'9. Wat wil je vasthouden en wat wil je juist veranderen?',hint:'Gebruik daarbij je ervaringen én de feedback.',n:2},
+ {t:'kop',x:'5 · Vooruitkijken en voorbereiden op mijn coachgesprek'},
+ {t:'open',q:'10. Wat wil je het komende halfjaar ontdekken, maken of beter leren? Waarom?',n:2},
+ {t:'open',q:'11. Wat wordt je eerste concrete stap, wanneer zet je die en wie kan helpen?',n:2},
+ {t:'tip',x:'*Neem je reflectie én alle feedback mee naar je coachgesprek.* Bespreek samen: waar ben ik in gegroeid? Wat heb ik over mezelf ontdekt? Welke stap ga ik nu zetten?'}];
+const OUDER=[
+ {t:'intro',x:'Met dit formulier bereid je het gesprek met je ouders en je coach voor. Neem het mee naar het gesprek.'},
+ {t:'kop',x:'1 · Dit wil ik laten zien'},
+ {t:'table',q:'Drie dingen waar ik trots op ben',hint:'Bijvoorbeeld in LEO, een product, een foto of een presentatie.',h:['Waar ben ik trots op?','Waar is het te zien?'],r:3,rh:10},
+ {t:'kop',x:'2 · Hoe gaat het met mij?'},
+ {t:'laatstekompas',q:'Mijn kompas',hint:'Neem je laatste kompas mee, of zet nu op elke arm een stip en verbind ze.'},
+ {t:'two',c:[{t:'open',q:'Dit gaat goed',n:2},{t:'open',q:'Hier loop ik tegenaan',n:2}]},
+ {t:'kop',x:'3 · Vooruitkijken'},
+ {t:'open',q:'Waar wil ik de komende tijd in groeien, en wat is mijn plan?',n:2},
+ {t:'two',c:[{t:'open',q:'Hier kunnen mijn ouders mij bij helpen',n:2},{t:'open',q:'Hier kan mijn coach mij bij helpen',n:2}]},
+ {t:'open',q:'Dit wil ik zelf vragen of bespreken',n:1},
+ {t:'kop',x:'4 · Afspraken (tijdens het gesprek)'},
+ {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
+const OUDERS=[
+ {t:'intro',x:'Fijn dat u meedenkt. Met dit formulier kunt u het gesprek met uw kind en de coach voorbereiden. Neem het mee naar het gesprek; u hoeft niet alles in te vullen.'},
+ {t:'open',q:'Waar bent u trots op bij uw kind?',n:3},
+ {t:'open',q:'Wat ziet u thuis: waar heeft uw kind plezier in, en waar loopt het tegenaan?',n:3},
+ {t:'open',q:'Hoe praat uw kind thuis over school en over de challenges?',n:3},
+ {t:'open',q:'Welke vragen of zorgen wilt u bespreken?',n:3},
+ {t:'open',q:'Hoe kunt u uw kind thuis helpen, en wat heeft u daarvoor nodig?',n:3},
+ {t:'kop',x:'Afspraken (tijdens het gesprek)'},
+ {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
+const kort=(a,n)=>a.map(b=>b.t==='open'?{...b,n:Math.min(b.n||2,n)}:b.t==='two'?{...b,c:kort(b.c,n)}:b);
+addF('half','half1','Halfjaarreflectie · deel 1','Feedback van de marktkraam verzamelen en terugkijken op het halfjaar.',{1:{f:['Naam','Datum','Halfjaar:  1  ·  2'],b:kort(HALF1,1.7)}},1);
+addF('half','half2','Halfjaarreflectie · deel 2','De tussenpresentatie, wat dit zegt over de ontwikkeling, en vooruitkijken naar het coachgesprek.',{1:{f:['Naam','Datum'],b:kort(HALF2,1.3)}},1);
+addF('ouder','ouder1','Oudergesprek · voor de leerling (1)','De leerling bereidt het gesprek voor: waar ben ik trots op en hoe gaat het (met het kompas).',{1:{f:['Naam','Datum gesprek'],b:OUDER.slice(0,6)}},1);
+addF('ouder','ouder2','Oudergesprek · voor de leerling (2)','Vooruitkijken: waar wil ik groeien, wie kan helpen, wat wil ik zelf bespreken, en de afspraken.',{1:{f:['Naam','Datum gesprek'],b:OUDER.slice(6)}},1);
+addF('ouder','ouders','Oudergesprek · voor ouders','Een kort formulier voor ouders: wat zien zij thuis, wat willen zij bespreken.',{1:{f:['Naam van uw kind','Datum gesprek'],b:kort(OUDERS,2.4)}},1);
 
 /* === Thema 1: terugblik en trots === */
 addF('trots','trots','Terugblik en trots','Terugkijken op de challenges van deze periode, op een hoogtepunt en op een lastig moment.',{
@@ -880,7 +944,8 @@ addF('vrij','vrij','Vrije vorm','Terugkijken in een eigen vorm: weerbericht, tij
 
 /* ---------- blad renderen ---------- */
 const lad=id=>L.find(l=>l.id===id);
-const lbl=l=>l.f?(l.nr?`Thema ${l.nr} · ${l.n}`:l.n):`Laadje ${l.nr} · ${l.n}`;
+const lbl=l=>l.f?(l.th?`Thema ${l.th} · ${l.n}`:l.n):`Laadje ${l.nr} · ${l.n}`;
+const wat=l=>l.f?(l.th?'dit thema':l.id==='f-kern'?'de kern':'dit formulier'):'dit laadje';
 const nivs=t=>t.een?[1]:[1,2,3];
 const foot=l=>l.f?'Reflectieformulier':'Reflectiekast';
 function sheet(t,n){const l=lad(t.lad),v=t.niv[n];const li=L.indexOf(l);
@@ -894,7 +959,7 @@ function coachSheet(l){const li=L.indexOf(l);const ts=T.filter(t=>t.lad===l.id);
  <p class="intro">${esc(l.sub)}</p>
  <div class="two"><div><h2>Wanneer</h2><p>${esc(l.wanneer)}</p></div><div><h2>Hoe</h2><p>${esc(l.hoe)}</p></div></div>
  <div class="tip">${esc(l.tip)}</div>
- <div><h2>${l.f?(l.nr?'Dit thema':'Bij de kern'):'In dit laadje'}</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
+ <div><h2>${l.f?(l.th?'Dit thema':l.id==='f-kern'?'Bij de kern':'Dit formulier'):'In dit laadje'}</h2><table class="tb"><thead><tr><th style="width:44mm">Werkblad</th><th>Waarvoor</th></tr></thead><tbody>${ts.map(t=>`<tr><td class="lbl"><b>${esc(t.titel)}</b></td><td>${esc(t.doel)}</td></tr>`).join('')}</tbody></table></div>
  <div><h2>De drie niveaus</h2><table class="tb"><tbody>${[1,2,3].map(n=>`<tr><td class="lbl" style="width:44mm">${dots(n)} <b>${NIV[n]}</b></td><td>${(l.f?FNIVUIT:NIVUIT)[n]}</td></tr>`).join('')}</tbody></table>
  <p style="margin-top:2mm;font-size:9.5pt">${l.f?`Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. De leerling kiest zelf; die keuze zegt ook iets en is gespreksstof. Op de drie niveaus staan dezelfde kernvragen, met meer of minder steun, dus in één groep kunnen verschillende niveaus tegelijk. Het kompas in de vaste kern is op alle niveaus precies gelijk, zodat de vormen van het hele jaar te vergelijken zijn. Het verschil zit in wat er na het cijfer komt.`:`Het niveau gaat over hoe goed een leerling al kan reflecteren, niet over havo of vwo. Laat leerlingen een niveau hoger proberen zodra het huidige te makkelijk gaat. Bij elk werkblad staan dezelfde vragen in de drie niveaus, met meer of minder steun. Daardoor kun je in één groep verschillende niveaus tegelijk gebruiken. Op alle niveaus staat waar het kan een cijfer of schaal: voortgang bijhouden en vastleggen helpt aantoonbaar. Het verschil tussen de niveaus zit in wat er na het cijfer komt.`}</p></div>
  <div class="grow st"><h2>Aantekeningen</h2><div class="letter grow"><div class="lines" style="height:100%"></div></div></div>
@@ -930,7 +995,7 @@ if(qs.has('print')){const p=qs.get('print');const pr=document.getElementById('pr
 
 /* ---------- printen (werkt op de site) ---------- */
 const PDF={snel:'0-snelle-kaartjes',challenges:'1-challenges',voortgang:'2-voortgang',kwaliteiten:'3-kwaliteiten',motivatie:'4-motivatie-en-leren-leren',samenwerken:'5-samenwerken-en-feedback',vooruit:'6-vooruitkijken'};
-FL.forEach(l=>PDF[l.id]=`formulieren-${l.nr}-${l.id.slice(2)}`);
+FL.forEach(l=>PDF[l.id]=`formulieren-${l.id.slice(2)}`);
 function printSheets(html){const pr=document.getElementById('printroot');pr.innerHTML=html;pr.style.cssText='display:block;position:absolute;left:-10000px;top:0';
  pr.querySelectorAll('.sheet').forEach(fill);pr.style.cssText='';setTimeout(()=>window.print(),50)}
 
@@ -947,8 +1012,8 @@ function show(){const l=lad(cur);document.documentElement.style.setProperty('--a
  const ns=niv?[niv]:[1,2,3];
  box.innerHTML=`<div class="kop"><h2>${esc(l.n)}</h2><p class="sub">${esc(l.sub)}</p></div>
  <div class="bar"><div class="niv" role="group" aria-label="Niveau">${[0,1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===niv}">${n?dots(n)+' '+NIV[n]:'Alle'}</button>`).join('')}</div>
- <div class="acties"><button id="printlade">Print ${niv&&cur!=='f-kern'?'niveau '+niv:(l.f?'alles hier':'laadje')}</button><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van ${l.f?(l.nr?'dit thema':'de kern'):'dit laadje'}</a></div></div>
- <details class="coach"><summary>Coachkaart: wanneer en hoe je ${l.f?(l.nr?'dit thema':'de kern'):'dit laadje'} inzet</summary><div class="cg"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div></details>
+ <div class="acties"><button id="printlade">Print ${niv&&l.th?'niveau '+niv:(l.f?'alles hier':'laadje')}</button><a class="hoofd" href="pdf/reflectiekast-${PDF[l.id]}.pdf" download>PDF van ${wat(l)}</a></div></div>
+ <details class="coach"><summary>Coachkaart: wanneer en hoe je ${wat(l)} inzet</summary><div class="cg"><div><h3>Wanneer</h3><p>${esc(l.wanneer)}</p></div><div><h3>Hoe</h3><p>${esc(l.hoe)}</p></div><div><h3>Coachtip</h3><p>${esc(l.tip)}</p></div></div></details>
  ${ts.map(t=>`<div class="groep"><div><h3>${esc(t.titel)}</h3><p>${esc(t.doel)}</p></div><div class="rij">${(t.een?[1]:ns).map(n=>{list.push([t,n]);return `<button class="blad" data-k="${list.length-1}" aria-label="${esc(t.titel)}${t.een?'':', niveau '+n}"><div class="thumb">${sheet(t,n)}</div><div class="cap">${t.een?'Voor iedereen':dots(n)+' '+NIV[n]}</div></button>`}).join('')}</div></div>`).join('')}
  <p class="note">Klik op een blad om het groot te bekijken en los te printen. Alles in één PDF kan ook: <a href="pdf/reflectiekast-formulieren-compleet.pdf" download>alle reflectiemomenten</a> of <a href="pdf/reflectiekast-compleet.pdf" download>alle laadjes</a>.</p>`;
  fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{box.querySelectorAll('.sheet').forEach(fill)});}
