@@ -112,6 +112,12 @@ button{font:inherit;color:inherit}
 .sh-fields{display:flex;gap:6mm;font-size:9pt;color:#444}
 .sh-fields span{flex:1;border-bottom:.3mm solid #999;padding-bottom:4.5mm}
 .sh-fields span.w2{flex:2}
+.ico{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.25em}
+.gevoelen{display:grid;grid-template-columns:repeat(10,1fr);gap:1mm;text-align:center;font-size:7.4pt;margin-top:1mm}
+.gevoelen .face{width:10.5mm;height:10.5mm;display:block;margin:0 auto .6mm}
+.gvwhy{display:grid;grid-template-columns:auto 1fr auto 1.4fr;gap:2mm;align-items:end;font-size:9.5pt;margin-top:2.5mm}
+.gvwhy i{border-bottom:.3mm solid #bbb;height:5mm}
+.gvwhy span:nth-of-type(2){font-weight:600}
 .kop2{font-size:11.5pt;font-weight:700;margin:1mm 0 -1mm;padding-bottom:1mm;border-bottom:.35mm solid var(--c)}
 .intro{font-size:10pt;background:var(--t);border-radius:2mm;padding:2.4mm 3.5mm;margin:0}
 .q{font-weight:600;font-size:10.5pt;margin:0 0 1.6mm}
@@ -287,13 +293,53 @@ L.unshift(...FL);
 
 /* ---------- bouwstenen ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
+/* ---------- beeldtaal: gevoelsgezichtjes en icoontjes ---------- */
+const GEVOELENS=[['blij','Blij'],['trots','Trots'],['rustig','Rustig'],['nieuwsgierig','Nieuwsgierig'],['oke','Oké'],['moe','Moe'],['verveeld','Verveeld'],['zenuwachtig','Zenuwachtig'],['gefrustreerd','Gefrustreerd'],['verdrietig','Verdrietig']];
+function faceSVG(id){const K='#1d2025';const pos={blij:1,trots:1,rustig:1,nieuwsgierig:1};const neu={oke:1};const low={moe:1,verveeld:1};
+ const fill=pos[id]?'#fde68a':neu[id]?'#e5e7eb':low[id]?'#c7d2fe':'#fecaca';
+ const st=`fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+ const eye=(x)=>`<circle cx="${x}" cy="17" r="2" fill="${K}"/>`;const eyes=eye(14)+eye(26);
+ const closed=`<path d="M11 17 q3 -3 6 0 M23 17 q3 -3 6 0" ${st}/>`;const half=`<path d="M11 17 h6 M23 17 h6" ${st}/><path d="M11.5 15.5 q2.5 -1 5 0 M23.5 15.5 q2.5 -1 5 0" ${st} stroke-width="1.2"/>`;
+ const m={
+  blij:eyes+`<path d="M12 24 q8 8 16 0" ${st}/>`,
+  trots:closed+`<path d="M12 24 q8 7 16 0" ${st}/><path d="M33 4 l1.3 2.7 2.9 .4 -2.1 2 .5 2.9 -2.6 -1.4 -2.6 1.4 .5 -2.9 -2.1 -2 2.9 -.4z" fill="#f59e0b"/>`,
+  rustig:`<path d="M11 16 q3 3 6 0 M23 16 q3 3 6 0" ${st}/><path d="M15 25 q5 3 10 0" ${st}/>`,
+  nieuwsgierig:eyes+`<path d="M10 12 q4 -3 7 -1" ${st}/><circle cx="20" cy="26" r="2.6" ${st}/><path d="M32 6 q3 -3 5 0 q1 2 -2 3.5 v1.5" ${st} stroke-width="1.6"/><circle cx="35" cy="13.8" r=".9" fill="${K}"/>`,
+  oke:eyes+`<path d="M13 26 h14" ${st}/>`,
+  moe:half+`<path d="M15 27 q5 -2 10 0" ${st}/><text x="29" y="10" font-size="8" font-weight="700" fill="${K}" font-family="sans-serif">z</text><text x="34" y="5" font-size="6" font-weight="700" fill="${K}" font-family="sans-serif">z</text>`,
+  verveeld:`<path d="M11 17 h6 M23 17 h6" ${st}/><path d="M14 27 l12 -2" ${st}/>`,
+  zenuwachtig:eyes+`<path d="M12 26 q2 -2 4 0 q2 2 4 0 q2 -2 4 0 q2 2 4 0" ${st}/><path d="M32 9 q2 3 0 5 q-2 -2 0 -5z" fill="#60a5fa"/>`,
+  gefrustreerd:eyes+`<path d="M10 12 l6 3 M30 12 l-6 3" ${st}/><path d="M13 28 q7 -6 14 0" ${st}/>`,
+  verdrietig:eyes+`<path d="M13 28 q7 -6 14 0" ${st}/><path d="M27 20 q2 3 0 5 q-2 -2 0 -5z" fill="#60a5fa"/>`};
+ return `<svg viewBox="0 0 40 40" aria-hidden="true" class="face"><circle cx="20" cy="20" r="17" fill="${fill}" stroke="${K}" stroke-width="1.6"/>${m[id]||eyes}</svg>`}
+const ICON={
+ terugblik:'<path d="M5 12a7 7 0 1 0 2-5" /><path d="M5 4v4h4"/><path d="M12 8v4l3 2"/>',
+ challenge:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
+ trots:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',
+ motivatie:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+ leren:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ samen:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5M11 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5"/>',
+ koers:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ coach:'<path d="M4 5h16v10H9l-5 4z"/>',
+ gevoel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 10h.01M15 10h.01"/>',
+ nieuwsgierigheid:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+ eigenkoers:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ groei:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/>',
+ verbinding:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ energie:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M6 10v4M9.5 10v4M13 10v4"/>',
+ lef:'<path d="M12 3c3 2 5 6 4 11l-4 3-4-3c-1-5 1-9 4-11z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8 14l-3 3 4 1M16 14l3 3-4 1"/>'};
+const ARMICON=['nieuwsgierigheid','eigenkoers','groei','verbinding','energie','lef'];
+const iconSVG=n=>ICON[n]?`<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`:'';
+const iconen=s=>s.replace(/\[i:([a-z]+)\]\s?/g,(_,n)=>iconSVG(n));
+const zonderIconen=s=>String(s??'').replace(/\[i:[a-z]+\]\s?/g,'');
+const md=s=>iconen(esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>'));
 const face=t=>{const m={blij:'M7 13.2q5 4.6 10 0',neutraal:'M7.4 14.6h9.2',boos:'M7 15.8q5 -4.2 10 0'}[t];return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="#666" stroke-width="1"/><circle cx="8.6" cy="9.4" r="1.15" fill="#666"/><circle cx="15.4" cy="9.4" r="1.15" fill="#666"/><path d="${m}" fill="none" stroke="#666" stroke-width="1.1" stroke-linecap="round"/></svg>`};
 const faces=()=>`<span class="faces">${face('blij')}${face('neutraal')}${face('boos')}</span>`;
 const lines=mm=>`<div class="lines" style="height:${mm}mm"></div>`;
 const B={
  intro:b=>`<p class="intro">${md(b.x)}</p>`,
  tip:b=>`<div class="tip">${md(b.x)}</div>`,
+ gevoel:b=>`<div><p class="q">${md(b.q)} <span class="hint">Omcirkel wat past. Meer mag.</span></p><div class="gevoelen">${GEVOELENS.map(([id,w])=>`<div>${faceSVG(id)}<span>${esc(w)}</span></div>`).join('')}</div><div class="gvwhy"><span>Een ander woord:</span><i></i>${b.why?`<span>${md(b.why)}</span><i></i>`:''}</div></div>`,
  kop:b=>`<p class="kop2">${md(b.x)}</p>`,
  laatstekompas:b=>B.kompas(b),
  start:b=>`<div class="st">${b.q?`<p class="q">${md(b.q)}</p>`:''}${b.s.map(s=>`<div class="s">${md(s)}</div>${lines((b.n||2)*8.2)}`).join('')}</div>`,
@@ -318,7 +364,7 @@ const B={
    ARMEN.forEach((a,i)=>{const [x,y]=pt(i,6.05);const anc=Math.abs(x-cx)<2?'middle':x>cx?'start':'end';g+=`<text x="${x}" y="${y+(i===0?-.5:i===3?3:1.3)}" font-size="3.6" font-weight="600" fill="#333" text-anchor="${anc}">${esc(a[0])}</text>`});
    g+='</svg>';
    const leg=b.jaar?`<div class="aside"><b>Mijn kleuren</b><ul style="list-style:none;padding:0">${KL.map((c,i)=>`<li style="display:flex;gap:2mm;align-items:center"><span style="width:4mm;height:4mm;border-radius:50%;border:.5mm solid ${c};flex:none"></span>Moment ${i+1}: kleur ……………</li>`).join('')}</ul><p style="margin:2mm 0 0;font-size:8.5pt">Tip: zet bij elke arm een stip op het cijfer dat past en verbind de stippen.</p></div>`
-     :`<div class="aside"><b>De zes armen</b><ul>${ARMEN.map(a=>`<li><b>${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul></div>`;
+     :`<div class="aside"><b>De zes armen</b><ul>${ARMEN.map(a=>`<li>${iconSVG(ARMICON[ARMEN.indexOf(a)])}<b>${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul></div>`;
    return `<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="side" style="grid-template-columns:${b.jaar?'1fr 58mm':'1fr 64mm'};align-items:center"><div style="max-width:${b.jaar?118:96}mm;margin:0 auto;width:100%">${g}</div>${leg}</div></div>`},
  svg:b=>`<div>${b.q?`<p class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</p>`:''}<div class="svgw">${SV[b.f](b)}</div></div>`,
  cards:b=>`<p class="cut">✂ Knip langs de stippellijnen: vier kaartjes per blad</p><div class="cards">${Array.from({length:4},()=>`<div class="card"><div class="ct"><span>${md(b.title)}</span><small>${dots(b.niv)}</small></div><div class="sh-fields" style="font-size:8pt"><span>Naam</span><span>Datum</span></div>${b.c.map(r).join('')}</div>`).join('')}</div>`,
@@ -753,10 +799,12 @@ addF('kern','keuze','Keuzekaart','Voor de leerling: welk thema en welk niveau ki
  {t:'table',q:'Mijn keuzes dit jaar',h:['Moment','Thema','Niveau','Waarom deze keuze?'],w:[22,44,26,null],rows:['1','2','3','4'],rh:11},
  {t:'tip',x:'*Tip:* is een niveau te makkelijk? Probeer de volgende keer een hoger niveau. Je coach kan ook een thema voorstellen.'}]}},1);
 addF('kern','kern','Mijn kompas','De vaste kern: terugblik, challenges, trots, motivatie, leren en samen in het kort, dan het kompas met zes armen en de eigen koers. Het kompas is op alle niveaus gelijk, zodat je het hele jaar kunt vergelijken.',{
-1:{f:FM,b:[{t:'start',s:['*Terugblik:* als deze periode een titel had, dan was het…','*Challenges:* hier werkte ik aan…','*Trots:* hier ben ik trots op…','*Motivatie:* dit gaf me energie…','*Leren:* dit heb ik geleerd…','*Samen:* iemand die mij hielp, of die ik hielp…'],n:1},
+1:{f:FM,b:[{t:'start',s:['[i:terugblik] *Terugblik:* als deze periode een titel had, dan was het…'],n:1},
+ {t:'gevoel',q:'[i:gevoel] Hoe voelde ik me deze periode?',why:'Dat kwam doordat…'},
+ {t:'two',c:[{t:'start',s:['[i:challenge] *Challenges:* hier werkte ik aan…','[i:trots] *Trots:* hier ben ik trots op…','[i:motivatie] *Motivatie:* dit gaf me energie…'],n:1},{t:'start',s:['[i:leren] *Leren:* dit heb ik geleerd…','[i:samen] *Samen:* iemand die mij hielp, of die ik hielp…'],n:1}]},
  {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'start',s:['*Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…','Hier wil ik nu heen, en mijn eerste stap is…'],n:1},
- {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]},
+ {t:'start',s:['[i:koers] *Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…','Hier wil ik nu heen, en mijn eerste stap is…'],n:1},
+ {t:'open',q:'[i:coach] Wat wil ik dat mijn coach weet?',n:1}]},
 2:{f:FM,b:[{t:'two',c:[{t:'open',q:'*Terugblik:* mijn periode in één zin',n:1},{t:'open',q:'*Challenges:* welke deed er het meest toe?',n:1}]},
  {t:'two',c:[{t:'open',q:'*Trots:* waar ben ik trots op, en wat deed ik zelf?',n:1},{t:'open',q:'*Motivatie:* wat gaf en kostte energie?',n:1}]},
  {t:'two',c:[{t:'open',q:'*Leren:* wat leerde ik, en wat werkte?',n:1},{t:'open',q:'*Samen:* voor wie deed ik ertoe, en wie voor mij?',n:1}]},
@@ -832,7 +880,8 @@ addF('ouder','ouders','Oudergesprek · voor ouders','Een kort formulier voor oud
 addF('trots','trots','Terugblik en trots','Terugkijken op de challenges van deze periode, op een hoogtepunt en op een lastig moment.',{
 1:{f:FM,b:[{t:'start',s:['Deze periode werkte ik aan deze challenges:'],n:2},
  {t:'check',q:'Waar ben ik trots op?',hint:'Kruis aan wat past.',o:['iets wat af is','iets wat ik voor het eerst durfde','dat ik doorzette','iets wat ik voor een ander deed','iets nieuws wat ik kan','iets wat ik gemaakt heb'],cols:2,other:1},
- {t:'start',s:['Ik ben het meest trots op…','Dit was lastig:','Toen deed ik…'],n:2},
+ {t:'start',s:['Ik ben het meest trots op…','Dit was lastig:','Toen deed ik…'],n:1},
+ {t:'gevoel',q:'[i:gevoel] Hoe voelde het om dit te bereiken?',why:'Dat komt doordat…'},
  {t:'next',x:'Dit neem ik mee naar de volgende periode'}]},
 2:{f:FM,b:[{t:'table',q:'Mijn challenges van deze periode',h:['Challenge','Wat leverde het op?','Tevreden (1–5)'],w:[null,null,28],r:3,rh:12},
  {t:'open',q:'Mijn hoogtepunt, en waarom juist dit?',hint:'Wat deed ik zelf waardoor het lukte?',n:3},
@@ -850,6 +899,7 @@ addF('doelen','doelen','Doelen en groei','Het doel uit de kern uitwerken in stap
 1:{f:FM,b:[{t:'start',s:['Ik wil beter worden in…'],n:1},
  {t:'svg',q:'Mijn trap naar het doel',hint:'Schrijf op elke trede een kleine stap.',f:'stairs',n:4,h:78},
  {t:'start',s:['Wat mij kan tegenhouden:','Als dat gebeurt, dan doe ik…'],n:1},
+ {t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij mijn doel?',why:'Dat komt doordat…'},
  {t:'scale',q:'Hoe zeker ben ik dat het lukt?',hint:SCH,head:'',i:['Ik denk dat mijn doel lukt.'],rh:9},
  {t:'next',x:'Mijn eerste stap, en wanneer ik die zet'}]},
 2:{f:FM,b:[{t:'table',q:'Mijn doel (WOOP)',h:['','Ingevuld'],w:[44,null],rows:['*Wens:* wat wil ik bereiken?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'],rh:13},
@@ -868,7 +918,8 @@ const WAAROM=['Het moet van een ander','Anders voel ik me schuldig','Ik vind het
 addF('motivatie','motivatie','Motivatie en energie','Wat energie geeft en kost, waarom de leerling doet wat hij of zij doet, en wanneer er flow was.',{
 1:{f:FM,b:[{t:'two',c:[{t:'open',q:'Dit geeft mij energie',hint:'Mensen, plekken, vakken, dingen die ik doe.',n:4},{t:'open',q:'Dit kost mij energie',n:4}]},
  {t:'check',q:'Waarom doe ik mijn schoolwerk meestal?',hint:'Kruis aan wat past.',o:['omdat het moet','om gedoe te voorkomen','omdat ik het belangrijk vind','omdat ik het leuk vind'],cols:2},
- {t:'start',s:['Ik vergat de tijd toen ik…'],n:2},
+ {t:'gevoel',q:'[i:gevoel] Hoe voel ik me meestal op school?',why:'Dat komt doordat…'},
+ {t:'start',s:['Ik vergat de tijd toen ik…'],n:1},
  {t:'next',x:'Iets kleins dat mij meer energie kan geven'}]},
 2:{f:FM,b:[{t:'table',h:['Dit geeft mij energie','Dit kost mij energie'],r:4,rh:10},
  {t:'svg',q:'Waarom werk ik aan mijn challenge?',hint:'Zet een kruis op de lijn.',f:'continuum',s:WAAROM,a:'moeten',b:'willen',h:40},
@@ -886,6 +937,7 @@ addF('leerder','leerder','Hoe ik leer','Plannen, leerstrategieën, uitstellen en
 1:{f:FM,b:[{t:'check',q:'Zo plande ik mijn werk',hint:'Kruis aan.',o:['in LEO','in een agenda of app','op papier','in mijn hoofd','samen met mijn coach','niet echt'],cols:3},
  {t:'check',q:'Dit hielp mij om te leren',o:['samenvatten','het aan iemand uitleggen','oefenen en vragen maken','een schema of tekening','filmpjes','mezelf overhoren'],cols:3,other:1},
  {t:'scale',hint:SCH,head:'',i:LEER,rh:8.6},
+ {t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij leren en plannen?',why:'Dat komt doordat…'},
  {t:'start',s:['Ik vroeg hulp toen…','Volgende keer probeer ik…'],n:1},
  {t:'next',x:'Dit ga ik deze periode anders doen'}]},
 2:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:LEER,why:66,whyhead:'Voorbeeld',rh:9},
@@ -903,6 +955,7 @@ addF('samen','samen','Samen','Samenwerken, feedback geven en krijgen, en voor wi
 1:{f:FM,b:[{t:'start',s:['Ik werkte samen met … aan …'],n:1},
  {t:'check',q:'Mijn rol in de groep was vaak',o:['bedenker','uitvoerder','planner','leider','controleur','verbinder'],cols:3,other:1},
  {t:'scale',hint:SCH,head:'',i:SAMEN,rh:8.6},
+ {t:'gevoel',q:'[i:gevoel] Hoe voelde het samenwerken?',why:'Dat komt doordat…'},
  {t:'start',s:['Feedback die ik kreeg:','Iemand die ik deze periode hielp:'],n:1},
  {t:'next',x:'Dit wil ik in samenwerken beter doen'}]},
 2:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:SAMEN,why:66,whyhead:'Voorbeeld',rh:9},
@@ -919,6 +972,7 @@ addF('samen','samen','Samen','Samenwerken, feedback geven en krijgen, en voor wi
 addF('richting','richting','Richting','Nieuwsgierigheid, vakken en onderwerpen die trekken, en wat de leerling volgend jaar of later wil.',{
 1:{f:FM,b:[{t:'words',q:'Waar word ik nieuwsgierig van?',hint:'Omcirkel er een paar, of schrijf er zelf bij.',w:['dieren en natuur','het lichaam','techniek','computers en AI','bouwen en maken','geschiedenis','talen','kunst en ontwerp','muziek','sport en bewegen','mensen helpen','geld en ondernemen','het heelal','wat mensen denken','eten en koken','de wereld en reizen','recht en eerlijkheid','verhalen en schrijven']},
  {t:'start',s:['Een vak of onderwerp dat mij trekt:','Volgend jaar wil ik…'],n:1},
+ {t:'gevoel',q:'[i:gevoel] Hoe voel ik me als ik aan later denk?',why:'Dat komt doordat…'},
  {t:'check',q:'Wat wil ik nog uitzoeken?',o:['mijn profiel','een stage','een beroep','een opleiding','een hobby'],cols:3,other:1},
  {t:'next',x:'Hoe zoek ik dit uit? Bijvoorbeeld iemand vragen, een open dag of meelopen.'}]},
 2:{f:FM,b:[{t:'svg',q:'Vul de cirkels in. Wat valt in de overlap?',f:'venn',l:['Wat ik leuk vind','Waar ik goed in ben','Wat ik belangrijk vind'],mid:'overlap',h:96},
