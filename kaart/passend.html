@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat past bij mij? · Coachen</title>
+<meta name="description" content="Een denkkaart om te ontdekken in welke gebieden van de Ontdekkaart jouw energie zit, en waar je nog nooit geweest bent.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="prikkels.js"></script>
+<style>
+/* VOICE: nieuwsgierig, geen test met een uitslag; de leerling beslist zelf wat klopt
+   LAYOUT: titel, vijf denkvragen met keuzes, jouw kaart (energie, manier van werken, iets nieuws), eigen reflectie, voor coaches */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+.hero{padding-block:28px 6px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:64ch;margin:12px 0 0}
+.vraag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.vraag h2{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.vraag h2 span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.vraag p{margin:4px 0 10px 38px;color:var(--mute);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:38px}
+@media(max-width:600px){.vraag p,.chips{margin-left:0}}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14.5px;line-height:1.3;text-align:left}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button::before{content:"";}
+.uit{margin-top:28px}
+.uit>h2{font-size:28px}
+.uit>p{color:var(--mute);margin:6px 0 0;max-width:64ch}
+.leeg{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mute);margin-top:14px}
+.blok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.blok h3{font-size:18px;margin-bottom:8px}
+.balk{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.balk .b{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.balk .b i{display:block;height:100%;border-radius:7px;background:var(--c)}
+.balk a{font-size:14px;font-weight:600;white-space:nowrap}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.gk{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.gk b{font-size:17px}
+.gk .why{font-size:13.5px;color:var(--mute)}
+.gk .idee{font-size:14.5px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.gk .idee b{display:block;font-size:14.5px}
+.gk a{margin-top:auto;font-size:14px;font-weight:600;color:var(--c)}
+.nieuw{border-top:6px solid var(--c)}
+.reflect label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.reflect textarea{width:100%;min-height:64px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
+.acties{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:14.5px}
+.btn:hover{border-color:var(--ink)}
+.btn.vol{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.melding{font-size:13.5px;color:var(--mute)}
+.coach{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coach .pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.coach h3{font-size:16px;margin-bottom:4px}.coach p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.coach{grid-template-columns:minmax(0,1fr)}}
+.sec h2{font-size:24px;margin:40px 0 6px}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:10pt;--ink:#1d2025;--mute:#4d535b;--line:#bdbdb8;--card:#fff;--soft:#efefea;--bg:#fff}
+  .home,.sec,.voet,.acties,.leeg{display:none!important}
+  .hero{padding:0}.hero h1{font-size:20pt}.hero p{font-size:10pt}
+  .vraag{break-inside:avoid;padding:3mm 4mm;margin-top:3mm}
+  .vraag h2{font-size:12pt}.vraag p{font-size:9pt;margin:1mm 0 2mm 0}
+  .chips{margin-left:0;gap:1.5mm 5mm}
+  .chips button{border:0;padding:0;font-size:9.5pt;background:none!important;color:#1d2025!important}
+  .chips button::before{content:"☐ ";font-size:11pt}
+  .chips button[aria-pressed=true]::before{content:"☑ "}
+  .uit{break-before:page}
+  .blok,.gk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .reflect textarea{border:0;border-bottom:1px solid #999;border-radius:0;min-height:22mm}
+}
+</style>
+</head>
+<body>
+<header class="w hero">
+  <a class="home" href="./">← Ontdekkaart</a>
+  <h1>Wat past bij mij?</h1>
+  <p>Een denkkaart, geen test. Kies bij elke vraag wat bij je past, zoveel als je wilt. Daarna zie je in welke gebieden van de Ontdekkaart je energie zit, hoe je graag werkt, en welk gebied je nog nooit hebt verkend. Of het klopt, bepaal je zelf.</p>
+</header>
+<main class="w">
+  <div id="vragen"></div>
+  <section class="uit" id="uit" aria-live="polite"></section>
+  <section class="sec">
+    <h2>Voor coaches</h2>
+    <div class="coach">
+      <div class="pr"><h3>Als gesprek</h3><p>Laat de leerling kiezen en vraag daarna door op één keuze: "Wanneer was dat voor het laatst? Wat deed je toen precies?" De uitkomst is het begin van het gesprek, niet het eind.</p></div>
+      <div class="pr"><h3>Op papier</h3><p>Print de denkkaart zonder iets in te vullen: dan krijg je de vragen met hokjes om aan te kruisen, voor een gesprek zonder scherm.</p></div>
+      <div class="pr"><h3>Klopt het niet?</h3><p>Ook goed. De vragen kijken naar wat je nu doet, niet naar wie je bent. Juist het gebied waar iemand nooit komt kan een mooie stap buiten de comfortzone zijn.</p></div>
+    </div>
+  </section>
+  <p style="margin-top:20px"><button class="btn" id="wis">Alles wissen op dit apparaat</button></p>
+</main>
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0.</footer>
+<script>
+const G=window.LENZEN[0].g,DOEN=window.LENZEN.find(l=>l.id==='d').g,P=window.PRIKKELS;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const gN=id=>G.find(g=>g[0]===id);
+/* Elke keuze telt mee voor één of twee gebieden (of, bij vraag 4, voor een manier van werken). */
+const VR=[
+ {id:'tijd',v:'Waarbij vergeet jij de tijd?',h:'Denk aan je vrije tijd, thuis of buiten school.',o:[
+  ['Buiten zijn, met dieren of planten',['natuur']],['Iets bouwen of uit elkaar halen',['bouwen','techniek']],['Gamen of programmeren',['techniek','maken']],['Sporten of bewegen',['lichaam']],
+  ['Tekenen, muziek of filmen',['maken']],['Lezen of verhalen schrijven',['taal']],['Puzzels of iets met getallen',['getallen']],['Koken, breien of knutselen',['handwerk']],
+  ['Lang doorpraten over hoe het hoort',['denken','samen']],['Met vrienden of familie zijn',['elkaar','samen']],['Documentaires of verhalen over vroeger',['toen']],['Naar de sterren of het weer kijken',['aarde']]]},
+ {id:'hulp',v:'Waar vragen anderen jou om hulp bij?',h:'Of waar zou je ze graag bij helpen?',o:[
+  ['Iets repareren',['bouwen']],['De computer of telefoon',['techniek']],['Rekenen of iets uitrekenen',['getallen']],['Iets mooi maken',['maken','handwerk']],
+  ['Een tekst of een verhaal',['taal']],['Als iemand verdrietig is',['elkaar']],['Een ruzie oplossen',['samen','elkaar']],['Dieren verzorgen',['natuur']],
+  ['Trainen of fit worden',['lichaam']],['Iets uitzoeken over vroeger',['toen']],['Een lastige keuze maken',['denken']],['Iets over het weer of de natuur buiten',['aarde','natuur']]]},
+ {id:'vraag',v:'Op welke vraag zou je echt het antwoord willen weten?',h:'Kies de vragen die blijven hangen.',o:[
+  ['Hoe is het leven op aarde ontstaan?',['natuur']],['Hoe groot is het heelal?',['aarde']],['Kan een computer denken?',['techniek']],['Hoe bouw je iets dat nooit omvalt?',['bouwen']],
+  ['Waarom is de een rijk en de ander arm?',['getallen','samen']],['Waarom doe ik wat ik doe?',['lichaam']],['Hoe was het om hier 500 jaar geleden te leven?',['toen']],['Wie bepaalt de regels?',['samen']],
+  ['Wat maakt iets mooi?',['maken']],['Hoe maakten mensen vroeger alles zelf?',['handwerk','toen']],['Waarom praten mensen zo verschillend?',['taal']],['Hoe help je iemand echt?',['elkaar']],['Wat is goed en wat is fout?',['denken']]]},
+ {id:'doen',v:'Wat doe je het liefst?',h:'Dit zegt niets over het onderwerp, wel over hoe je graag werkt.',o:[
+  ['Uitzoeken hoe het precies zit',['d:onderzoeken']],['Iets maken dat je kunt laten zien',['d:maken']],['Een oplossing bedenken voor een probleem',['d:ontwerpen']],
+  ['Iets regelen voor een groep',['d:organiseren']],['Iemand helpen',['d:helpen']],['Anderen iets uitleggen of overtuigen',['d:uitleggen']]]},
+ {id:'nooit',v:'Wat heb je nog nooit geprobeerd, maar lijkt je stiekem wel wat?',h:'Dit telt niet mee voor je energie, maar wel voor je volgende stap.',o:G.map(g=>[g[1],['n:'+g[0]]])}];
+const KEY='wat-past-bij-mij-v1';let S={k:{},r:{}};try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function vragen(){document.getElementById('vragen').innerHTML=VR.map((q,i)=>`<section class="vraag"><h2><span>${i+1}</span>${esc(q.v)}</h2><p>${esc(q.h)}</p><div class="chips">${q.o.map((o,j)=>`<button data-q="${q.id}" data-o="${j}" aria-pressed="${!!(S.k[q.id]||[]).includes(j)}">${esc(o[0])}</button>`).join('')}</div></section>`).join('')}
+function scores(){const sc={},d={},n=[];G.forEach(g=>sc[g[0]]=0);
+  VR.forEach(q=>(S.k[q.id]||[]).forEach(j=>q.o[j][1].forEach(t=>{if(t.startsWith('d:'))d[t.slice(2)]=1;else if(t.startsWith('n:'))n.push(t.slice(2));else sc[t]+=1/q.o[j][1].length+.0001*(q.id==='vraag')}))); return {sc,d:Object.keys(d),n}}
+function idee(gebied,doen,niet){const ps=P.map((p,i)=>({p,i})).filter(x=>x.p[2]===gebied&&!niet.includes(x.i));const m=ps.find(x=>doen.includes(x.p[4]))||ps[0];return m}
+function uit(){const {sc,d,n}=scores(),tot=Object.values(sc).reduce((a,b)=>a+b,0),el=document.getElementById('uit');
+  const gekozen=VR.reduce((a,q)=>a+(S.k[q.id]||[]).length,0);
+  if(tot<1){el.innerHTML=`<h2>Jouw kaart</h2><div class="leeg">Kies bij de eerste drie vragen wat bij je past. Dan verschijnt hier je kaart.</div>`;return}
+  const rang=G.map(g=>g[0]).sort((a,b)=>sc[b]-sc[a]),top=rang.filter(id=>sc[id]>0).slice(0,3),max=sc[rang[0]];
+  const al=[];const kaartje=(id,why)=>{const g=gN(id),m=idee(id,d,al);if(m)al.push(m.i);return `<div class="gk" style="--c:${g[2]}"><b>${esc(g[1])}</b><span class="why">${why}</span>${m?`<div class="idee"><b>${esc(m.p[0])}</b>${esc(m.p[1])}</div>`:''}<a href="./?g=${id}">Alle ideeën in dit gebied →</a></div>`};
+  let nieuw=n.find(id=>!top.includes(id));let nieuwWhy='Dit lijkt je stiekem wel wat.';
+  if(!nieuw){nieuw=[...rang].reverse().find(id=>!top.includes(id));nieuwWhy='Hier kom je nu bijna nooit. Juist daarom misschien interessant?'}
+  const doenT=(S.k.doen||[]).map(j=>VR[3].o[j][0].toLowerCase());
+  el.innerHTML=`<h2>Jouw kaart</h2><p>Op basis van ${gekozen} keuzes. Lees het als een spiegel, niet als een uitslag.</p>
+  <div class="blok"><h3>Hier zit je energie</h3><div class="top">${top.map((id,i)=>kaartje(id,i===0?'Hier kwam je het vaakst uit.':'Kwam ook vaak terug.')).join('')}</div></div>
+  <div class="blok"><h3>Zo werk je graag</h3><p style="margin:0">${doenT.length?`Je koos: <b>${doenT.join('</b> · <b>')}</b>. De ideeën hierboven zijn daarop uitgekozen. Wil je eens iets anders? Kies een idee waarbij je iets doet wat je níét koos.`:'Beantwoord vraag 4, dan kiezen we ideeën die passen bij hoe je graag werkt.'}</p></div>
+  <div class="blok"><h3>Iets nieuws?</h3><div class="top">${kaartje(nieuw,nieuwWhy)}</div></div>
+  <div class="blok"><h3>Alle gebieden</h3>${rang.map(id=>{const g=gN(id);return `<div class="balk" style="--c:${g[2]}"><span>${esc(g[1])}</span><span class="b"><i style="width:${max?Math.round(sc[id]/max*100):0}%"></i></span><a href="./?g=${id}">ideeën →</a></div>`}).join('')}</div>
+  <div class="blok reflect"><h3>Wat vind jij ervan?</h3>
+   <label for="r1">Klopt dit met hoe jij jezelf ziet? Wat verrast je?</label><textarea id="r1" data-r="r1">${esc(S.r.r1||'')}</textarea>
+   <label for="r2">Welk gebied ga je als eerste verkennen, en waarom?</label><textarea id="r2" data-r="r2">${esc(S.r.r2||'')}</textarea>
+   <label for="r3">Wie kan je daarbij helpen, op school of daarbuiten?</label><textarea id="r3" data-r="r3">${esc(S.r.r3||'')}</textarea>
+   <div class="acties"><button class="btn vol" id="kopieer">Kopiëren voor LEO</button><button class="btn" id="download">Downloaden</button><button class="btn" id="print">Printen</button><span class="melding" id="melding" role="status"></span></div></div>`;
+  el._tekst=()=>{const r=['WAT PAST BIJ MIJ? (denkkaart Ontdekkaart)','',`Hier zit mijn energie: ${top.map(id=>gN(id)[1]).join(', ')}`,`Zo werk ik graag: ${doenT.join('; ')||'nog niet ingevuld'}`,`Iets nieuws om te proberen: ${gN(nieuw)[1]}`];
+    [['r1','Klopt het? Wat verrast me'],['r2','Wat ik als eerste ga verkennen'],['r3','Wie me kan helpen']].forEach(([k,t])=>{if(S.r[k])r.push('',`${t}: ${S.r[k]}`)});return r.join('\n')};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q){const q=b.dataset.q,j=+b.dataset.o,a=S.k[q]||(S.k[q]=[]);const i=a.indexOf(j);i>=0?a.splice(i,1):a.push(j);b.setAttribute('aria-pressed',i<0);save();uit();return}
+  const el=document.getElementById('uit'),m=document.getElementById('melding');
+  if(b.id==='kopieer'){const t=el._tekst();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>m.textContent='Gekopieerd. Plak het in LEO.').catch(()=>m.textContent='Kopiëren lukte niet. Gebruik Downloaden.');return}
+  if(b.id==='download'){const u=URL.createObjectURL(new Blob([el._tekst()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='wat-past-bij-mij.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return}
+  if(b.id==='print'){window.print();return}
+  if(b.id==='wis'){if(confirm('Al je keuzes en antwoorden op dit apparaat wissen?')){S={k:{},r:{}};save();vragen();uit()}}
+});
+document.addEventListener('input',e=>{const r=e.target.dataset&&e.target.dataset.r;if(r){S.r[r]=e.target.value;save()}});
+vragen();uit();
+</script>
+</body>
+</html>

@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .groep h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .groep h3 span{font-size:13px;color:var(--mute);font-weight:400}
 .groep .gu{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.groep.focus{outline:3px solid var(--c);outline-offset:2px}
+.groep.focus{outline:3px solid var(--c);outline-offset:2px;grid-column:1/-1;max-width:780px}
 .pk{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
 .pk li{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
 .pk .q{font-weight:600;font-size:15.5px;line-height:1.35}
@@ -79,6 +79,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pk .vl button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .pk li.gedaan .q{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--c)}
 
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:14px;color:var(--mute)}
+.legenda b{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-weight:400;margin-right:4px}
+.legenda a{color:var(--ink);font-weight:600}
+.pk .begin{grid-column:1;justify-self:start;border:0;background:none;padding:2px 0;font-size:14px;font-weight:600;color:var(--c);text-decoration:underline;text-underline-offset:3px}
+.pk .bezig{font-size:11.5px;background:var(--c);color:#fff;border-radius:5px;padding:0 6px}
+dialog.sr{border:0;border-radius:16px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog.sr::backdrop{background:#0008}
+.sr .kop{border-top:8px solid var(--c);padding:18px 22px 6px;position:relative}
+.sr .kop small{color:var(--mute);font-size:13px}
+.sr .kop h2{font-size:22px;margin:4px 34px 4px 0}
+.sr .kop p{margin:0;color:var(--mute);font-size:14.5px}
+.sr .dicht{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:18px;padding:0}
+.sr .stappen{display:flex;gap:4px;padding:10px 22px 0}
+.sr .stappen span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sr .stappen span.af{background:var(--c)}
+.sr .lijf{padding:14px 22px 6px}
+.sr h3{font-size:18px;margin:0 0 4px}
+.sr .hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.sr .keus{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:10px}
+.sr .keus button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;text-align:left;font-size:14px;line-height:1.3}
+.sr .keus button b{display:block;font-size:14.5px}
+.sr .keus button[aria-pressed=true]{border-color:var(--c);outline:2px solid var(--c)}
+.sr textarea,.sr input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sr textarea{min-height:74px;resize:vertical}
+.sr label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.sr .tip{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0 0}
+.sr .tip b{display:block}
+.sr .rij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.sr .rij{grid-template-columns:minmax(0,1fr)}}
+.sr .voetb{display:flex;justify-content:space-between;gap:8px;padding:12px 22px 18px}
+.sr .voetb .vol{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sr pre{white-space:pre-wrap;font:inherit;font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
+.sr .acties{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sr .melding{font-size:13.5px;color:var(--mute);margin-top:6px;min-height:1.2em}
 .coach{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .coach .pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .coach h3{font-size:16px;margin-bottom:4px}
@@ -91,7 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @page{size:A4 landscape;margin:10mm}
 @media print{
   body{background:#fff;color:#1d2025;font-size:9pt}
-  .home,.lenzen,.route,.coach,.sec,.voet,.pk .vl,.hero p{display:none!important}
+  .home,.lenzen,.route,.coach,.sec,.voet,.pk .vl,.hero p,.legenda,.pk .begin,dialog{display:none!important}
   .hero{padding:0}.hero h1{font-size:18pt}
   .uitleg{border:0;padding:0;margin:2mm 0;font-size:9pt}
   .kaartwrap{-webkit-print-color-adjust:exact;print-color-adjust:exact;max-height:120mm}.overzicht{break-after:page;grid-template-columns:repeat(4,1fr);gap:3mm}.vak{padding:2mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kies{display:none}
@@ -116,17 +150,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="kaartwrap"><svg id="kaart" viewBox="0 0 1000 540" role="group" aria-label="Kaart met gebieden"></svg></div>
   <div class="overzicht" id="overzicht"></div>
   <div class="route" id="route"></div>
+  <div class="legenda"><span><b>★</b>wil ik doen</span><span><b>✓</b>heb ik gedaan</span><span><u>Begin hiermee</u>: maak in vijf korte stappen een startplan voor LEO</span><span><a href="passend.html">Weet je niet waar je moet zoeken? Ontdek welke gebieden bij je passen →</a></span></div>
   <div class="groepen" id="groepen"></div>
+  <dialog class="sr" id="sr" aria-labelledby="sr-titel"></dialog>
 
   <section class="sec">
     <h2>Voor coaches</h2>
     <div class="coach">
-      <div class="pr"><h3>Kies je perspectief</h3><p>Elk perspectief is een andere bril op dezelfde bijna zeventig ideeën. De gebieden liggen dicht bij vakken en interesses; de grote vragen werken goed voor leerlingen die nog niet weten wat ze willen. Wissel gerust.</p></div>
+      <div class="pr"><h3>Kies je perspectief</h3><p>Elk perspectief is een andere bril op dezelfde ruim honderdvijftig ideeën. De gebieden liggen dicht bij vakken en interesses; de grote vragen werken goed voor leerlingen die nog niet weten wat ze willen. Wissel gerust.</p></div>
       <div class="pr"><h3>Samen kijken</h3><p>Open de kaart samen met een leerling. Vraag: welke vraag trekt je, en waarom? Laat de leerling er daarna een eigen vraag van maken. De prikkel is een begin, geen opdracht.</p></div>
-      <div class="pr"><h3>Witte plekken</h3><p>Leerlingen kunnen een ★ of ✓ zetten. Dan zie je in welke gebieden ze nog niets gedaan hebben. Gebruik dat als gespreksstof, niet als verplichting: soms is diep in één gebied ook prima.</p></div>
+      <div class="pr"><h3>Witte plekken</h3><p>Leerlingen kunnen een ★ of ✓ zetten, of met "Begin hiermee" een startplan maken. Dan zie je in welke gebieden ze nog niets gedaan hebben. Gebruik dat als gespreksstof, niet als verplichting: soms is diep in één gebied ook prima.</p></div>
       <div class="pr"><h3>Wissel van perspectief als je vastzit</h3><p>Komt een leerling steeds bij hetzelfde uit? Kijk dan door "Wat je doet" (eens iets maken in plaats van onderzoeken) of door "Inzoomen" (maak het kleiner of juist groter).</p></div>
       <div class="pr"><h3>Printen</h3><p>Met de printknop maak je van het huidige perspectief een A4 liggend: het overzicht en alle ideeën per gebied. Later volgt een grote poster voor in het lokaal.</p></div>
-      <div class="pr"><h3>Privacy</h3><p>Sterren en vinkjes worden alleen in de browser van de leerling bewaard. Er gaat niets naar de school of naar mij.</p></div>
+      <div class="pr"><h3>Echt beginnen</h3><p>"Begin hiermee" loopt in vijf stappen langs: het idee van jezelf maken, een hoofdvraag, wat er aan het eind ligt, een eerste stap van twintig minuten en wie je nodig hebt. Daar komt een startplan uit dat de leerling in LEO zet. Bespreek vooral de eerste stap: is die echt vandaag te doen?</p></div>
+      <div class="pr"><h3>Privacy</h3><p>Sterren, vinkjes en startplannen worden alleen in de browser van de leerling bewaard. Er gaat niets naar de school of naar mij.</p></div>
     </div>
   </section>
   <p style="margin-top:20px"><button class="reset" id="reset">Mijn sterren en vinkjes wissen op dit apparaat</button></p>
@@ -139,7 +176,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const KEY='ontdekkaart-v1';let V={};try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 let lens=L[0].id,focus=null;
-try{const h=location.hash.slice(1);if(L.some(l=>l.id===h))lens=h}catch(e){}
+try{const h=location.hash.slice(1);if(L.some(l=>l.id===h))lens=h;const q=new URLSearchParams(location.search).get('g');if(q&&L[0].g.some(g=>g[0]===q)){lens=L[0].id;focus=q}}catch(e){}
 
 function rng(seed){let s=seed*9301+49297;return()=>((s=(s*9301+49297)%233280)/233280)}
 function blob(cx,cy,r,seed){const R=rng(seed),n=10,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(0.82+R()*0.3);pts.push([cx+Math.cos(a)*rr*1.25,cy+Math.sin(a)*rr*0.95])}
@@ -183,9 +220,9 @@ function overzicht(){
 function groepen(){
   const l=L.find(x=>x.id===lens);
   document.getElementById('groepen').innerHTML=l.g.filter(([id])=>!focus||focus===id).map(([id,naam,kleur,uitleg])=>{const ps=P.filter(p=>p.t[lens]===id);
-    return `<section class="groep${focus===id?' focus':''}" id="g-${id}" style="--c:${kleur}"><h3>${esc(naam)}<span>${ps.length} ideeën</span></h3><p class="gu">${esc(uitleg)}</p><ul class="pk">${ps.map(p=>{
+    return `<section class="groep${focus===id?' focus':''}" id="g-${id}" style="--c:${kleur}"><h3>${esc(naam)}<span>${ps.length} ideeën</span></h3><p class="gu">${esc(uitleg)}</p>${id==='bouwen'?'<p class="gu"><a href="../bouwkaarten/" style="color:var(--c);font-weight:600">Tien bouwkaarten met bouwtekening →</a></p>':''}<ul class="pk">${ps.map(p=>{
       const tags=L.filter(x=>x.id!==lens&&['w','e','d','s'].includes(x.id)).map(x=>{const g=x.g.find(g=>g[0]===p.t[x.id]);return g?`<span class="tag">${esc(g[1])}</span>`:''}).join('');
-      return `<li class="${V[p.id]==='gedaan'?'gedaan':''}"><span class="q">${esc(p.q)}</span><span class="vl"><button data-p="${p.id}" data-v="wil" aria-pressed="${V[p.id]==='wil'}" title="Wil ik doen" aria-label="Wil ik doen">★</button><button data-p="${p.id}" data-v="gedaan" aria-pressed="${V[p.id]==='gedaan'}" title="Gedaan" aria-label="Gedaan">✓</button></span><span class="i">${esc(p.idee)}</span><span class="tags">${tags}</span></li>`}).join('')}</ul></section>`}).join('');
+      return `<li class="${V[p.id]==='gedaan'?'gedaan':''}"><span class="q">${esc(p.q)}</span><span class="vl"><button data-p="${p.id}" data-v="wil" aria-pressed="${V[p.id]==='wil'}" title="Wil ik doen" aria-label="Wil ik doen">★</button><button data-p="${p.id}" data-v="gedaan" aria-pressed="${V[p.id]==='gedaan'}" title="Gedaan" aria-label="Gedaan">✓</button></span><span class="i">${esc(p.idee)}</span><button class="begin" data-start="${p.id}">${PL[p.id]?'Mijn startplan bekijken':'Begin hiermee'} →</button><span class="tags">${PL[p.id]&&V[p.id]!=='gedaan'?'<span class="bezig">Bezig</span>':''}${tags}</span></li>`}).join('')}</ul></section>`}).join('');
 }
 function route(){
   const l=L.find(x=>x.id===lens),g=Object.values(V),wil=g.filter(v=>v==='wil').length,ged=g.filter(v=>v==='gedaan').length;
@@ -200,13 +237,80 @@ document.addEventListener('click',e=>{
   if(b.dataset.lens){lens=b.dataset.lens;focus=null;history.replaceState(null,'','#'+lens);alles();return}
   if(b.classList.contains('eiland')){focus=focus===b.dataset.g?null:b.dataset.g;alles();if(focus)document.getElementById('groepen').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.classList.contains('vak')){focus=focus===b.dataset.g?null:b.dataset.g;alles();document.getElementById('groepen').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.start){openStart(+b.dataset.start);return}
   if(b.dataset.p){const id=+b.dataset.p,v=b.dataset.v;V[id]===v?delete V[id]:V[id]=v;save();alles();return}
   if(b.id==='print'){window.print();return}
   if(b.id==='alles'){focus=null;alles();return}
-  if(b.id==='reset'){if(confirm('Alle sterren en vinkjes op dit apparaat wissen?')){V={};save();alles()}}
+  if(b.id==='reset'){if(confirm('Alle sterren, vinkjes en startplannen op dit apparaat wissen?')){V={};PL={};save();savePL();alles()}}
 });
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.eiland');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+/* Startroute: van idee naar startplan voor LEO. Bewaard alleen in deze browser. */
+const PKEY='ontdekkaart-plannen-v1';let PL={};try{PL=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+const savePL=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PL))}catch(e){}};
+const EERSTE={
+ onderzoeken:['Schrijf op wat je al weet','Zet in tien minuten op papier wat je al weet en wat je wilt meten of vragen. Zoek daarna één goede bron of één persoon die er meer van weet.'],
+ maken:['Maak een snelle proefversie','Maak in twintig minuten een schets, een eerste versie of een proefje. Het mag lelijk zijn: je wilt alleen zien wat werkt.'],
+ ontwerpen:['Teken drie oplossingen','Schets in twintig minuten drie heel verschillende oplossingen en kies er één om verder mee te gaan.'],
+ organiseren:['Stuur vandaag één bericht','Schrijf op wie je nodig hebt en wat je van ze vraagt. Stuur vandaag nog één bericht, aan de persoon die het belangrijkst is.'],
+ helpen:['Vraag wat er echt nodig is','Zoek uit bij wie of welke organisatie je terecht kunt en vraag vandaag waar ze echt mee geholpen zijn.'],
+ uitleggen:['Schrijf je kernzin','Schrijf in één zin wat je publiek na afloop moet weten of vinden. Daarna zoek je wat je nodig hebt om dat waar te maken.']};
+const MAAT=[['kleiner','Kleiner','Minder tijd of een kleiner stuk van het idee'],['zo','Zoals het staat','Het idee past precies'],['groter','Groter','Meer mensen, langer of een echter eindproduct'],['anders','Anders','Ik maak er mijn eigen draai aan']];
+const EIND=[['gemaakt','Iets wat ik gemaakt heb'],['les','Een presentatie of les'],['film','Een filmpje of podcast'],['tekst','Een tekst, poster of expositie'],['actie','Een actie of evenement'],['advies','Een advies of voorstel']];
+const HOE=[['mail','Mailen'],['bel','Bellen'],['langs','Langsgaan'],['coach','Mijn coach vragen']];
+const STAPTITELS=['Maak het van jou','Jouw vraag','Wat ligt er aan het eind?','Je eerste stap','Wie heb je nodig?','Je startplan'];
+let srId=null,srStap=0,D={};
+const sr=()=>document.getElementById('sr');
+const gebied=p=>L[0].g.find(g=>g[0]===p.t[L[0].id]);
+const doenNaam=p=>(L.find(l=>l.id==='d').g.find(g=>g[0]===p.t.d)||[,''])[1];
+function datum(s){if(!s)return'';const d=new Date(s+'T12:00');return d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}
+function openStart(id){
+  srId=id;const p=P[id];D=PL[id]?{...PL[id]}:{maat:'zo',versie:p.idee,vraag:'',eind:'',voor:'',stap:'',nodig:'',wie:'',hoe:'',start:'',check:'',af:''};
+  srStap=PL[id]?5:0;teken();const d=sr();if(!d.open)d.showModal();
+}
+function veld(k){const el=sr().querySelector(`[data-k="${k}"]`);if(el)D[k]=el.value.trim()}
+function bewaarVelden(){sr().querySelectorAll('[data-k]').forEach(el=>D[el.dataset.k]=el.value.trim())}
+function planTekst(){const p=P[srId],g=gebied(p),m=MAAT.find(x=>x[0]===D.maat),e=EIND.find(x=>x[0]===D.eind),h=HOE.find(x=>x[0]===D.hoe);
+  const r=[`MIJN CHALLENGE: ${p.q}`,'',`Mijn idee: ${D.versie||p.idee}${m&&D.maat!=='zo'?` (${m[1].toLowerCase()} gemaakt)`:''}`,
+  `Mijn hoofdvraag: ${D.vraag||'nog invullen'}`,
+  `Aan het eind ligt er: ${e?e[1].toLowerCase():'nog invullen'}${D.voor?`, voor ${D.voor}`:''}`,
+  `Eerste stap (vandaag, 20 minuten): ${D.stap||'nog invullen'}`];
+  if(D.nodig)r.push(`Wat ik daarvoor nodig heb: ${D.nodig}`);
+  if(D.wie)r.push(`Wie ik buiten school benader: ${D.wie}${h?` (${h[1].toLowerCase()})`:''}`);
+  const pl=[D.start&&`start ${datum(D.start)}`,D.check&&`check-in met mijn coach ${datum(D.check)}`,D.af&&`af ${datum(D.af)}`].filter(Boolean);
+  if(pl.length)r.push(`Planning: ${pl.join(', ')}`);
+  r.push('',`Gebied: ${g[1]} · Wat ik doe: ${doenNaam(p)}`);return r.join('\n')}
+function keus(lijst,k,klein){return `<div class="keus">${lijst.map(([id,naam,uitleg])=>`<button type="button" data-kies="${k}" data-w="${id}" aria-pressed="${D[k]===id}">${uitleg&&!klein?`<b>${naam}</b>${esc(uitleg)}`:naam}</button>`).join('')}</div>`}
+function teken(){
+  const p=P[srId],g=gebied(p),d=sr();d.style.setProperty('--c',g[2]);
+  let lijf='';
+  if(srStap===0)lijf=`<h3>Maak het van jou</h3><p class="hint">Een idee op de kaart is een begin, geen opdracht. Hoe groot wil je het maken?</p>${keus(MAAT,'maat')}<label for="sr-v">Mijn versie in één of twee zinnen</label><textarea id="sr-v" data-k="versie">${esc(D.versie||'')}</textarea>`;
+  if(srStap===1)lijf=`<h3>Jouw vraag</h3><p class="hint">Wat wil je aan het eind weten of kunnen? Begin bijvoorbeeld met <i>Hoe</i>, <i>Waarom</i>, <i>Wat gebeurt er als</i> of <i>Kan ik</i>.</p><label for="sr-q">Mijn hoofdvraag</label><textarea id="sr-q" data-k="vraag" placeholder="${esc(p.q)}">${esc(D.vraag||'')}</textarea><div class="tip"><b>Check</b>Weet je het antwoord eigenlijk al? Dan is het nog geen echte vraag. Kun je het in één middag opzoeken? Dan is hij misschien te klein.</div>`;
+  if(srStap===2)lijf=`<h3>Wat ligt er aan het eind?</h3><p class="hint">Iets wat een ander kan zien, horen of gebruiken. Dat maakt het echt.</p>${keus(EIND,'eind',1)}<label for="sr-voor">Voor wie is het? Wie ziet of gebruikt het?</label><input id="sr-voor" data-k="voor" value="${esc(D.voor||'')}" placeholder="bijvoorbeeld mijn coachgroep, de buurt, de conciërge">`;
+  if(srStap===3){const t=EERSTE[p.t.d]||EERSTE.onderzoeken;lijf=`<h3>Je eerste stap</h3><p class="hint">Iets wat je vandaag in twintig minuten kunt doen. Niet "onderzoek doen", maar precies wat je gaat doen.</p><div class="tip"><b>Idee: ${t[0]}</b>${t[1]}</div><label for="sr-s">Mijn eerste stap</label><textarea id="sr-s" data-k="stap">${esc(D.stap||'')}</textarea><label for="sr-n">Wat heb ik daarvoor nodig?</label><input id="sr-n" data-k="nodig" value="${esc(D.nodig||'')}" placeholder="spullen, een plek, toestemming, een computer">`}
+  if(srStap===4)lijf=`<h3>Wie heb je nodig?</h3><p class="hint">Een challenge wordt beter met iemand buiten school die er verstand van heeft. Een beroep of organisatie is genoeg, een naam hoeft niet.</p><label for="sr-w">Wie ga ik benaderen?</label><input id="sr-w" data-k="wie" value="${esc(D.wie||'')}" placeholder="bijvoorbeeld een boswachter, de bibliotheek, een fietsenmaker">${keus(HOE,'hoe',1)}<div class="tip"><b>Spannend om te mailen?</b>Drie zinnen zijn genoeg: wie je bent ("Ik zit op de middelbare school en werk aan een eigen project"), wat je vraag is, en wat je van ze vraagt (een kwartier bellen, een keer langskomen). Laat je coach meelezen als je twijfelt.</div><label>Planning</label><div class="rij"><div><label for="sr-d1" style="font-weight:400;margin:0 0 4px">Start</label><input type="date" id="sr-d1" data-k="start" value="${D.start||''}"></div><div><label for="sr-d2" style="font-weight:400;margin:0 0 4px">Check-in met coach</label><input type="date" id="sr-d2" data-k="check" value="${D.check||''}"></div><div><label for="sr-d3" style="font-weight:400;margin:0 0 4px">Af</label><input type="date" id="sr-d3" data-k="af" value="${D.af||''}"></div></div>`;
+  if(srStap===5)lijf=`<h3>Je startplan</h3><p class="hint">Zet dit in LEO bij je challenge. Je kunt het later nog aanpassen.</p><pre id="sr-plan">${esc(planTekst())}</pre><div class="acties"><button class="btn" data-sr="kopieer">Kopiëren voor LEO</button><button class="btn" data-sr="download">Downloaden</button><button class="btn" data-sr="print">Printen</button><button class="btn" data-sr="weg">Startplan verwijderen</button></div><div class="melding" id="sr-melding" role="status"></div>`;
+  d.innerHTML=`<div class="kop"><small>${esc(g[1])} · stap ${Math.min(srStap+1,6)} van 6: ${STAPTITELS[srStap]}</small><h2 id="sr-titel">${esc(p.q)}</h2><p>${esc(p.idee)}</p><button class="dicht" data-sr="dicht" aria-label="Sluiten">×</button></div>
+  <div class="stappen" aria-hidden="true">${STAPTITELS.map((_,i)=>`<span class="${i<=srStap?'af':''}"></span>`).join('')}</div>
+  <div class="lijf">${lijf}</div>
+  <div class="voetb">${srStap>0?`<button class="btn" data-sr="terug">${srStap===5?'Aanpassen':'Terug'}</button>`:'<span></span>'}${srStap<5?`<button class="btn vol" data-sr="verder">${srStap===4?'Maak mijn startplan':'Verder'}</button>`:`<button class="btn vol" data-sr="dicht">Klaar</button>`}</div>`;
+}
+sr().addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b){if(e.target===sr())sr().close();return}
+  if(b.dataset.kies){bewaarVelden();D[b.dataset.kies]=b.dataset.w;teken();return}
+  const a=b.dataset.sr;if(!a)return;e.stopPropagation();
+  if(a==='dicht'){bewaarVelden();if(srStap>0||PL[srId])PL[srId]=D,savePL();sr().close();alles();return}
+  if(a==='verder'){bewaarVelden();srStap++;if(srStap===5){PL[srId]={...D};savePL()}teken();sr().scrollTop=0;return}
+  if(a==='terug'){bewaarVelden();srStap=srStap===5?0:srStap-1;teken();return}
+  if(a==='kopieer'){const t=planTekst(),m=document.getElementById('sr-melding');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>m.textContent='Gekopieerd. Plak het in LEO.').catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('sr-plan'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Tekst geselecteerd: kopieer hem met Ctrl+C.'});return}
+  if(a==='download'){const u=URL.createObjectURL(new Blob([planTekst()],{type:'text/plain;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='startplan-challenge.txt';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return}
+  if(a==='print'){const w=window.open('','_blank');if(!w)return;w.document.write(`<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Startplan</title><body style="font:12pt/1.55 Lexend,system-ui,sans-serif;padding:20mm;white-space:pre-wrap">${esc(planTekst())}</body></html>`);w.document.close();w.focus();w.print();return}
+  if(a==='weg'){if(confirm('Dit startplan verwijderen?')){delete PL[srId];savePL();sr().close();alles()}return}
+});
+sr().addEventListener('close',()=>alles());
+
 alles();
+if(focus)setTimeout(()=>document.getElementById('groepen').scrollIntoView({block:'start'}),50);
 </script>
 </body>
 </html>

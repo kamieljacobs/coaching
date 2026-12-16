@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouwkaarten · Coachen</title>
+<meta name="description" content="Tien bouwchallenges met eenvoudig materiaal, met bouwtekening, stappen en een test.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="tekeningen.js"></script>
+<script src="kaarten.js"></script>
+<style>
+/* VOICE: uitnodigend, concreet; leerling kan er zelfstandig mee aan de slag
+   LAYOUT: titel, niveaus, overzicht van kaarten, per kaart tekening + materiaal + stappen + test */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#15171b);--ink:light-dark(#1d2025,#eceef1);--mute:light-dark(#5d636c,#a3a9b2);--line:light-dark(#dcdcd8,#2b2f36);--card:light-dark(#fff,#1e2127);--soft:light-dark(#eeeeea,#23262d);--c:#a5682a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;margin-bottom:6px}.home:hover{color:var(--ink)}
+.hero{padding-block:28px 6px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:17px;max-width:66ch;margin:12px 0 0}
+.niv{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.niv button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;text-align:left;line-height:1.25}
+.niv button b{display:block;font-size:15px}.niv button span{font-size:12.5px;color:var(--mute)}
+.niv button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}.niv button[aria-pressed=true] *{color:var(--bg)}
+.lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px}
+.lijst a{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.lijst a:hover{border-color:var(--c)}
+.lijst b{font-size:16px;line-height:1.25}.lijst span{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--ink)}
+.badge.n2{background:var(--c);color:#fff}
+.kaart{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:20px 22px;margin-top:22px;scroll-margin-top:12px}
+.kaart header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.kaart h2{font-size:26px}
+.kaart .vr{color:var(--mute);font-size:16px;margin:4px 0 0}
+.kaart .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.kaart .knop{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;font-size:14px}
+.kaart .knop:hover{border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#fbfaf7,#1a1d22)}
+figcaption{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+figure svg{width:100%;height:auto;display:block;font-family:Lexend,system-ui,sans-serif}
+svg .m line{stroke:#a5682a;stroke-width:1.1}
+svg .m text{fill:#a5682a;font-size:12px;font-weight:600}
+svg .lb{fill:var(--ink);font-size:12px}
+svg .ld{stroke:var(--mute);stroke-width:.9}
+svg .dot{fill:var(--mute)}
+svg .l{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .nr{fill:var(--bg);font-size:11px;font-weight:700}
+.kaart h3{font-size:16px;margin:14px 0 4px}
+.kaart h3:first-child{margin-top:0}
+.kaart ul,.kaart ol{margin:0;padding-left:20px;font-size:15px}
+.kaart li{margin:2px 0}
+.kaart ol li::marker{font-weight:700;color:var(--c)}
+.test{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:12px}
+.test b{display:block}
+.veilig{border:2px solid #e4572e;border-radius:10px;padding:8px 12px;font-size:14.5px;margin-top:12px}
+.veilig b{color:#e4572e}
+.begin{margin-top:12px;font-size:14.5px}
+.begin a{font-weight:600;color:var(--c)}
+.coach{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coach .pr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.coach h3{font-size:16px;margin-bottom:4px}.coach p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.coach{grid-template-columns:minmax(0,1fr)}}
+.sec h2{font-size:24px;margin:40px 0 6px}
+.voet{border-top:1px solid var(--line);margin-top:36px;padding-block:18px 32px;color:var(--mute);font-size:14px}
+.verborgen{display:none!important}
+@page{size:A4 portrait;margin:11mm}
+@media print{
+  body{background:#fff;color:#1d2025;font-size:10pt;--ink:#1d2025;--mute:#4d535b;--line:#cfcfca;--card:#fff;--soft:#efefea;--bg:#fff}
+  .hero,.niv,.lijst,.sec,.voet,.knop,.begin{display:none!important}
+  .kaart{border:0;border-top:3mm solid var(--c);border-radius:0;padding:4mm 0 0;margin:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body[data-print] .kaart:not(.print){display:none}
+  .kaart h2{font-size:18pt}.cols{display:block;margin-top:3mm}.cols>div:first-child{display:block}figure svg{max-height:56mm;width:auto;max-width:100%;margin:0 auto}.cols>div:last-child{columns:2;column-gap:7mm}.test,.veilig,.kaart ol li,.kaart ul li{break-inside:avoid}.kaart h3{break-after:avoid}
+  .kaart h3{font-size:10.5pt;margin:2.5mm 0 1mm}.kaart li{margin:0}.test,.veilig{padding:2mm 3mm;margin-top:2.5mm}
+  figure{margin:0 0 3mm}
+  figure{break-inside:avoid;padding:2mm 3mm}
+  .kaart ul,.kaart ol,.test,.veilig{font-size:9pt;line-height:1.45}
+  .verborgen{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="w hero">
+  <a class="home" href="../">← Coachen</a>
+  <h1>Bouwkaarten</h1>
+  <p>Tien bouwchallenges met spullen die je makkelijk vindt: karton, ijsstokjes, flessen en tape. Elke kaart heeft een bouwtekening met maten, de stappen, en een test om te bewijzen dat het werkt. Daarna kun je het moeilijker maken, of iets heel anders verzinnen.</p>
+  <div class="niv" role="group" aria-label="Kies een niveau">
+    <button data-niv="0" aria-pressed="true"><b>Alle kaarten</b><span>10 bouwkaarten</span></button>
+    <button data-niv="1" aria-pressed="false"><b>Niveau 1</b><span>schaar, lijm en tape</span></button>
+    <button data-niv="2" aria-pressed="false"><b>Niveau 2</b><span>ook cutter, handboor, lijmpistool</span></button>
+  </div>
+</header>
+<main class="w">
+  <nav class="lijst" id="lijst" aria-label="Alle bouwkaarten"></nav>
+  <div id="kaarten"></div>
+  <section class="sec">
+    <h2>Voor coaches</h2>
+    <div class="coach">
+      <div class="pr"><h3>Niveaus</h3><p>Niveau 1 kan overal, ook in een gewoon lokaal. Niveau 2 vraagt een cutter, handboor of lijmpistool: spreek af waar en met wie dat kan.</p></div>
+      <div class="pr"><h3>De test is de challenge</h3><p>Bouwen is het begin. De challenge zit in de test: meten, iets veranderen en opnieuw meten. Vraag naar de tabel met metingen, niet alleen naar het bouwwerk.</p></div>
+      <div class="pr"><h3>Printen</h3><p>Elke kaart past op een A4. Met "Print deze kaart" print je er één, met de printknop van de browser alle kaarten.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="w voet">Gemaakt door Kamiel, coach en docent biologie. Vrij te gebruiken onder CC BY-NC-SA 4.0.</footer>
+<script>
+const K=window.BOUWKAARTEN,T=window.TEKENINGEN;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nivT=n=>n===1?'Niveau 1: schaar, lijm, tape':'Niveau 2: ook cutter, handboor of lijmpistool';
+document.getElementById('lijst').innerHTML=K.map(k=>`<a href="#${k.id}" data-n="${k.niveau}"><span class="badge${k.niveau===2?' n2':''}">Niveau ${k.niveau}</span><b>${esc(k.titel)}</b><span>${esc(k.vraag)}</span></a>`).join('');
+document.getElementById('kaarten').innerHTML=K.map(k=>`<article class="kaart" id="${k.id}" data-n="${k.niveau}">
+ <header><div><h2>${esc(k.titel)}</h2><p class="vr">${esc(k.vraag)}</p></div>
+ <div class="meta"><span class="badge${k.niveau===2?' n2':''}">${nivT(k.niveau)}</span><span>${esc(k.tijd)}</span><button class="knop" data-print="${k.id}">Print deze kaart</button></div></header>
+ <div class="cols"><div>${(T[k.id]||[]).map(([cap,fn])=>`<figure><figcaption>${esc(cap)}</figcaption>${fn()}</figure>`).join('')}</div>
+ <div><h3>Wat heb je nodig?</h3><ul>${k.materiaal.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+ <h3>Gereedschap</h3><ul>${k.gereedschap.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+ <h3>Zo bouw je het</h3><ol>${k.stappen.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>
+ <div class="test"><b>Test: werkt het?</b>${esc(k.test)}</div>
+ <h3>Moeilijker maken</h3><ul>${k.meer.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+ ${k.veilig?`<div class="veilig"><b>Let op.</b> ${esc(k.veilig)}</div>`:''}
+ <p class="begin">Wil je hier een challenge van maken? <a href="../kaart/?g=bouwen">Maak een startplan op de Ontdekkaart →</a></p></div></div>
+</article>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.niv){const n=+b.dataset.niv;document.querySelectorAll('.niv button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('[data-n]').forEach(el=>el.classList.toggle('verborgen',n>0&&+el.dataset.n!==n));return}
+  if(b.dataset.print){const a=document.getElementById(b.dataset.print);document.body.dataset.print='1';a.classList.add('print');window.print();setTimeout(()=>{delete document.body.dataset.print;a.classList.remove('print')},500)}
+});
+</script>
+</body>
+</html>
