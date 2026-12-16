@@ -190,6 +190,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:9.5pt;table-layout:fixed}
 </style>
 <div id="printroot"></div>
 
+<script src="reflecties.js?v=202612161247"></script>
 <script>
 {
 /* ---------- laadjes ---------- */
@@ -233,61 +234,9 @@ const L=[
 const NIV=['','Start','Verdieping','Expert'];
 const NIVUIT=['','Veel steun: kiezen, kleuren, een cijfer geven en zinnen afmaken. Weinig schrijven.','Een cijfer met uitleg en een voorbeeld. Oorzaak en gevolg, en een volgende stap.','Cijfers als anker, daarnaast patronen zien, een model gebruiken en een eigen leervraag. Altijd met een volgende stap.'];
 L.forEach((l,i)=>l.nr=i);
-/* ---------- reflectiemomenten: vaste kern + thema’s ---------- */
-const FL=[
- {id:'f-kern',n:'Mijn kompas',k:'#6b7280',kort:'de vaste kern',
-  sub:'De vaste kern die elke leerling bij elk reflectiemoment invult: in het kort terugblik, challenges, trots, motivatie, leren en samen, daarna het kompas met zes armen en de eigen koers. Omdat het kompas elke keer gelijk is, zie je de vorm door het jaar veranderen. Met de keuzekaart en het jaaroverzicht.',
-  wanneer:'Bij elk reflectiemoment, 3 of 4 keer per jaar, kort voor een coachgesprek. De eerste keer is het een nulmeting.',
-  hoe:'Eerst de kern (ongeveer 5 minuten), daarna een thema naar keuze (10 tot 15 minuten). De leerling neemt beide mee naar het coachgesprek.',
-  tip:'Laat de leerling na elk moment de vorm in het jaaroverzicht tekenen, elke keer in een andere kleur. Vraag dan: welke arm groeit, welke krimpt, en wat zegt dat?'},
- {id:'f-half',n:'Halfjaarreflectie',k:'#0e7490',kort:'na de tussenpresentatie',
-  sub:'Twee keer per jaar, na de tussenpresentatie met de marktkraam: alle feedback verzamelen, terugkijken op het halfjaar, begrijpen wat de leerling heeft geleerd en vooruitkijken naar het coachgesprek.',
-  wanneer:'Na de tussenpresentatie, met de feedbackformulieren van de marktkraam erbij, en voor het coachgesprek.',
-  hoe:'Geef er echt tijd voor, bijvoorbeeld een heel blok. De leerling neemt de reflectie én alle feedback mee naar het coachgesprek.',
-  tip:'Begin het gesprek bij vraag 1: wat valt op in alle feedback samen? Een patroon dat meerdere bezoekers zagen, raakt meer dan één losse tip.'},
- {id:'f-ouder',n:'Oudergesprek',k:'#a0522d',kort:'voorbereiden met leerling en ouders',
-  sub:'Voorbereiding op het gesprek met leerling, ouders en coach: een formulier waarmee de leerling laat zien waar hij trots op is en waar hij heen wil, en een kort formulier voor ouders.',
-  wanneer:'Een week voor het oudergesprek. Geef het ouderformulier tegelijk mee naar huis of stuur het digitaal.',
-  hoe:'Laat de leerling het gesprek openen met de drie dingen waar hij trots op is. Vul de afspraken samen in aan het eind van het gesprek.',
-  tip:'Leg het kompas van de leerling op tafel. Ouders zien zo in één oogopslag hoe hun kind zelf naar het halfjaar kijkt.'},
- {id:'f-trots',n:'Terugblik en trots',k:'#e4572e',kort:'wat ging er goed?',kiesals:'wat je deze periode bereikt hebt en waar je trots op kunt zijn.',
-  sub:'Terugkijken op de challenges van de afgelopen periode: wat leverden ze op, waar ben je trots op en wat deed je toen het lastig was?',
-  wanneer:'Na een periode met afgeronde challenges of een presentatie. Ook een goede eerste thema voor leerlingen die nog weinig reflecteren.',
-  hoe:'Begin het gesprek bij de trots. Vraag daarna naar het lastige moment: wat deed de leerling, en wat zegt dat over hem of haar?',
-  tip:'Vraag bij trots altijd: wat deed jij zelf waardoor dit lukte? Dan wordt het iets wat de leerling opnieuw kan doen.'},
- {id:'f-doelen',n:'Doelen en groei',k:'#5a9a3a',kort:'kleine stappen',kiesals:'hoe je een doel haalbaar maakt en stap voor stap bereikt.',
-  sub:'Het doel uit de kern verder uitwerken: in stappen, met wat je kan tegenhouden en een plan voor als dat gebeurt (WOOP en als-dan-plannen).',
-  wanneer:'Als het doel van de vorige keer niet gelukt is, of als een leerling een groter doel heeft, zoals een profielwerkstuk of een overgang.',
-  hoe:'Besteed de meeste tijd aan het obstakel. Een plan voor als het tegenzit werkt beter dan alleen een mooi doel.',
-  tip:'Vraag: wanneer en waar zet je de eerste stap precies? Hoe concreter, hoe groter de kans dat het gebeurt.'},
- {id:'f-motivatie',n:'Motivatie en energie',k:'#2f6db5',kort:'wat geeft en kost energie?',kiesals:'wat je energie geeft en wat jou drijft.',
-  sub:'Wat geeft energie en wat kost energie, waarom doe je wat je doet (van moeten naar willen) en wanneer vergat je de tijd? Gebaseerd op de zelfdeterminatietheorie.',
-  wanneer:'Als de meters voor energie of "ik sta achter wat ik doe" laag zijn, of als de leerling uitstelt.',
-  hoe:'Kijk samen welke van de drie basisbehoeften (achter staan, beter worden, ertoe doen) het minst gevoed wordt. Daar zit de ingang.',
-  tip:'"Geen zin" is zelden luiheid. Vraag naar wat er wel energie geeft: daar zit vaak een aanknopingspunt voor schoolwerk.'},
- {id:'f-leerder',n:'Hoe ik leer',k:'#17a398',kort:'plannen en leren leren',kiesals:'hoe jij plant en leert, en wat daarvan echt werkt.',
-  sub:'Hoe plande de leerling, welke leerstrategieën werkten, wanneer stelde hij of zij uit en wanneer werd er hulp gevraagd?',
-  wanneer:'Rond toetsweken, bij achterstand in de planning of als een leerling veel tijd kwijt is zonder dat het iets oplevert.',
-  hoe:'Laat de leerling één aanpak kiezen om bewust uit te proberen tot het volgende moment. Bespreek dan of het werkte.',
-  tip:'Vraag naar bewijs: welk werk laat zien dat deze aanpak werkte? Dat voorkomt dat het bij goede voornemens blijft.'},
- {id:'f-samen',n:'Samen',k:'#d6457e',kort:'samenwerken en ertoe doen',kiesals:'hoe je samenwerkt en wat je voor anderen betekent, en zij voor jou.',
-  sub:'Samenwerken, feedback krijgen en geven, en voor wie je ertoe deed (en wie voor jou).',
-  wanneer:'Na een groepschallenge, als er iets schuurde in de groep of als de meter "ik doe ertoe" laag is.',
-  hoe:'Begin bij wat goed ging in het samenwerken. Vraag bij een botsing naar het eigen aandeel, niet naar de schuld van de ander.',
-  tip:'Ertoe doen gaat twee kanten op. Vraag ook voor wie de leerling iets betekende: dat zien leerlingen zelf vaak niet.'},
- {id:'f-richting',n:'Richting',k:'#8c5fb8',kort:'nieuwsgierigheid en toekomst',kiesals:'waar je nieuwsgierig naar bent en wat je later wilt.',
-  sub:'Waar zit de nieuwsgierigheid, welke vakken en onderwerpen trekken, en wat wil de leerling volgend jaar of later?',
-  wanneer:'Rond profielkeuze, voor een stage, aan het eind van het jaar of als een leerling niet weet welke challenge te kiezen.',
-  hoe:'Zoek naar wat terugkomt: in challenges, hobby\'s en vragen. Een patroon zegt meer dan één losse interesse.',
-  tip:'Laat de leerling één kleine verkenning afspreken, zoals een interview of een meeloopdag, in plaats van meteen een keuze te maken.'},
- {id:'f-vrij',n:'Vrije vorm',k:'#f2b134',kort:'tekenen, tijdlijn of brief',kiesals:'hoe je periode voelde, op je eigen manier: met een tekening, tijdlijn of brief.',
-  sub:'Terugkijken in een eigen vorm: een weerbericht, een tijdlijn, een metafoor of een brief aan jezelf over een jaar.',
-  wanneer:'Voor leerlingen die vastlopen op vragenlijsten, voor creatieve leerlingen, of als afwisseling aan het eind van het jaar.',
-  hoe:'Laat de leerling eerst vertellen wat er op het blad staat, voordat je zelf iets zegt. De uitleg is belangrijker dan de tekening.',
-  tip:'Bewaar de brief aan jezelf en geef hem bij het laatste reflectiemoment van het jaar terug.'}
-];
-const FNIVUIT=['','Veel steun: kiezen, cijfers geven en zinnen afmaken. Weinig schrijven.','Cijfers met een voorbeeld, open vragen met hulpvragen, oorzaak en gevolg.','Cijfers als anker, patronen zien, verbanden leggen en een eigen plan maken.'];
-const NIVKIES=['','je kort en overzichtelijk wilt werken: kiezen, cijfers geven en zinnen afmaken.','je graag wat schrijft en je antwoorden met voorbeelden uitlegt.','je graag dieper nadenkt en zelf verbanden zoekt.'];
+/* ---------- reflectiemomenten: uit reflecties.js (gedeeld met de leerlingsite) ---------- */
+const coachVan=(id,o,groep)=>({id:'f-'+id,n:o.n,k:o.k,kort:o.kort,kiesals:o.kiesals,sub:o.sub,wanneer:o.wanneer,hoe:o.hoe,tip:o.tip,groep});
+const FL=[coachVan('kern',KERN,'m'),...THEMAS.map(t=>coachVan(t.id,t,'m')),coachVan('half',HALFJAAR,'x'),coachVan('ouder',OUDERGESPREK,'x')];
 FL.forEach((l,i)=>{l.f=1;l.nr=i});FL.filter(l=>l.kiesals).forEach((l,i)=>l.th=i+1);
 L.unshift(...FL);
 
@@ -328,7 +277,6 @@ const ICON={
  verbinding:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
  energie:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M6 10v4M9.5 10v4M13 10v4"/>',
  lef:'<path d="M12 3c3 2 5 6 4 11l-4 3-4-3c-1-5 1-9 4-11z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8 14l-3 3 4 1M16 14l3 3-4 1"/>'};
-const ARMICON=['nieuwsgierigheid','eigenkoers','groei','verbinding','energie','lef'];
 const iconSVG=n=>ICON[n]?`<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`:'';
 const iconen=s=>s.replace(/\[i:([a-z]+)\]\s?/g,(_,n)=>iconSVG(n));
 const zonderIconen=s=>String(s??'').replace(/\[i:[a-z]+\]\s?/g,'');
@@ -339,6 +287,7 @@ const lines=mm=>`<div class="lines" style="height:${mm}mm"></div>`;
 const B={
  intro:b=>`<p class="intro">${md(b.x)}</p>`,
  tip:b=>`<div class="tip">${md(b.x)}</div>`,
+ draw:b=>B.open({box:1,grow:1,q:b.q,hint:b.hint}),
  gevoel:b=>`<div><p class="q">${md(b.q)} <span class="hint">Omcirkel wat past. Meer mag.</span></p><div class="gevoelen">${GEVOELENS.map(([id,w])=>`<div>${faceSVG(id)}<span>${esc(w)}</span></div>`).join('')}</div><div class="gvwhy"><span>Een ander woord:</span><i></i>${b.why?`<span>${md(b.why)}</span><i></i>`:''}</div></div>`,
  kop:b=>`<p class="kop2">${md(b.x)}</p>`,
  laatstekompas:b=>B.kompas(b),
@@ -788,213 +737,27 @@ add('vooruit','worden','Wie wil ik worden?','Verkennen wat bij je past, voor sta
 /* elk type: id, onderdeel, titel, doel (voor de coach), niv:{1:..,2:..,3:..}; een:1 = één versie voor iedereen */
 const addF=(lad,id,titel,doel,niv,een)=>T.push({lad:'f-'+lad,id,titel,doel,niv,een});
 const FM=['Naam','Datum','Moment:  1  ·  2  ·  3  ·  4'];
-const ARMEN=[['Nieuwsgierigheid','Ik werk aan dingen die ik echt wil weten.'],['Eigen koers','Ik kies zelf en sta achter wat ik doe.'],['Groei','Ik merk dat ik beter word.'],['Verbinding','Ik hoor erbij en doe ertoe in de groep.'],['Energie','Ik heb zin in school.'],['Lef','Ik durf iets nieuws te proberen.']];
-const SCH='1 = helemaal niet · 5 = helemaal wel';
-const KHINT='Zo gaat het nu met mij. Zet op elke arm een stip en verbind de stippen tot jouw vorm.';
-const WOOPK=['*Wens:* waar wil ik heen?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'];
+const zonder=(bl,weg)=>bl.filter(b=>b.alleen!==weg).map(b=>b.t==='two'?{...b,c:zonder(b.c,weg)}:b);
+const P=bl=>zonder(bl,'web');
+const kort=(a,n)=>a.map(b=>b.t==='open'?{...b,n:Math.min(b.n||2,n)}:b.t==='two'?{...b,c:kort(b.c,n)}:b);
+const drie=(f,niv)=>({1:{f,b:P(niv[1])},2:{f,b:P(niv[2])},3:{f,b:P(niv[3])}});
 addF('kern','keuze','Keuzekaart','Voor de leerling: welk thema en welk niveau kies ik dit keer? Met een rij om de keuzes van het jaar bij te houden.',{
 1:{f:['Naam'],b:[{t:'intro',x:'Elke keer vul je eerst *Mijn kompas* in. Daarna kies je *één thema* en *één niveau*. Probeer dit jaar verschillende thema’s.'},
  {t:'table',q:'Kies een thema',h:['Thema','Kies deze als je inzicht wilt krijgen in…'],w:[46,null],rows:FL.filter(l=>l.th).map(l=>`*${l.th}. ${l.n}*|${l.kiesals}`),rh:10.5},
  {t:'table',q:'Kies een niveau',h:['Niveau','Kies dit als…'],w:[46,null],rows:[1,2,3].map(n=>`*${NIV[n]}*|${NIVKIES[n]}`),rh:10},
  {t:'table',q:'Mijn keuzes dit jaar',h:['Moment','Thema','Niveau','Waarom deze keuze?'],w:[22,44,26,null],rows:['1','2','3','4'],rh:11},
  {t:'tip',x:'*Tip:* is een niveau te makkelijk? Probeer de volgende keer een hoger niveau. Je coach kan ook een thema voorstellen.'}]}},1);
-addF('kern','kern','Mijn kompas','De vaste kern: terugblik, challenges, trots, motivatie, leren en samen in het kort, dan het kompas met zes armen en de eigen koers. Het kompas is op alle niveaus gelijk, zodat je het hele jaar kunt vergelijken.',{
-1:{f:FM,b:[{t:'start',s:['[i:terugblik] *Terugblik:* als deze periode een titel had, dan was het…'],n:1},
- {t:'gevoel',q:'[i:gevoel] Hoe voelde ik me deze periode?',why:'Dat kwam doordat…'},
- {t:'two',c:[{t:'start',s:['[i:challenge] *Challenges:* hier werkte ik aan…','[i:trots] *Trots:* hier ben ik trots op…','[i:motivatie] *Motivatie:* dit gaf me energie…'],n:1},{t:'start',s:['[i:leren] *Leren:* dit heb ik geleerd…','[i:samen] *Samen:* iemand die mij hielp, of die ik hielp…'],n:1}]},
- {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'start',s:['[i:koers] *Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…','Hier wil ik nu heen, en mijn eerste stap is…'],n:1},
- {t:'open',q:'[i:coach] Wat wil ik dat mijn coach weet?',n:1}]},
-2:{f:FM,b:[{t:'two',c:[{t:'open',q:'*Terugblik:* mijn periode in één zin',n:1},{t:'open',q:'*Challenges:* welke deed er het meest toe?',n:1}]},
- {t:'two',c:[{t:'open',q:'*Trots:* waar ben ik trots op, en wat deed ik zelf?',n:1},{t:'open',q:'*Motivatie:* wat gaf en kostte energie?',n:1}]},
- {t:'two',c:[{t:'open',q:'*Leren:* wat leerde ik, en wat werkte?',n:1},{t:'open',q:'*Samen:* voor wie deed ik ertoe, en wie voor mij?',n:1}]},
- {t:'kompas',q:'Mijn kompas',hint:KHINT},
- {t:'open',q:'*Koers:* waar wilde ik vorige keer heen, waar ben ik uitgekomen, en hoe kwam dat?',n:1},
- {t:'two',c:[{t:'open',q:'Hier wil ik nu heen',hint:'En hoe weet ik dat ik er ben?',n:1},{t:'open',q:'Wat of wie heb ik nodig?',n:1}]},
- {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]},
-3:{f:FM,b:[{t:'two',c:[{t:'open',q:'*Terugblik:* mijn periode in één zin',n:1},{t:'open',q:'*Challenges:* welke deed er het meest toe, en wat zegt dat?',n:1}]},
- {t:'two',c:[{t:'open',q:'*Trots:* wat maakte dat mogelijk?',n:1},{t:'open',q:'*Motivatie:* wanneer wilde ik het, wanneer moest het?',n:1}]},
- {t:'two',c:[{t:'open',q:'*Leren:* welke aanpak werkte, en hoe weet ik dat?',n:1},{t:'open',q:'*Samen:* waar schuurde het, en wat was mijn aandeel?',n:1}]},
- {t:'kompas',q:'Mijn kompas',hint:'Zet op elke arm een stip en verbind ze. Vergelijk je vorm daarna met de vorige keer.'},
- {t:'open',q:'*Koers:* wat is er veranderd sinds vorige keer, en wat leerde ik over hoe ik werk?',n:1},
- {t:'two',c:[{t:'open',q:'Hier wil ik nu heen, en mijn eerste stap',n:2},{t:'open',q:'Wat kan me tegenhouden, en wat doe ik dan?',hint:'Als … dan …',n:2}]},
- {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]}});
+addF('kern','kern',KERN.titel,KERN.doel,drie(FM,KERN.niv));
 addF('kern','jaar','Mijn jaaroverzicht','Eén blad voor het hele jaar: de leerling tekent na elk moment de vorm van het kompas, elke keer in een andere kleur, en schrijft de titel en de koers erbij.',{
 1:{f:['Naam','Schooljaar'],b:[{t:'intro',x:'Teken na elk reflectiemoment je kompas hier over, *elke keer in een andere kleur*. Zo zie je je jaar in één oogopslag.'},
  {t:'kompas',jaar:1},
  {t:'table',q:'Mijn titels en koersen',h:['Moment','Titel van de periode','Mijn koers'],w:[22,null,null],rows:['1','2','3','4'],rh:13},
  {t:'open',q:'Welke arm groeide, welke kromp? Wat ben je nu meer of anders dan aan het begin van het jaar?',grow:1}]}},1);
 
-/* ---------- halfjaarreflectie en oudergesprek ---------- */
-const HALF1=[
- {t:'intro',x:'Neem hier echt de tijd voor. Je hebt een halfjaar vol ervaringen achter de rug. Het gaat niet om snelle of perfecte antwoorden, maar om eerlijk terugkijken. Denk aan concrete momenten en leg uit waarom iets voor jou belangrijk is.'},
- {t:'kop',x:'1 · Eerst: alle feedback verzamelen'},
- {t:'table',q:'Pak alle feedbackformulieren van je marktkraam erbij.',hint:'Schrijf *alle* tops, tips en kwaliteiten over. Noteer bij elke kwaliteit wanneer de bezoeker die zag. Meer feedback? Ga verder op een apart blad.',h:['Tops: wat ging goed?','Tips: probeer dit eens','Kwaliteit, en wanneer gezien?'],r:5,rh:11,add:1},
- {t:'open',q:'1. Wat valt je op als je alle feedback naast elkaar ziet?',hint:'Zie je iets dat vaker terugkomt, je verrast of dat je niet herkent?',n:2},
- {t:'kop',x:'2 · Terugkijken op mijn afgelopen halfjaar'},
- {t:'open',q:'2. Waar heb je aan gewerkt en wat was voor jou het belangrijkst?',hint:'Noem een challenge of ervaring en vertel waarom die belangrijk was.',n:2},
- {t:'open',q:'3. Waar ben je trots op en wat heb je daardoor geleerd?',hint:'Beschrijf iets concreets dat je nu beter kunt, weet of durft.',n:2},
- {t:'open',q:'4. Wat was moeilijk? Hoe heb je dat aangepakt en wat zou je nu anders doen?',n:2}];
-const HALF2=[
- {t:'kop',x:'3 · Mijn tussenpresentatie en de feedback'},
- {t:'open',q:'5. Welk gesprek of welke vraag bij je marktkraam is je bijgebleven? Waarom?',n:2},
- {t:'open',q:'6. Welke top of tip raakt jou het meest?',hint:'Schrijf op waarom en wat je ermee wilt doen.',n:2},
- {t:'open',q:'7. Welke kwaliteit zag iemand bij jou? Herken je die bij jezelf?',hint:'Noem ook een ander moment waarop je die kwaliteit liet zien.',n:2},
- {t:'kop',x:'4 · Wat zegt dit over mijn ontwikkeling?'},
- {t:'start',q:'8. Wat heb je het afgelopen halfjaar over jezelf ontdekt?',s:['Hoe ik leer:','Hoe ik samenwerk:','Hoe ik met tegenslagen omga:'],n:1},
- {t:'open',q:'9. Wat wil je vasthouden en wat wil je juist veranderen?',hint:'Gebruik daarbij je ervaringen én de feedback.',n:2},
- {t:'kop',x:'5 · Vooruitkijken en voorbereiden op mijn coachgesprek'},
- {t:'open',q:'10. Wat wil je het komende halfjaar ontdekken, maken of beter leren? Waarom?',n:2},
- {t:'open',q:'11. Wat wordt je eerste concrete stap, wanneer zet je die en wie kan helpen?',n:2},
- {t:'tip',x:'*Neem je reflectie én alle feedback mee naar je coachgesprek.* Bespreek samen: waar ben ik in gegroeid? Wat heb ik over mezelf ontdekt? Welke stap ga ik nu zetten?'}];
-const OUDER=[
- {t:'intro',x:'Met dit formulier bereid je het gesprek met je ouders en je coach voor. Neem het mee naar het gesprek.'},
- {t:'kop',x:'1 · Dit wil ik laten zien'},
- {t:'table',q:'Drie dingen waar ik trots op ben',hint:'Bijvoorbeeld in LEO, een product, een foto of een presentatie.',h:['Waar ben ik trots op?','Waar is het te zien?'],r:3,rh:10},
- {t:'kop',x:'2 · Hoe gaat het met mij?'},
- {t:'laatstekompas',q:'Mijn kompas',hint:'Neem je laatste kompas mee, of zet nu op elke arm een stip en verbind ze.'},
- {t:'two',c:[{t:'open',q:'Dit gaat goed',n:2},{t:'open',q:'Hier loop ik tegenaan',n:2}]},
- {t:'kop',x:'3 · Vooruitkijken'},
- {t:'open',q:'Waar wil ik de komende tijd in groeien, en wat is mijn plan?',n:2},
- {t:'two',c:[{t:'open',q:'Hier kunnen mijn ouders mij bij helpen',n:2},{t:'open',q:'Hier kan mijn coach mij bij helpen',n:2}]},
- {t:'open',q:'Dit wil ik zelf vragen of bespreken',n:1},
- {t:'kop',x:'4 · Afspraken (tijdens het gesprek)'},
- {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
-const OUDERS=[
- {t:'intro',x:'Fijn dat u meedenkt. Met dit formulier kunt u het gesprek met uw kind en de coach voorbereiden. Neem het mee naar het gesprek; u hoeft niet alles in te vullen.'},
- {t:'open',q:'Waar bent u trots op bij uw kind?',n:3},
- {t:'open',q:'Wat ziet u thuis: waar heeft uw kind plezier in, en waar loopt het tegenaan?',n:3},
- {t:'open',q:'Hoe praat uw kind thuis over school en over de challenges?',n:3},
- {t:'open',q:'Welke vragen of zorgen wilt u bespreken?',n:3},
- {t:'open',q:'Hoe kunt u uw kind thuis helpen, en wat heeft u daarvoor nodig?',n:3},
- {t:'kop',x:'Afspraken (tijdens het gesprek)'},
- {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
-const kort=(a,n)=>a.map(b=>b.t==='open'?{...b,n:Math.min(b.n||2,n)}:b.t==='two'?{...b,c:kort(b.c,n)}:b);
-addF('half','half1','Halfjaarreflectie · deel 1','Feedback van de marktkraam verzamelen en terugkijken op het halfjaar.',{1:{f:['Naam','Datum','Halfjaar:  1  ·  2'],b:kort(HALF1,1.7)}},1);
-addF('half','half2','Halfjaarreflectie · deel 2','De tussenpresentatie, wat dit zegt over de ontwikkeling, en vooruitkijken naar het coachgesprek.',{1:{f:['Naam','Datum'],b:kort(HALF2,1.3)}},1);
-addF('ouder','ouder1','Oudergesprek · voor de leerling (1)','De leerling bereidt het gesprek voor: waar ben ik trots op en hoe gaat het (met het kompas).',{1:{f:['Naam','Datum gesprek'],b:OUDER.slice(0,6)}},1);
-addF('ouder','ouder2','Oudergesprek · voor de leerling (2)','Vooruitkijken: waar wil ik groeien, wie kan helpen, wat wil ik zelf bespreken, en de afspraken.',{1:{f:['Naam','Datum gesprek'],b:OUDER.slice(6)}},1);
-addF('ouder','ouders','Oudergesprek · voor ouders','Een kort formulier voor ouders: wat zien zij thuis, wat willen zij bespreken.',{1:{f:['Naam van uw kind','Datum gesprek'],b:kort(OUDERS,2.4)}},1);
-
-/* === Thema 1: terugblik en trots === */
-addF('trots','trots','Terugblik en trots','Terugkijken op de challenges van deze periode, op een hoogtepunt en op een lastig moment.',{
-1:{f:FM,b:[{t:'start',s:['Deze periode werkte ik aan deze challenges:'],n:2},
- {t:'check',q:'Waar ben ik trots op?',hint:'Kruis aan wat past.',o:['iets wat af is','iets wat ik voor het eerst durfde','dat ik doorzette','iets wat ik voor een ander deed','iets nieuws wat ik kan','iets wat ik gemaakt heb'],cols:2,other:1},
- {t:'start',s:['Ik ben het meest trots op…','Dit was lastig:','Toen deed ik…'],n:1},
- {t:'gevoel',q:'[i:gevoel] Hoe voelde het om dit te bereiken?',why:'Dat komt doordat…'},
- {t:'next',x:'Dit neem ik mee naar de volgende periode'}]},
-2:{f:FM,b:[{t:'table',q:'Mijn challenges van deze periode',h:['Challenge','Wat leverde het op?','Tevreden (1–5)'],w:[null,null,28],r:3,rh:12},
- {t:'open',q:'Mijn hoogtepunt, en waarom juist dit?',hint:'Wat deed ik zelf waardoor het lukte?',n:3},
- {t:'two',c:[{t:'open',q:'Wat was lastig?',n:3},{t:'open',q:'Wat deed ik toen, en werkte dat?',n:3}]},
- {t:'open',q:'Wat heb ik deze periode over mezelf geleerd?',n:2},
- {t:'next',x:'Dit neem ik mee naar de volgende periode'}]},
-3:{f:FM,b:[{t:'table',q:'Mijn challenges van deze periode',h:['Challenge','Mijn leerdoel','Wat bereikte ik?','Tevreden (1–5)'],w:[null,null,null,26],r:3,rh:12},
- {t:'open',q:'Mijn hoogtepunt: wat maakte dit mogelijk? Ik zelf, anderen of de omstandigheden?',n:3},
- {t:'open',q:'Een lastig moment: wat gebeurde er, wat dacht ik en wat deed ik? Wat zou ik nu anders doen?',n:4},
- {t:'open',q:'Welk patroon zie ik terug in hoe ik werk, ook bij eerdere challenges?',n:2},
- {t:'next',x:'Dit neem ik mee naar de volgende periode'}]}});
-
-/* === Thema 2: doelen en groei === */
-addF('doelen','doelen','Doelen en groei','Het doel uit de kern uitwerken in stappen, met een plan voor wat het kan tegenhouden.',{
-1:{f:FM,b:[{t:'start',s:['Ik wil beter worden in…'],n:1},
- {t:'svg',q:'Mijn trap naar het doel',hint:'Schrijf op elke trede een kleine stap.',f:'stairs',n:4,h:78},
- {t:'start',s:['Wat mij kan tegenhouden:','Als dat gebeurt, dan doe ik…'],n:1},
- {t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij mijn doel?',why:'Dat komt doordat…'},
- {t:'scale',q:'Hoe zeker ben ik dat het lukt?',hint:SCH,head:'',i:['Ik denk dat mijn doel lukt.'],rh:9},
- {t:'next',x:'Mijn eerste stap, en wanneer ik die zet'}]},
-2:{f:FM,b:[{t:'table',q:'Mijn doel (WOOP)',h:['','Ingevuld'],w:[44,null],rows:['*Wens:* wat wil ik bereiken?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'],rh:13},
- {t:'svg',q:'Mijn trap naar het doel',hint:'Schrijf op elke trede een kleine stap.',f:'stairs',n:4,h:72},
- {t:'open',q:'Hoe weet ik dat het gelukt is?',n:2},
- {t:'next',x:'Mijn eerste stap, en wanneer en waar ik die zet'}]},
-3:{f:FM,b:[{t:'open',q:'Welk doel is nu het belangrijkst, en waarom juist nu?',n:2},
- {t:'table',q:'Mijn doel (WOOP)',h:['','Ingevuld'],w:[44,null],rows:['*Wens:* wat wil ik bereiken?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'],rh:12},
- {t:'table',q:'Meer als-dan-plannen',h:['Als dit gebeurt…','…dan doe ik dit'],r:3,rh:10},
- {t:'scale',hint:SCH,head:'',i:['Dit doel is belangrijk voor mij.','Ik denk dat het lukt.'],why:70,whyhead:'Waarom dit cijfer?',rh:9},
- {t:'open',q:'Wanneer kijk ik tussendoor of ik op koers lig, en met wie?',n:1},
- {t:'next',x:'Mijn eerste stap, en wanneer en waar ik die zet'}]}});
-
-/* === Thema 3: motivatie en energie === */
-const WAAROM=['Het moet van een ander','Anders voel ik me schuldig','Ik vind het belangrijk','Het past bij wie ik ben','Ik vind het gewoon leuk'];
-addF('motivatie','motivatie','Motivatie en energie','Wat energie geeft en kost, waarom de leerling doet wat hij of zij doet, en wanneer er flow was.',{
-1:{f:FM,b:[{t:'two',c:[{t:'open',q:'Dit geeft mij energie',hint:'Mensen, plekken, vakken, dingen die ik doe.',n:4},{t:'open',q:'Dit kost mij energie',n:4}]},
- {t:'check',q:'Waarom doe ik mijn schoolwerk meestal?',hint:'Kruis aan wat past.',o:['omdat het moet','om gedoe te voorkomen','omdat ik het belangrijk vind','omdat ik het leuk vind'],cols:2},
- {t:'gevoel',q:'[i:gevoel] Hoe voel ik me meestal op school?',why:'Dat komt doordat…'},
- {t:'start',s:['Ik vergat de tijd toen ik…'],n:1},
- {t:'next',x:'Iets kleins dat mij meer energie kan geven'}]},
-2:{f:FM,b:[{t:'table',h:['Dit geeft mij energie','Dit kost mij energie'],r:4,rh:10},
- {t:'svg',q:'Waarom werk ik aan mijn challenge?',hint:'Zet een kruis op de lijn.',f:'continuum',s:WAAROM,a:'moeten',b:'willen',h:40},
- {t:'open',q:'Wanneer vergat ik de tijd? Wat deed ik, waar en met wie?',n:3},
- {t:'open',q:'Wat zegt dat over wat mij motiveert?',n:2},
- {t:'next',x:'Iets kleins dat mij meer energie kan geven'}]},
-3:{f:FM,b:[{t:'table',q:'Energie deze periode',hint:'+ of − bij energie, en welke behoefte speelt mee?',h:['Wat ik deed','Energie (+ / −)','Achter staan, beter worden of ertoe doen?'],w:[null,26,null],r:4,rh:11},
- {t:'svg',q:'Waarom doe ik wat ik doe?',hint:'Zet een C voor je challenge en een V voor een vak dat je lastig vindt.',f:'continuum',s:WAAROM,a:'moeten',b:'willen',h:40},
- {t:'open',q:'Welke van de drie (achter staan, beter worden, ertoe doen) staat nu het laagst? Wat zou helpen?',n:3},
- {t:'next',x:'Wat ik ga veranderen, en hoe ik merk of het werkt'}]}});
-
-/* === Thema 4: hoe ik leer === */
-const LEER=['Ik maak een planning en houd me eraan.','Ik begin op tijd.','Ik weet welke manier van leren bij een taak past.','Ik vraag hulp als ik vastloop.','Ik controleer mijn werk voordat ik het inlever.'];
-addF('leerder','leerder','Hoe ik leer','Plannen, leerstrategieën, uitstellen en hulp vragen: wat werkte en wat probeer je bewust anders?',{
-1:{f:FM,b:[{t:'check',q:'Zo plande ik mijn werk',hint:'Kruis aan.',o:['in LEO','in een agenda of app','op papier','in mijn hoofd','samen met mijn coach','niet echt'],cols:3},
- {t:'check',q:'Dit hielp mij om te leren',o:['samenvatten','het aan iemand uitleggen','oefenen en vragen maken','een schema of tekening','filmpjes','mezelf overhoren'],cols:3,other:1},
- {t:'scale',hint:SCH,head:'',i:LEER,rh:8.6},
- {t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij leren en plannen?',why:'Dat komt doordat…'},
- {t:'start',s:['Ik vroeg hulp toen…','Volgende keer probeer ik…'],n:1},
- {t:'next',x:'Dit ga ik deze periode anders doen'}]},
-2:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:LEER,why:66,whyhead:'Voorbeeld',rh:9},
- {t:'open',q:'Welke manier van leren werkte deze periode het best? Waarom?',n:3},
- {t:'open',q:'Waar stelde ik iets uit, en wat zat daarachter?',n:3},
- {t:'next',x:'Dit ga ik deze periode anders doen'}]},
-3:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:LEER,why:70,whyhead:'Verschil met vorige keer en waarom',rh:9},
- {t:'table',q:'Een paar taken van deze periode',h:['Taak','Hoe pakte ik het aan?','Werkte het? Bewijs?'],r:3,rh:13},
- {t:'open',q:'Waar stelde ik uit, en wat zat daarachter? Zie ik een patroon?',n:2},
- {t:'next',x:'Welke aanpak probeer ik bewust uit, en hoe meet ik of het werkt?',n:2}]}});
-
-/* === Thema 5: samen === */
-const SAMEN=['Ik luister naar de ideeën van anderen.','Ik doe mijn deel van het werk.','Ik geef eerlijke en vriendelijke feedback.','Ik kan feedback aannemen.','Anderen kunnen op mij rekenen.'];
-addF('samen','samen','Samen','Samenwerken, feedback geven en krijgen, en voor wie je ertoe deed.',{
-1:{f:FM,b:[{t:'start',s:['Ik werkte samen met … aan …'],n:1},
- {t:'check',q:'Mijn rol in de groep was vaak',o:['bedenker','uitvoerder','planner','leider','controleur','verbinder'],cols:3,other:1},
- {t:'scale',hint:SCH,head:'',i:SAMEN,rh:8.6},
- {t:'gevoel',q:'[i:gevoel] Hoe voelde het samenwerken?',why:'Dat komt doordat…'},
- {t:'start',s:['Feedback die ik kreeg:','Iemand die ik deze periode hielp:'],n:1},
- {t:'next',x:'Dit wil ik in samenwerken beter doen'}]},
-2:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:SAMEN,why:66,whyhead:'Voorbeeld',rh:9},
- {t:'table',q:'Feedback die ik kreeg',h:['Feedback','Van wie?','Wat deed ik ermee?'],w:[null,34,null],r:2,rh:13},
- {t:'open',q:'Voor wie deed ik ertoe deze periode? En wie deed ertoe voor mij?',n:3},
- {t:'next',x:'Dit wil ik in samenwerken beter doen'}]},
-3:{f:FM,b:[{t:'scale',hint:SCH,head:'',i:SAMEN,why:70,whyhead:'Verschil met vorige keer en waarom',rh:9},
- {t:'open',q:'Een moment waarop samenwerken schuurde: wat gebeurde er, en wat was mijn eigen aandeel?',n:3},
- {t:'table',q:'Feedback die ik kreeg en gaf',h:['Feedback','Wat deed ik ermee?','Wat was het effect?'],r:2,rh:13},
- {t:'open',q:'Voor wie deed ik ertoe deze periode? En wie deed ertoe voor mij?',n:2},
- {t:'next',x:'Dit wil ik in samenwerken beter doen'}]}});
-
-/* === Thema 6: richting === */
-addF('richting','richting','Richting','Nieuwsgierigheid, vakken en onderwerpen die trekken, en wat de leerling volgend jaar of later wil.',{
-1:{f:FM,b:[{t:'words',q:'Waar word ik nieuwsgierig van?',hint:'Omcirkel er een paar, of schrijf er zelf bij.',w:['dieren en natuur','het lichaam','techniek','computers en AI','bouwen en maken','geschiedenis','talen','kunst en ontwerp','muziek','sport en bewegen','mensen helpen','geld en ondernemen','het heelal','wat mensen denken','eten en koken','de wereld en reizen','recht en eerlijkheid','verhalen en schrijven']},
- {t:'start',s:['Een vak of onderwerp dat mij trekt:','Volgend jaar wil ik…'],n:1},
- {t:'gevoel',q:'[i:gevoel] Hoe voel ik me als ik aan later denk?',why:'Dat komt doordat…'},
- {t:'check',q:'Wat wil ik nog uitzoeken?',o:['mijn profiel','een stage','een beroep','een opleiding','een hobby'],cols:3,other:1},
- {t:'next',x:'Hoe zoek ik dit uit? Bijvoorbeeld iemand vragen, een open dag of meelopen.'}]},
-2:{f:FM,b:[{t:'svg',q:'Vul de cirkels in. Wat valt in de overlap?',f:'venn',l:['Wat ik leuk vind','Waar ik goed in ben','Wat ik belangrijk vind'],mid:'overlap',h:96},
- {t:'table',h:['Wat trekt mij?','Waarom?','Hoe kom ik er meer over te weten?'],r:3,rh:13},
- {t:'next',x:'Welke stap zet ik deze periode?'}]},
-3:{f:FM,b:[{t:'open',q:'Waar dacht ik deze periode het meest over na, ook buiten school?',n:2},
- {t:'table',q:'Mogelijke richtingen',h:['Richting','Wat trekt mij aan?','Waar twijfel ik over?','Hoe verken ik het?'],r:3,rh:18},
- {t:'open',q:'Wat zeggen mijn challenges van dit jaar over wat ik belangrijk vind?',n:3},
- {t:'next',x:'Welke stap zet ik deze periode?'}]}});
-
-/* === Thema 7: vrije vorm === */
-addF('vrij','vrij','Vrije vorm','Terugkijken in een eigen vorm: weerbericht, tijdlijn of metafoor, of een brief aan jezelf.',{
-1:{f:FM,b:[{t:'intro',x:'Maak een *weerbericht* van je afgelopen periode. Teken het weer: zon, wolken, regen, storm of een regenboog. Je mag ook meerdere soorten weer tekenen.'},
- {t:'open',box:1,grow:1},
- {t:'start',s:['Het weer was zo, omdat…','Voor de komende periode voorspel ik…'],n:1}]},
-2:{f:FM,b:[{t:'check',q:'Kies een vorm',o:['een tijdlijn met hoogte- en dieptepunten','mijn periode als een reis of landschap','een stripje van een belangrijk moment','mijn periode als een liedje, film of spel'],cols:2,other:1},
- {t:'open',box:1,grow:1},
- {t:'open',q:'Wat wil ik dat iemand anders hieraan ziet?',n:2},
- {t:'next',x:'Wat neem ik mee naar de volgende periode?'}]},
-3:{f:FM,b:[{t:'intro',x:'Schrijf een *brief aan jezelf* die je over een jaar terugkrijgt. Wat gebeurde er deze periode, wat heb je geleerd, en wat hoop je dat er dan anders is?'},
- {t:'lines',grow:1},
- {t:'open',q:'Welke vraag moet ik mezelf over een jaar stellen?',n:1}]}});
+THEMAS.forEach(t=>addF(t.id,t.id,t.titel,t.doel,drie(FM,t.niv)));
+HALFJAAR.paginas.forEach((p,i)=>addF('half',p.id,p.titel,p.doel,{1:{f:p.f,b:kort(P(p.b),i?1.3:1.7)}},1));
+OUDERGESPREK.paginas.forEach(p=>addF('ouder',p.id,p.titel,p.doel,{1:{f:p.f,b:P(p.b)}},1));
+addF('ouder','ouders',OUDERGESPREK.ouders.titel,OUDERGESPREK.ouders.doel,{1:{f:OUDERGESPREK.ouders.f,b:kort(P(OUDERGESPREK.ouders.b),2.4)}},1);
 
 /* ---------- blad renderen ---------- */
 const lad=id=>L.find(l=>l.id===id);
@@ -1058,7 +821,7 @@ const kast=document.getElementById('kast'),box=document.getElementById('laadje')
 let cur='f-kern',niv=0,list=[],idx=0;
 try{const s=localStorage.getItem('rk-niv');if(s!==null)niv=+s}catch(e){}
 const ladeBtn=l=>`<button class="lade" style="--c:${l.k}" data-id="${l.id}" aria-pressed="false"><span class="sw"></span><span class="nm">${esc(l.n)}</span><span class="ct">${T.filter(t=>t.lad===l.id).length}</span></button>`;
-kast.innerHTML='<p class="kh">Reflectiemomenten</p>'+FL.map(ladeBtn).join('')+'<p class="kh kh2">Laadjes</p>'+L.filter(l=>!l.f).map(ladeBtn).join('');
+kast.innerHTML='<p class="kh">Reflectiemomenten</p>'+FL.filter(l=>l.groep==='m').map(ladeBtn).join('')+'<p class="kh kh2">Halfjaar en oudergesprek</p>'+FL.filter(l=>l.groep==='x').map(ladeBtn).join('')+'<p class="kh kh2">Laadjes</p>'+L.filter(l=>!l.f).map(ladeBtn).join('');
 function show(){const l=lad(cur);document.documentElement.style.setProperty('--ac',l.k);
  kast.querySelectorAll('.lade').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
  {const ab=kast.querySelector(`.lade[data-id="${cur}"]`);if(ab&&kast.scrollWidth>kast.clientWidth)ab.scrollIntoView({block:'nearest',inline:'center'})}
